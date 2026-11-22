@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="htmlPageTitle">اكتشف ذاتك | المنصة السيكومترية الشاملة</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf.js Bundle for direct client-side PDF file downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts: Cairo, Amiri, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FDFBF7',
+                            100: '#FAF7F0',
+                            200: '#F4EFE6',
+                            300: '#EAE1D2',
+                            400: '#D8CCA8',
+                            900: '#4A4031',
+                        },
+                        charcoal: {
+                            800: '#2A2A2A',
+                            900: '#141414',
+                        },
+                        luxury: {
+                            gold: '#C5A059',
+                            dark: '#0F0F0F'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F0;
+            color: #141414;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        [dir="ltr"] body {
+            font-family: 'Inter', sans-serif;
+        }
+        .serif-font {
+            font-family: 'Amiri', serif;
+        }
+        .luxury-card {
+            background: #FFFFFF;
+            border: 1px solid #EAE1D2;
+            box-shadow: 0 10px 30px -10px rgba(74, 64, 49, 0.05);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D8CCA8;
+            border-radius: 4px;
+        }
+
+        /* تنسيقات الطباعة وتصدير الكتاب كـ PDF */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+            .book-page { page-break-after: always; min-height: 100vh; padding: 2.5rem; }
+        }
+        @media screen {
+            .print-only { display: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-luxury-gold selection:text-white">
+
+    <!-- ==================== شريط ملفات تعريف الارتباط (GDPR / CCPA) ==================== -->
+    <div id="cookieBanner" class="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-4 md:max-w-md bg-charcoal-900 text-beige-100 p-5 rounded-2xl shadow-2xl z-50 border border-beige-400/20 transform transition-all duration-300 no-print">
+        <div class="flex items-start gap-3">
+            <span class="text-2xl">🍪</span>
+            <div class="text-xs leading-relaxed">
+                <p class="font-bold text-sm mb-1 text-beige-50" id="t-cookie-title">إشعار الخصوصية وملفات تعريف الارتباط (GDPR / CCPA)</p>
+                <p class="text-beige-300/80 mb-3" id="t-cookie-desc">نستخدم ملفات تعريف الارتباط الوظيفية لتأمين حفظ تقدمك في الاختبار وتمكين استئنافه بأمان وفق المعايير الدولية.</p>
+                <div class="flex items-center gap-2">
+                    <button onclick="acceptCookies()" class="bg-luxury-gold text-charcoal-900 font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-beige-400 transition" id="t-cookie-accept">قبول الكل</button>
+                    <button onclick="dismissCookies()" class="bg-charcoal-800 text-beige-200 px-3 py-1.5 rounded-lg text-xs hover:bg-charcoal-700 transition" id="t-cookie-reject">الضرورية فقط</button>
+                    <a href="javascript:void(0)" onclick="navigate('privacy')" class="text-beige-400 underline text-xs ml-auto" id="t-cookie-more">تفاصيل الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ترويسة الموقع (Header & Navigation) ==================== -->
+    <header class="sticky top-0 bg-beige-100/90 backdrop-blur-md border-b border-beige-300 z-40 transition-all no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+                <div class="w-10 h-10 rounded-full bg-charcoal-900 flex items-center justify-center text-luxury-gold font-bold text-xl border border-luxury-gold/50 shadow-inner" id="brandLogoLetter">
+                    ذ
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-charcoal-900 leading-none" id="brandTitle">اكتشف ذاتك</h1>
+                    <span class="text-[10px] tracking-widest text-beige-900 uppercase font-semibold block mt-1" id="brandSub">المنظومة السيكومترية العلمية المتكاملة</span>
+                </div>
+            </div>
+
+            <!-- روابط التنقل -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-charcoal-800">
+                <button onclick="navigate('home')" class="hover:text-luxury-gold transition font-bold" id="nav-home">الرئيسية</button>
+                <button onclick="navigate('assessment')" class="hover:text-luxury-gold transition font-bold" id="nav-test">بدء التقييم</button>
+                <button onclick="navigate('about')" class="hover:text-luxury-gold transition font-bold" id="nav-about">من نحن</button>
+                <button onclick="navigate('privacy')" class="hover:text-luxury-gold transition font-bold" id="nav-privacy">الخصوصية</button>
+                <button onclick="navigate('contact')" class="hover:text-luxury-gold transition font-bold" id="nav-contact">تواصل معنا</button>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- مبدل اللغات الخمس (AR, EN, FR, HI, DE) -->
+                <select id="langSelect" onchange="applyLanguage(this.value)" class="bg-beige-200 text-charcoal-900 text-xs font-semibold px-3 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-1 focus:ring-luxury-gold shadow-sm">
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="hi">🇮🇳 हिन्दी</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                </select>
+
+                <!-- بطاقة المستخدم السريع -->
+                <div id="userBadge" class="hidden items-center gap-2 bg-beige-200 px-3 py-1.5 rounded-full border border-beige-300 text-xs shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="displayUserName" class="font-bold text-charcoal-900"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== المحتوى الرئيسي التفاعلي ==================== -->
+    <main class="flex-grow no-print">
+
+        <!-- 1. الصفحة الرئيسية (Hero & Quick Auth) -->
+        <section id="homeSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- القسم الترحيبي التعريفي -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-beige-200/80 border border-beige-300 px-3.5 py-1.5 rounded-full text-xs font-semibold text-beige-900 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-luxury-gold"></span>
+                        <span id="hero-badge">أشمل منظومة سيكومترية علمية متكاملة</span>
+                    </div>
+
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-charcoal-900" id="hero-title">
+                        رحلة علمية عميقة لفهم <span class="text-luxury-gold underline decoration-beige-300 underline-offset-8">أعماق نفسك</span> الحقيقية
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-charcoal-800/80 leading-relaxed max-w-2xl" id="hero-desc">
+                        ليس مجرد استبيان عابر؛ بل مقياس نفسي دقيق مكون من 320 سؤالاً عبر 15 محوراً علمياً، يحلل السمات الكبرى، الذكاء العاطفي، وأنماط التعلق، ويتوج بإنتاج كتابك الشخصي المخصص "ذاتي وأنا" المطبوع لك خصيصاً.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <button onclick="startOrResumeTest()" class="bg-charcoal-900 text-beige-50 px-8 py-4 rounded-2xl font-bold hover:bg-black transition shadow-lg flex items-center gap-2 text-base">
+                            <span id="btn-start-hero">ابدأ رحلة الاكتشاف الآن</span>
+                            <span>←</span>
+                        </button>
+                        <button onclick="showResumeModal()" class="bg-beige-200 text-charcoal-900 px-6 py-4 rounded-2xl font-bold hover:bg-beige-300 transition border border-beige-300 text-sm shadow-sm" id="btn-resume-hero">
+                            استئناف تقييم سابق
+                        </button>
+                    </div>
+
+                    <!-- إحصائيات المنظومة -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-beige-300/60 max-w-lg">
+                        <div>
+                            <p class="text-3xl font-extrabold text-charcoal-900">320</p>
+                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-1-label">سؤالاً سيكومترياً دقيقاً</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-charcoal-900">15</p>
+                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-2-label">محوراً نفسياً معتمداً</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-charcoal-900">11</p>
+                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-3-label">مرحلة تفاعلية مرنة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة الدخول السريع الفوري -->
+                <div class="lg:col-span-5" id="authCard">
+                    <div class="luxury-card p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-luxury-gold/10 rounded-full blur-2xl"></div>
+                        <h3 class="text-2xl font-bold text-charcoal-900 mb-2" id="auth-title">إنشاء هويتك في المنصة</h3>
+                        <p class="text-xs text-charcoal-800/70 mb-6 leading-relaxed" id="auth-subtitle">
+                            تسجيل فوري ببريدك الإلكتروني واسمك دون الحاجة لانتظار كود أو رسالة تفعيل، لحفظ تقدمك واستخراج كتابك.
+                        </p>
+
+                        <form id="authForm" onsubmit="handleQuickAuth(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lbl-name">اسمك الكريم (أو اللقب المفضل للكتاب)</label>
+                                <input type="text" id="inputName" required placeholder="مثلاً: أحمد" class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lbl-email">البريد الإلكتروني</label>
+                                <input type="email" id="inputEmail" required placeholder="name@example.com" class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
+                            </div>
+                            <div class="text-[11px] text-charcoal-800/60 leading-tight" id="auth-agree-text">
+                                بالمتابعة، أنت توافق على سياسة الخصوصية وضمان سرية بيانات التقييم بالكامل.
+                            </div>
+                            <button type="submit" class="w-full bg-charcoal-900 text-beige-50 font-bold py-3.5 rounded-xl hover:bg-black transition text-sm flex justify-center items-center gap-2 shadow-md">
+                                <span id="btn-auth-submit">دخول وتجهيز التقييم السيكومتري</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة مراحل الاختبار (Assessment - 11 Stages, 320 items) -->
+        <section id="assessmentSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-10">
+            
+            <!-- لوحة التحكم بالمرحلة والتقدم -->
+            <div class="luxury-card p-6 rounded-3xl mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-luxury-gold" id="stage-badge">المرحلة 1 من 11</span>
+                        <h3 class="text-lg font-bold text-charcoal-900 mt-0.5" id="stage-title">المرحلة 1: تقييم الأبعاد والسمات السيكومترية والسلوكية</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="saveAndGetCode()" class="bg-beige-200 text-charcoal-900 border border-beige-300 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-beige-300 transition shadow-sm" id="btn-save-progress">
+                            💾 حفظ واستئناف لاحقاً
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-charcoal-800/70">
+                        <span id="answered-count">0 سؤالاً تم الإجابة عليها</span>
+                        <span id="percent-label">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-beige-200 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-luxury-gold transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال الحالي مع مقياس ليكرت الخماسي -->
+            <div class="luxury-card p-8 sm:p-12 rounded-3xl text-center space-y-8 relative">
+                <span id="questionCategory" class="inline-block bg-beige-200 text-charcoal-900 text-xs font-bold px-3 py-1 rounded-full border border-beige-300">
+                    محور القياس: الانبساط الاجتماعي
+                </span>
+
+                <h4 id="questionText" class="text-2xl sm:text-3xl font-bold text-charcoal-900 leading-relaxed max-w-2xl mx-auto">
+                    أستمتع بالتجمعات الاجتماعية وأشعر بالحيوية وسط الناس.
+                </h4>
+
+                <!-- خيارات مقياس ليكرت (Likert 1-5) -->
+                <div id="likertChoicesContainer" class="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-4 max-w-2xl mx-auto">
+                    <button onclick="handleAnswer(1)" class="bg-beige-100 hover:bg-beige-300 border border-beige-300 p-4 rounded-2xl text-xs font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                        <span class="text-base">❌</span>
+                        <span id="likert-1">لا تنطبق أبداً</span>
+                    </button>
+                    <button onclick="handleAnswer(2)" class="bg-beige-100 hover:bg-beige-300 border border-beige-300 p-4 rounded-2xl text-xs font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                        <span class="text-base">⚡</span>
+                        <span id="likert-2">نادراً</span>
+                    </button>
+                    <button onclick="handleAnswer(3)" class="bg-beige-100 hover:bg-beige-300 border border-beige-300 p-4 rounded-2xl text-xs font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                        <span class="text-base">⚖️</span>
+                        <span id="likert-3">أحياناً</span>
+                    </button>
+                    <button onclick="handleAnswer(4)" class="bg-beige-100 hover:bg-beige-300 border border-beige-300 p-4 rounded-2xl text-xs font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                        <span class="text-base">🌿</span>
+                        <span id="likert-4">غالباً</span>
+                    </button>
+                    <button onclick="handleAnswer(5)" class="bg-beige-100 hover:bg-beige-300 border border-beige-300 p-4 rounded-2xl text-xs font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                        <span class="text-base">⭐</span>
+                        <span id="likert-5">تنطبق دائماً</span>
+                    </button>
+                </div>
+
+                <!-- حاوية السؤال الإنشائي الجديد (Essay Questions 30 Items) -->
+                <div id="essayInputContainer" class="hidden max-w-2xl mx-auto space-y-4 text-right">
+                    <label class="block text-xs font-bold text-charcoal-900" id="lblEssayResponse">اكتب إجابتك واستجابتك الذاتية بحرية:</label>
+                    <textarea id="essayResponseInput" rows="5" placeholder="عبر عن أفكارك وتجربتك هنا بصدق وتفصيل..." class="w-full bg-beige-100 border border-beige-300 p-4 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold"></textarea>
+                    <div class="flex items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="fillDefaultEssayResponse()" class="text-xs text-charcoal-800/70 hover:text-charcoal-900 underline" id="btnUseSampleEssay">💡 استخدام صياغة إرشادية مقترحة</button>
+                        <button type="button" onclick="handleEssaySubmit()" class="bg-charcoal-900 text-beige-50 font-bold px-6 py-2.5 rounded-xl hover:bg-black transition text-xs shadow flex items-center gap-1.5" id="btnSubmitEssay">
+                            <span>حفظ والانتقال للتالي</span>
+                            <span>←</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-6 border-t border-beige-300/60 text-xs">
+                    <button id="btnPrev" class="text-charcoal-800 hover:text-charcoal-900 font-bold opacity-50 cursor-not-allowed">
+                        السابق
+                    </button>
+                    <span class="text-charcoal-800/60 font-medium" id="questionNumberIndicator">سؤال 1 من 30 في هذه المرحلة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة التقرير واستوديو الكتاب المخصص (Report & Book Studio) -->
+        <section id="reportSection" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+            
+            <!-- لافتة التهنئة بالإنجاز -->
+            <div class="bg-charcoal-900 text-beige-100 p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="text-luxury-gold text-xs font-bold tracking-widest uppercase" id="reportBannerBadge">اكتمال التقييم السيكومتري بنجاح</span>
+                    <h2 class="text-3xl font-extrabold text-beige-50 mt-1"><span id="reportBannerTitlePrefix">مرحباً بك في مرآة ذاتك،</span> <span id="reportHeaderName"></span></h2>
+                    <p class="text-sm text-beige-300 mt-2 max-w-xl" id="reportBannerDesc">
+                        أظهرت إجاباتك عبر الـ 320 بنداً نمطاً نفسياً متزناً وثرياً. يمكنك استعراض مصفوفة التحليل وتنزيل كتابك الفاخر المخصص.
+                    </p>
+                </div>
+                <button onclick="scrollToBookStudio()" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition text-sm whitespace-nowrap shadow-md" id="btnScrollBook">
+                    📖 استعراض وتنزيل كتابك المخصص
+                </button>
+            </div>
+
+            <!-- بطاقة النمط ورسم الرادار التفاعلي -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 luxury-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-luxury-gold uppercase tracking-wider" id="reportArchetypeBadge">النمط النفسي المركب</span>
+                        <h3 class="text-3xl font-extrabold text-charcoal-900 mt-2" id="archetypeName">المفكر الاستراتيجي المتزن</h3>
+                        <p class="text-sm text-charcoal-800/80 mt-4 leading-relaxed" id="archetypeSummary">
+                            تتميز بعقل تحليلي عميق يبحث عن الأسباب الجذرية، مع حس عالٍ بالمسؤولية والانضباط، وقدرة متقدمة على التعاطف الإنساني عند التواصل مع الآخرين.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-beige-300/80 space-y-3">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-charcoal-800/80" id="lblConfidence">مؤشر الثقة بالنتائج:</span>
+                            <span class="font-bold text-emerald-600" id="confidenceScore">94% (مرتفع جداً - موثوق)</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-charcoal-800/80" id="lblLieScale">مقياس الصدق وتجنب المثالية (Lie Scale):</span>
+                            <span class="font-bold text-charcoal-900" id="lieScore">واقعي وصادق (غير متكلف)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 luxury-card p-6 sm:p-8 rounded-3xl flex flex-col items-center justify-center">
+                    <h4 class="text-sm font-bold text-charcoal-900 self-start mb-2" id="radarMapTitle">خريطة الأبعاد النفسية الكبرى (Radar Map)</h4>
+                    <div class="w-full max-w-md h-80 flex items-center justify-center">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مصفوفة SWOT الشخصية -->
+            <div class="luxury-card p-8 rounded-3xl space-y-6" id="swotContainer">
+                <h4 class="text-xl font-bold text-charcoal-900" id="swotMapTitle">مصفوفة التحليل النفسي الاستراتيجي (Personal SWOT)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                        <h5 class="font-bold text-emerald-900 text-sm mb-2" id="swotSTitle">✅ نقاط القوة الجوهرية (Strengths)</h5>
+                        <ul class="text-xs text-emerald-950 space-y-2 list-disc list-inside" id="swotStrengthsList">
+                            <li>انضباط ذاتي عالٍ وقدرة ملهمة على إنهاء المهام المعقدة.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200">
+                        <h5 class="font-bold text-amber-900 text-sm mb-2" id="swotWTitle">⚠️ مجالات النمو والعمى الإدراكي (Growth Areas)</h5>
+                        <ul class="text-xs text-amber-950 space-y-2 list-disc list-inside" id="swotGrowthList">
+                            <li>الميل إلى الإفراط في التفكير وتحليل السيناريوهات السلبية.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sky-50/60 border border-sky-200">
+                        <h5 class="font-bold text-sky-900 text-sm mb-2" id="swotOTitle">🚀 البيئات والفرص المهنية الأنسب (Opportunities)</h5>
+                        <ul class="text-xs text-sky-950 space-y-2 list-disc list-inside" id="swotOpportunitiesList">
+                            <li>التخطيط الاستراتيجي، البحث العلمي، والاستشارات القيادية.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                        <h5 class="font-bold text-rose-900 text-sm mb-2" id="swotTTitle">🛡️ المخاطر النفسية تحت الضغط (Vulnerabilities)</h5>
+                        <ul class="text-xs text-rose-950 space-y-2 list-disc list-inside" id="swotThreatsList">
+                            <li>تسرب القلق في حالات الغموض الشديد وعدم وضوح الأهداف.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== استوديو تخصيص وتنزيل الكتاب الفاخر (ذاتي وأنا) ==================== -->
+            <div id="bookStudioSection" class="luxury-card p-8 sm:p-12 rounded-3xl border-2 border-luxury-gold/40 relative">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-10">
+                    <span class="text-xs font-bold text-luxury-gold uppercase tracking-widest" id="bookEditionBadge">إصدارك الأدبي والعلمي الخاص (أكثر من 200 صفحة)</span>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900">
+                        <span id="bookMainHeadingPrefix">كتابك المخصص:</span> <span class="serif-font text-luxury-gold" id="coverBookTitle">ذاتي وأنا</span>
+                    </h3>
+                    <p class="text-sm text-charcoal-800/80 leading-relaxed" id="bookSubHeadingDesc">
+                        تم تأليف هذا المرجع خصيصاً ليخاطب أعماقك بأسلوب يجمع بين الدقة السيكومترية واللمسة الأدبية والإنسانية.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- مجسم غلاف الكتاب الفاخر (3D Luxury Book Cover) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-64 sm:w-72 h-96 sm:h-[430px] bg-charcoal-900 rounded-r-2xl rounded-l-sm p-6 sm:p-8 flex flex-col justify-between text-beige-100 shadow-2xl border-l-4 border-luxury-gold relative transform hover:rotate-1 transition-transform">
+                            <div class="space-y-3">
+                                <div class="text-[10px] tracking-widest uppercase text-luxury-gold font-bold" id="coverTagLabel">PSYCHOMETRIC EDITION</div>
+                                <h4 class="text-3xl font-bold text-beige-50 serif-font" id="coverBookTitleVisual">ذاتي وأنا</h4>
+                                <p class="text-sm text-beige-300 font-medium" id="coverAuthorName">أحمد</p>
+                            </div>
+                            <div class="border-t border-luxury-gold/30 pt-4 space-y-1">
+                                <span class="text-[10px] text-beige-400 block font-semibold" id="coverArchetype">المفكر الاستراتيجي المتزن</span>
+                                <span class="text-[9px] text-beige-400/60 block" id="coverPublisherLabel">منصة اكتشف ذاتك للعلوم النفسية والسلوكية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- محتوى الكتاب والفهرس ورؤوس الأقلام المشوقة وأزرار القراءة والتحميل الفوري -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- الإهداء الإنساني الخاص من المنصة -->
+                        <div class="p-6 rounded-2xl bg-beige-200/70 border border-beige-300 space-y-3 shadow-inner">
+                            <div class="flex items-center gap-2">
+                                <span>🕊️</span>
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-charcoal-900" id="dedicationHeading">إهداء المنصة إلى روحك الجميلة</h5>
+                            </div>
+                            <p class="text-xs text-charcoal-800 leading-relaxed serif-font italic" id="bookDedicationText">
+                                "إلى الصديق العزيز، هذا الكتاب ليس مجرد أوراق تُقرأ، بل هو مرآة تحتفي بإنسانيتك العظيمة، بصدقك في مواجهة ضعفك، وبشجاعتك في السعي لتزكية نفسك. نهديك هذا العمل تقديراً لنبلك، وتذكيراً بأنك إنسان يستحق الحب والسلام والسكينة."
+                            </p>
+                        </div>
+
+                        <!-- رؤوس الأقلام المشوقة للفصول (Teasers) -->
+                        <div class="space-y-3">
+                            <h5 class="text-xs font-bold text-charcoal-900 uppercase tracking-wider" id="tocHeaderTitle">فهرس الكتاب ورؤوس الأقلام (مقتطفات وتشويق)</h5>
+                            
+                            <div class="space-y-2 max-h-56 overflow-y-auto pr-2 custom-scroll text-xs" id="bookChaptersList">
+                                <!-- يتم التوليد التلقائي هنا عبر app.js -->
+                            </div>
+                        </div>
+
+                        <!-- أزرار الإجراء: فتح قارئ الكتاب الفوري + تنزيل ملف PDF الحقيقي المباشر -->
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <!-- زر تنزيل PDF الفوري المباشر لجهاز المستخدم -->
+                            <button onclick="downloadBookDirectPDF()" class="bg-charcoal-900 text-beige-50 font-bold px-7 py-3.5 rounded-2xl hover:bg-black transition flex items-center gap-2 text-sm shadow-xl" id="btnDownloadBook">
+                                <span>📥 تحميل كتابك الكامل (ملف PDF فوري)</span>
+                            </button>
+
+                            <!-- زر قراءة واستعراض الكتاب كاملاً داخل المتصفح -->
+                            <button onclick="openBookReader()" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition flex items-center gap-2 text-sm shadow-md">
+                                <span>📖 فتح وتصفح الكتاب كاملاً</span>
+                            </button>
+
+                            <!-- زر التخصيص -->
+                            <button onclick="openEditBookModal()" class="bg-beige-200 text-charcoal-900 border border-beige-300 font-bold px-4 py-3.5 rounded-2xl hover:bg-beige-300 transition text-xs shadow-sm" id="btnCustomizeBook">
+                                ✏️ تخصيص الغلاف والإهداء
+                            </button>
+                        </div>
+
+                        <p id="downloadStatusMsg" class="text-xs text-emerald-700 font-bold hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم "من نحن" (About Us) -->
+        <section id="aboutSection" class="hidden max-w-4xl mx-auto px-4 py-16 space-y-8">
+            <div class="text-center space-y-3">
+                <h3 class="text-3xl font-extrabold text-charcoal-900" id="about-title">عن منصة اكتشف ذاتك</h3>
+                <p class="text-sm text-charcoal-800/80 max-w-xl mx-auto" id="about-sub">
+                    صرح علمي سيكومتري أسس لتمكين الإنسان من فهم ذاته بعمق وموضوعية.
+                </p>
+            </div>
+            <div class="luxury-card p-8 rounded-3xl space-y-6 text-sm leading-relaxed text-charcoal-800">
+                <p id="about-p1">
+                    نؤمن في «اكتشف ذاتك» بأن المعرفة بالذات هي أسمى درجات الحكمة. تم بناء هذه المنظومة على يد نخبة من الباحثين والمتخصصين في علم النفس الإكلينيكي والسيكومتري، استناداً إلى أمهات النظريات المعتمدة عالمياً مثل نموذج العوامل الخمسة الكبرى (Costa & McCrae)، نظريات التعلق العاطفي (Bowlby)، مقاييس الذكاء العاطفي لغولمان، ونماذج المرونة النفسية (Connor-Davidson).
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
+                        <span class="text-2xl mb-1 block">🔬</span>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c1-t">دقة سيكومترية</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c1-d">معايير صدق وثبات ومقاييس كشف التناقض والرغبة الاجتماعية الزائفة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
+                        <span class="text-2xl mb-1 block">🔒</span>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c2-t">خصوصية مطلقة</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c2-d">تشفير كامل لكافة إجاباتك وبياناتك الشخصية دون أي مشاركة مع طرف ثالث.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
+                        <span class="text-2xl mb-1 block">📖</span>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c3-t">مخرجات إنسانية ملموسة</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c3-d">كتاب نفسي وأدبي مخصص متكامل يتجاوز 200 صفحة مرجعية جاهز للطباعة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. قسم الخصوصية (Privacy Policy) -->
+        <section id="privacySection" class="hidden max-w-4xl mx-auto px-4 py-16 space-y-8">
+            <div class="text-center space-y-2">
+                <h3 class="text-3xl font-extrabold text-charcoal-900" id="privacy-title">سياسة الخصوصية واستخدام البيانات</h3>
+                <p class="text-xs text-charcoal-800/70" id="privacy-sub">متوافقة مع النظام الأوروبي العام لحماية البيانات (GDPR) وقانون خصوصية المستهلك في كاليفورنيا (CCPA)</p>
+            </div>
+            <div class="luxury-card p-8 rounded-3xl space-y-6 text-xs text-charcoal-800 leading-relaxed">
+                <div>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p1-t">1. سرية نتائج التقييم</h5>
+                    <p id="privacy-p1-d">كافة الإجابات والدرجات السيكومترية تُعالج لغرض حساب النتائج وتوليد الكتاب فقط، ولا يتم بيع أو مشاركة أي بيانات نفسية أو شخصية مع أي جهة إعلانية أو تجارية إطلاقاً.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p2-t">2. سياسة ملفات تعريف الارتباط (Cookies)</h5>
+                    <p id="privacy-p2-d">نستخدم ملفات تعريف الارتباط الوظيفية لغرض حفظ مراحل تقدمك في الاختبار لتمكينك من استئنافه بأمان في أي وقت.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p3-t">3. حق الحذف والنسيان (Right to be Forgotten)</h5>
+                    <p id="privacy-p3-d">يحق لأي مستخدم حذف حسابه وكافة إجاباته المخزنة محلياً بضغطة زر في أي وقت يرغب به.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. قسم تواصل معنا (Contact Us) -->
+        <section id="contactSection" class="hidden max-w-3xl mx-auto px-4 py-16 space-y-8">
+            <div class="text-center space-y-2">
+                <h3 class="text-3xl font-extrabold text-charcoal-900" id="contact-title">طريقة التواصل معنا</h3>
+                <p class="text-xs text-charcoal-800/70" id="contact-sub">فريق الدعم النفسي والتقني متواجد للإجابة على استفساراتك على مدار الساعة.</p>
+            </div>
+            <div class="luxury-card p-8 rounded-3xl">
+                <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactName">الاسم الكامل</label>
+                        <input type="text" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactEmail">البريد الإلكتروني</label>
+                        <input type="email" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactMsg">رسالتك أو استفسارك</label>
+                        <textarea rows="4" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-charcoal-900 text-beige-50 font-bold py-3.5 rounded-xl hover:bg-black transition text-sm shadow-md" id="btnContactSubmit">
+                        إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== نافذة قارئ ومستعرض الكتاب الفاخر (Interactive Book Reader Modal) ==================== -->
+    <div id="bookReaderModal" class="fixed inset-0 bg-charcoal-900/80 backdrop-blur-md z-50 hidden flex flex-col no-print">
+        <div class="bg-charcoal-900 text-beige-100 px-6 py-4 flex items-center justify-between border-b border-beige-400/20">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">📖</span>
+                <div>
+                    <h3 class="font-bold text-base text-beige-50" id="readerBookTitle">قارئ كتابك الشخصي المخصص</h3>
+                    <span class="text-[11px] text-luxury-gold" id="readerBookSubtitle">استعراض الأبواب والفصول والتمارين والملحق السيكومتري كاملاً</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="downloadBookDirectPDF()" class="bg-luxury-gold text-charcoal-900 px-4 py-2 rounded-xl text-xs font-bold hover:bg-beige-400 transition flex items-center gap-1.5 shadow">
+                    <span>📥 تحميل كـ PDF</span>
+                </button>
+                <button onclick="closeBookReader()" class="bg-charcoal-800 text-beige-200 px-3 py-2 rounded-xl text-xs font-bold hover:bg-charcoal-700 transition">
+                    ✕ إغلاق
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-grow overflow-y-auto p-4 sm:p-8 custom-scroll" id="bookReaderScrollArea">
+            <div id="bookReaderContentContainer" class="max-w-4xl mx-auto">
+                <!-- يتم توليد فصول وجداول الكتاب الكاملة هنا عبر JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية خفية لتوليد ملف الـ PDF عبر html2pdf -->
+    <div id="pdfRenderStage" style="position: absolute; left: -9999px; top: -9999px; width: 800px;"></div>
+
+    <!-- ==================== نوافذ التعديل والاسترجاع المنبثقة ==================== -->
+    <div id="bookEditModal" class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="luxury-card max-w-lg w-full p-8 rounded-3xl space-y-4">
+            <h4 class="text-xl font-bold text-charcoal-900" id="editModalHeaderTitle">تخصيص غلاف وإهداء كتابك</h4>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-charcoal-900 mb-1" id="lblEditBookTitle">عنوان الكتاب المفضل</label>
+                    <input type="text" id="editBookTitleInput" value="ذاتي وأنا" class="w-full bg-beige-100 border border-beige-300 p-3 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-bold text-charcoal-900 mb-1" id="lblEditBookAuthor">اسمك على الغلاف</label>
+                    <input type="text" id="editBookAuthorInput" class="w-full bg-beige-100 border border-beige-300 p-3 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-bold text-charcoal-900 mb-1" id="lblEditBookDedication">نص الإهداء المخصص</label>
+                    <textarea id="editBookDedicationInput" rows="3" class="w-full bg-beige-100 border border-beige-300 p-3 rounded-xl"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-beige-200 hover:bg-beige-300 text-charcoal-900" id="btnCancelBookEdits">إلغاء</button>
+                <button onclick="saveBookEdits()" class="px-5 py-2 rounded-xl text-xs font-bold bg-charcoal-900 hover:bg-black text-beige-50" id="btnSaveBookEdits">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resumeModal" class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="luxury-card max-w-md w-full p-8 rounded-3xl space-y-4 text-center">
+            <span class="text-3xl">🔑</span>
+            <h4 class="text-xl font-bold text-charcoal-900" id="resumeModalTitle">استئناف تقييمك المحفوظ</h4>
+            <p class="text-xs text-charcoal-800/70" id="resumeModalDesc">أدخل رمز الاسترجاع المكون من 6 أرقام للعودة لنفس السؤال والمرحلة التي توقفت عندها.</p>
+            <input type="text" id="resumeCodeInput" placeholder="مثلاً: 849201" class="w-full text-center tracking-widest text-lg font-bold bg-beige-100 border border-beige-300 p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-luxury-gold uppercase">
+            <div class="flex justify-center gap-2 pt-2">
+                <button onclick="closeResumeModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-beige-200 hover:bg-beige-300 text-charcoal-900" id="btnCancelResume">إلغاء</button>
+                <button onclick="applyResumeCode()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-charcoal-900 hover:bg-black text-beige-50" id="btnApplyResume">استرجاع الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer class="bg-beige-200/60 border-t border-beige-300 py-10 mt-20 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-800/70">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-charcoal-900 text-luxury-gold flex items-center justify-center font-bold text-xs" id="footerLogoLetter">ذ</div>
+                <span class="font-bold text-charcoal-900" id="footerRightsText">اكتشف ذاتك - جميع الحقوق محفوظة © 2026</span>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="navigate('privacy')" class="hover:text-charcoal-900" id="footerPrivacy">الخصوصية و GDPR</button>
+                <button onclick="navigate('about')" class="hover:text-charcoal-900" id="footerAbout">عن المنصة</button>
+                <button onclick="navigate('contact')" class="hover:text-charcoal-900" id="footerContact">تواصل معنا</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== استدعاء نصوص الجافاسكريبت والمكتبات ==================== -->
+    <script src="data/i18n.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/essayQuestions.js"></script>
+    <script src="data/archetypes.js"></script>
+    <script src="data/references.js"></script>
+    <script src="data/bookContent.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
