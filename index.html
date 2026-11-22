@@ -285,12 +285,33 @@
                     </button>
                 </div>
 
-                <!-- حاوية السؤال الإنشائي الجديد (Essay Questions 30 Items) -->
-                <div id="essayInputContainer" class="hidden max-w-2xl mx-auto space-y-4 text-right">
-                    <label class="block text-xs font-bold text-charcoal-900" id="lblEssayResponse">اكتب إجابتك واستجابتك الذاتية بحرية:</label>
-                    <textarea id="essayResponseInput" rows="5" placeholder="عبر عن أفكارك وتجربتك هنا بصدق وتفصيل..." class="w-full bg-beige-100 border border-beige-300 p-4 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold"></textarea>
-                    <div class="flex items-center justify-between gap-3 pt-2">
-                        <button type="button" onclick="fillDefaultEssayResponse()" class="text-xs text-charcoal-800/70 hover:text-charcoal-900 underline" id="btnUseSampleEssay">💡 استخدام صياغة إرشادية مقترحة</button>
+                <!-- حاوية السؤال الإنشائي الجديد (30 بنود سيكومترية نوعية معتمدة) -->
+                <div id="essayInputContainer" class="hidden max-w-2xl mx-auto space-y-5 text-right">
+                    <!-- لوحة أداة القياس السيكومترية المعتمدة -->
+                    <div id="essayScientificContext" class="p-4 bg-beige-200/60 border border-beige-300 rounded-2xl text-xs space-y-2 text-charcoal-900 shadow-sm text-right">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-beige-300/80 pb-2">
+                            <span id="essayInstrumentBadge" class="font-bold text-amber-900 bg-amber-100/90 border border-amber-300 px-3 py-1 rounded-lg font-mono">
+                                🔬 أداة القياس المعتمدة
+                            </span>
+                            <span id="essayOutcomeBadge" class="text-[11px] font-bold text-emerald-900 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+                                📊 النتيجة التشخيصية
+                            </span>
+                        </div>
+                        <p id="essayTheoryDetail" class="text-charcoal-800 text-[11px] leading-relaxed">
+                            <span class="font-bold">📚 الإطار النظري:</span> الإطار السيكومتري
+                        </p>
+                        <p id="essayConstructDetail" class="text-charcoal-700 text-[11px] leading-relaxed">
+                            <span class="font-bold text-amber-900">🎯 البعد والهدف التشخيصي:</span> البعد المقاس
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblEssayResponse">اكتب إجابتك واستجابتك الذاتية الحرة:</label>
+                        <textarea id="essayResponseInput" rows="5" placeholder="عبر عن أفكارك وتجربتك هنا بصدق وتفصيل..." class="w-full bg-beige-100 border border-beige-300 p-4 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold shadow-inner"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <button type="button" onclick="fillDefaultEssayResponse()" class="text-xs text-charcoal-800/80 hover:text-charcoal-900 underline font-medium" id="btnUseSampleEssay">💡 استخدام صياغة إرشادية مقترحة</button>
                         <button type="button" onclick="handleEssaySubmit()" class="bg-charcoal-900 text-beige-50 font-bold px-6 py-2.5 rounded-xl hover:bg-black transition text-xs shadow flex items-center gap-1.5" id="btnSubmitEssay">
                             <span>حفظ والانتقال للتالي</span>
                             <span>←</span>

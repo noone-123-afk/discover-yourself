@@ -315,9 +315,27 @@ function renderQuestion(index) {
             de: 'Psychometrischer Theorierahmen'
         };
 
+        const instrumentName = eq.instrument ? (eq.instrument[currentLang] || eq.instrument.ar) : 'أداة قياس مقننة';
+        const constructText = eq.construct ? (eq.construct[currentLang] || eq.construct.ar) : '';
+        const outcomeText = eq.outcomeMetric ? (eq.outcomeMetric[currentLang] || eq.outcomeMetric.ar) : '';
+
         document.getElementById('stage-badge').innerText = stageBadgeLabels[currentLang] || stageBadgeLabels.ar;
         document.getElementById('stage-title').innerText = stageTitleLabels[currentLang] || stageTitleLabels.ar;
-        document.getElementById('questionCategory').innerText = `${categoryPrefixLabels[currentLang] || categoryPrefixLabels.ar}: ${theoryText} • [${categoryText}]`;
+        document.getElementById('questionCategory').innerText = `${categoryPrefixLabels[currentLang] || categoryPrefixLabels.ar}: ${theoryText}`;
+
+        const instBadge = document.getElementById('essayInstrumentBadge');
+        if (instBadge) instBadge.innerText = `🔬 ${instrumentName}`;
+
+        const outBadge = document.getElementById('essayOutcomeBadge');
+        if (outBadge) {
+            outBadge.innerText = outcomeText ? `📊 ${outcomeText}` : `📊 النتيجة السيكومترية المستخرجة`;
+        }
+
+        const thDetail = document.getElementById('essayTheoryDetail');
+        if (thDetail) thDetail.innerHTML = `<span class="font-bold">📚 الإطار النظري:</span> ${theoryText}`;
+
+        const coDetail = document.getElementById('essayConstructDetail');
+        if (coDetail) coDetail.innerHTML = `<span class="font-bold text-amber-900">🎯 البعد السيكومتري المستهدف:</span> ${constructText}`;
 
         const promptText = eq.prompt[currentLang] || eq.prompt.en || eq.prompt.ar;
         document.getElementById('questionText').innerText = promptText;

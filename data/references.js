@@ -1,5 +1,6 @@
 // ==========================================
-// data/references.js - Scientific Bibliography & Psychometric Foundations
+// data/references.js - Scientific Bibliography & Standardized Diagnostic Instruments
+// Comprehensive Psychological Instruments & Pioneer Frameworks
 // Multilingual: Arabic, English, French, Hindi, German
 // ==========================================
 
@@ -23,70 +24,206 @@ const SCIENTIFIC_REFERENCES = [
     },
     {
         domain: {
-            ar: "نظرية التعلق والعلاقات الإنسانية",
-            en: "Attachment Theory & Interpersonal Relationships",
-            fr: "Théorie de l'Attachement et Relations Interpersonnelles",
-            hi: "लगाव सिद्धांत और पारस्परिक संबंध",
-            de: "Bindungstheorie & Zwischenmenschliche Beziehungen"
+            ar: "نضج الأنا ومراحل التطور الأخلاقي (WUSCT)",
+            en: "Ego Development & Moral Growth (WUSCT)",
+            fr: "Développement du Moi (WUSCT - Loevinger)",
+            hi: "अहंकार विकास और नैतिक परिपक्वता (WUSCT)",
+            de: "Ich-Entwicklung & Moralische Reife (WUSCT)"
         },
-        citation: "Bowlby, J. (1988). A Secure Base: Parent-Child Attachment and Healthy Human Development. Basic Books; Brennan, K. A., Clark, C. L., & Shaver, P. R. (1998). ECR-R Scale.",
+        citation: "Loevinger, J. (1976). Ego Development: Conceptions and Theories. Jossey-Bass; Hy, L. X., & Loevinger, J. (1996). Measuring Ego Development.",
         description: {
-            ar: "النظرية التأسيسية لفهم ديناميكيات الأمان النفسي، التعلق القلق، والتعلق التجنبي في العلاقات الإنسانية.",
-            en: "Seminal framework deciphering psychological security, anxious attachment, and avoidant patterns in close bonds.",
-            fr: "Cadre théorique fondateur décryptant la sécurité affective, l'attachement anxieux et évitant.",
-            hi: "मानसिक सुरक्षा, चिंतायुक्त लगाव और अलगाववादी प्रवृत्तियों को समझने का आधारभूत ढांचा।",
-            de: "Fundamentales Modell zur Entschlüsselung von emotionaler Sicherheit, ängstlicher und vermeidender Bindung."
+            ar: "أداة القياس المعتمدة لقياس استقلالية الضمير وتطور الأنا من الامتثال الجمعي إلى النضج التكاملي المستقل.",
+            en: "Standardized instrument assessing post-conventional autonomy, self-regulation, and integrative ego stages.",
+            fr: "Instrument standardisé mesurant l'autonomie post-conventionnelle et la maturité du moi.",
+            hi: "पारंपरिक सोच से ऊपर उठकर स्वतंत्र और नैतिक विवेक के विकास को मापने का मानक उपकरण।",
+            de: "Standardisiertes Instrument zur Messung postkonventioneller Autonomie und Ich-Reife."
         }
     },
     {
         domain: {
-            ar: "الذكاء العاطفي والانفعالي",
-            en: "Emotional Intelligence (EQ)",
-            fr: "Intelligence Émotionnelle (QE)",
-            hi: "भावनात्मक बुद्धिमत्ता (EQ)",
-            de: "Emotionale Intelligenz (EQ)"
+            ar: "المعنى الوجودي والغائية الحياتية (MLQ)",
+            en: "Existential Meaning in Life (MLQ)",
+            fr: "Sens Existentiel de la Vie (MLQ - Steger)",
+            hi: "जीवन का अस्तित्ववादी अर्थ (MLQ)",
+            de: "Existenzieller Lebenssinn (MLQ - Steger)"
         },
-        citation: "Mayer, J. D., Salovey, P., & Caruso, D. R. (2002). MSCEIT Manual; Goleman, D. (1995). Emotional Intelligence.",
+        citation: "Steger, M. F., Frazier, P., Oishi, S., & Kaler, M. (2006). The Meaning in Life Questionnaire (MLQ). Journal of Counseling Psychology, 53(1), 80-93; Frankl, V. E. (1959). Man's Search for Meaning.",
         description: {
-            ar: "قياس مهارات الوعي بالذات، إدارة الانفعالات، التعاطف الوجداني، وحل النزاعات البناء.",
-            en: "Evaluating self-awareness, emotional regulation, empathic perception, and constructive conflict resolution.",
-            fr: "Évaluation de la conscience de soi, de la régulation émotionnelle, de l'empathie et de la gestion de conflits.",
-            hi: "आत्म-जागरूकता, भावनात्मक नियंत्रण, सहानुभूति और सकारात्मक संवाद का मूल्यांकन।",
-            de: "Erfassung von Selbstwahrnehmung, Emotionsregulation, Empathie und konstruktiver Konfliktlösung."
+            ar: "مقياس حضور المعنى والبحث عنه، وتشخيص المناعة الوجودية ضد الفراغ والاكتئاب العبثي.",
+            en: "Assessing Presence of Meaning and Search for Meaning; diagnostic benchmark for existential resilience.",
+            fr: "Mesure de la présence et de la quête de sens; référence diagnostique de la résilience existentielle.",
+            hi: "जीवन में अर्थ की उपस्थिति और खोज को मापने वाला प्रमुख मनोवैज्ञानिक पैमाना।",
+            de: "Erfassung von gelebtem Lebenssinn und Sinnsuchprozessen; Maßstab existenzieller Resilienz."
         }
     },
     {
         domain: {
-            ar: "تقدير الذات والكفاءة الذاتية",
-            en: "Self-Esteem & Self-Efficacy",
-            fr: "Estime de Soi et Sentiment d'Efficacité",
-            hi: "आत्मसम्मान और आत्म-प्रभावकारिता",
-            de: "Selbstwertgefühl & Selbstwirksamkeit"
+            ar: "المخططات المعرفية اللاتكيفية ونمط البالغ السليم (YSQ-S3)",
+            en: "Early Maladaptive Schemas & Healthy Adult (YSQ-S3)",
+            fr: "Schémas Précoces Inadaptés et Mode Adulte Sain (YSQ-S3)",
+            hi: "प्रारंभिक अस्वास्थ्यकर स्कीमा (YSQ-S3)",
+            de: "Frühe Maladaptive Schemata & Gesunder Erwachsener (YSQ-S3)"
         },
-        citation: "Rosenberg, M. (1965). Society and the Adolescent Self-Image. Princeton University Press; Bandura, A. (1997). Self-Efficacy.",
+        citation: "Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). Schema Therapy: A Practitioner's Guide. Guilford Press.",
         description: {
-            ar: "المقياس العالمي لقياس احترام الذات، قبول العيوب الإنسانية، والإيمان بالقدرة على مواجهة التحديات.",
-            en: "Global standard measuring unconditional self-worth, acceptance of flaws, and confidence in mastering obstacles.",
-            fr: "Échelle de référence mesurant la valeur personnelle inconditionnelle et la confiance face aux défis.",
-            hi: "बिना शर्त आत्मसम्मान, कमियों को स्वीकारने और चुनौतियों का सामना करने के आत्मविश्वास का पैमाना।",
-            de: "Internationaler Standard zur Messung von bedingungslosem Selbstwert und Zuversicht bei Herausforderungen."
+            ar: "تشخيص المعايير الصارمة والناقد الداخلي وتفعيل نمط البالغ السليم للتعافي الوجداني.",
+            en: "Diagnosing early emotional schemas (Unrelenting Standards, Emotional Deprivation) and activating the Healthy Adult mode.",
+            fr: "Diagnostic des schémas précoces et activation du mode adulte sain pour la guérison émotionnelle.",
+            hi: "अत्यधिक कठोर मानकों और आंतरिक आलोचक को पहचानकर स्वस्थ दृष्टिकोण विकसित करने का पैमाना।",
+            de: "Diagnose früher Schemata und Aktivierung des gesunden Erwachsenen zur emotionalen Stabilisierung."
         }
     },
     {
         domain: {
-            ar: "المرونة النفسية والصلابة",
-            en: "Psychological Resilience & Hardiness",
-            fr: "Résilience Psychologique",
-            hi: "मानसिक लचीलापन और सहनशक्ति",
-            de: "Psychologische Resilienz & Widerstandskraft"
+            ar: "نماذج التعلق العاطفي والعلاقات الوثيقة (ECR-R)",
+            en: "Attachment Insecurity & Close Relationships (ECR-R)",
+            fr: "Attachement et Relations Proches (ECR-R)",
+            hi: "लगाव सिद्धांत और घनिष्ठ संबंध (ECR-R)",
+            de: "Bindungssicherheit & Paarbeziehungen (ECR-R)"
         },
-        citation: "Connor, K. M., & Davidson, J. R. (2003). Connor-Davidson Resilience Scale (CD-RISC). Depression and Anxiety.",
+        citation: "Fraley, R. C., Waller, N. G., & Brennan, K. A. (2000). An item response theory analysis of the Experiences in Close Relationships-Revised (ECR-R) scale. Psychological Assessment, 12(3), 315-330; Bowlby, J. (1988). A Secure Base.",
         description: {
-            ar: "تقييم القدرة على التعافي من الشدائد والأزمات وتحويل الإخفاقات إلى خبرات نمو إيجابية.",
-            en: "Assessing bounce-back capacity from adversity and transmuting setbacks into post-traumatic growth.",
-            fr: "Mesure de la capacité à surmonter l'adversité et à transformer les épreuves en leviers de croissance.",
-            hi: "मुसीबतों से तेजी से उबरने और असफलताओं को सकारात्मक अनुभव में बदलने की क्षमता।",
-            de: "Messung der Fähigkeit, Krisen zu bewältigen und Rückschläge in persönliches Wachstum umzuwandeln."
+            ar: "أدق مقياس عالمي لتحديد أبعاد قلق التعلق وتجنب الارتباط ورصد نمط الأمان العاطفي المكتسب.",
+            en: "The global gold-standard instrument for attachment anxiety, attachment avoidance, and earned security.",
+            fr: "L'instrument mondial de référence pour l'anxiété d'attachement, l'évitement et la sécurité acquise.",
+            hi: "लगाव चिंता और दूरी बनाने की प्रवृत्तियों को मापने का वैश्विक मानक पैमाना।",
+            de: "Weltweiter Goldstandard zur Messung von Bindungsangst, Bindungsvermeidung und erworbener Bindungssicherheit."
+        }
+    },
+    {
+        domain: {
+            ar: "التعاطف الذاتي والمرونة الوجدانية (SCS)",
+            en: "Self-Compassion & Emotional Resilience (SCS)",
+            fr: "Autocompassion et Résilience Émotionnelle (SCS)",
+            hi: "आत्म-करुणा और भावनात्मक लचीलापन (SCS)",
+            de: "Selbstmitgefühl & Emotionale Stabilität (SCS)"
+        },
+        citation: "Neff, K. D. (2003). The development and validation of a scale to measure self-compassion. Self and Identity, 2(3), 223-250.",
+        description: {
+            ar: "قياس اللطف بالذات مقابل الحكم القاسي، والاشتراك الإنساني في النقص مقابل الانعزال بالعار.",
+            en: "Assessing Self-Kindness vs. Self-Judgment, Common Humanity vs. Isolation, and Mindful Balance.",
+            fr: "Mesure de la bienveillance envers soi contre le jugement sévère, et de l'humanité partagée contre l'isolement.",
+            hi: "आत्म-दया, मानवीय एकता और आत्म-सहानुभूति का प्रामाणिक मूल्यांकन।",
+            de: "Erfassung von Selbstfreundlichkeit, gemeinsamem Menschsein und Achtsamkeit gegenüber Selbstkritik."
+        }
+    },
+    {
+        domain: {
+            ar: "استراتيجيات مواجهة الأزمات وإدارة الضغوط (WOCQ)",
+            en: "Coping Strategies & Crisis Navigation (WOCQ)",
+            fr: "Stratégies de Coping et Gestion de Crise (WOCQ)",
+            hi: "तनाव और संकट से निपटने की रणनीतियाँ (WOCQ)",
+            de: "Bewältigungsstrategien & Krisennavigation (WOCQ)"
+        },
+        citation: "Folkman, S., & Lazarus, R. S. (1988). Ways of Coping Questionnaire (WOCQ). Consulting Psychologists Press.",
+        description: {
+            ar: "المقياس المعتمد لفرز المواجهة الموجهة نحو المشكلة والمواجهة الانفعالية وإعادة التقييم المعرفي.",
+            en: "Validated assessment distinguishing problem-focused coping, planful problem solving, and positive reappraisal.",
+            fr: "Évaluation validée distinguant le coping centré sur le problème et la réévaluation positive.",
+            hi: "समस्या-समाधान और तार्किक सोच के आधार पर संकट प्रबंधन का मानक पैमाना।",
+            de: "Valides Instrument zur Differenzierung von problemorientierter Bewältigung und kognitiver Neubewertung."
+        }
+    },
+    {
+        domain: {
+            ar: "التناغم العلائقي وإصلاح النزاعات (Gottman Sound Relationship)",
+            en: "Relational Attunement & Conflict Repair (Gottman)",
+            fr: "Accordage Relationnel et Réparation (Gottman)",
+            hi: "संबंध सुधार और संघर्ष निवारण (गॉटमैन)",
+            de: "Beziehungsharmonie & Konfliktdeeskalation (Gottman)"
+        },
+        citation: "Gottman, J. M., & Silver, N. (1999). The Seven Principles for Making Marriage Work. Crown; Gottman, J. M. (1994). What Predicts Divorce?. Lawrence Erlbaum.",
+        description: {
+            ar: "رصد مبادرات الإصلاح العلائقي، وتفكيك فرسان الهدم الأربعة (الازدراء، النقد، الدفاعية، والمماطلة).",
+            en: "Assessment of repair bids, emotional attunement, and neutralizing Gottman's Four Horsemen of Relational Rupture.",
+            fr: "Mesure des tentatives de réparation, de l'accordage affectif et désamorçage du mépris relationnel.",
+            hi: "पारस्परिक विवादों को शांत करने और रिश्तों में कटुता दूर करने का वैज्ञानिक मॉडल।",
+            de: "Erfassung von Beziehungsreparaturversuchen und Überwindung destruktiver Konfliktmuster."
+        }
+    },
+    {
+        domain: {
+            ar: "الكفاءة الذاتية وتجارب الإتقان (GSE)",
+            en: "General Self-Efficacy & Mastery (GSE)",
+            fr: "Auto-Efficacité Générale et Maîtrise (GSE)",
+            hi: "सामान्य आत्म-प्रभावकारिता (GSE)",
+            de: "Allgemeine Selbstwirksamkeit (GSE)"
+        },
+        citation: "Schwarzer, R., & Jerusalem, M. (1995). Generalized Self-Efficacy scale. In J. Weinman et al. (Eds.), Measures in health psychology (pp. 35-37); Bandura, A. (1997). Self-Efficacy: The Exercise of Control.",
+        description: {
+            ar: "المقياس العالمي لقياس الإيمان بالقدرة على التعامل مع المهام المعقدة وتفكيك العجز المكتسب.",
+            en: "Global gold-standard measure of optimistic self-beliefs to cope with difficult demands in life.",
+            fr: "Mesure de référence mondiale de la croyance optimiste en sa capacité d'agir face aux obstacles.",
+            hi: "कठिन परिस्थितियों और अज्ञात चुनौतियों का सामना करने के आत्मविश्वास का पैमाना।",
+            de: "Weltweiter Standard zur Erfassung optimistischer Kompetenzerwartung bei schwierigen Lebensanforderungen."
+        }
+    },
+    {
+        domain: {
+            ar: "الفضائل ومكامن القوة النفسية (VIA-IS)",
+            en: "VIA Signature Character Strengths (VIA-IS)",
+            fr: "Inventaire des Forces de Caractère (VIA-IS)",
+            hi: "चरित्र की ताकत और नैतिक मूल्य (VIA-IS)",
+            de: "Charakterstärken und Tugenden (VIA-IS)"
+        },
+        citation: "Peterson, C., & Seligman, M. E. P. (2004). Character Strengths and Virtues: A Handbook and Classification. Oxford University Press / American Psychological Association.",
+        description: {
+            ar: "التصنيف الإكلينيكي الشامل لـ 24 مكناً للقوة و6 فضائل أخلاقية حاكمة (الحكمة، الشجاعة، الإنسانية، العدالة، الاعتدال، والتسامي).",
+            en: "Comprehensive clinical classification of 24 character strengths under 6 universal moral virtues.",
+            fr: "Classification clinique des 24 forces de caractère sous 6 vertus morales universelles.",
+            hi: "24 मानवीय शक्तियों और 6 सार्वभौमिक सद्गुणों का व्यापक नैदानिक वर्गीकरण।",
+            de: "Umfassende klinische Klassifikation von 24 Charakterstärken unter 6 universellen Tugenden."
+        }
+    },
+    {
+        domain: {
+            ar: "المرونة النفسية والقبول والالتزام (AAQ-2)",
+            en: "Psychological Flexibility & Defusion (AAQ-2)",
+            fr: "Flexibilité Psychologique et Acceptation (AAQ-2)",
+            hi: "मानसिक लचीलापन और स्वीकृति (AAQ-2)",
+            de: "Psychologische Flexibilität & ACT (AAQ-2)"
+        },
+        citation: "Bond, F. W., Hayes, S. C., et al. (2011). Preliminary psychometric properties of the Acceptance and Action Questionnaire-II: A revised measure of psychological inflexibility and experiential avoidance. Behavior Therapy, 42(4), 676-688.",
+        description: {
+            ar: "أداة قياس فك الاندماج المعرفي والمرونة النفسية لملاحقة القيم الإنسانية رغم الألم والشكوك الذهنية.",
+            en: "The standard metric of psychological flexibility, cognitive defusion, and valued action in Acceptance and Commitment Therapy.",
+            fr: "La référence mesurant la flexibilité psychologique, la défusion cognitive et l'action engagée.",
+            hi: "सकारात्मक बदलाव और मानसिक लचीलापन मापने का मानक परीक्षण।",
+            de: "Standardmessinstrument für psychologische Flexibilität und kognitive Defusion in der ACT."
+        }
+    },
+    {
+        domain: {
+            ar: "العزم والمثابرة طويلة الأمد (Grit Scale)",
+            en: "Grit: Passion & Long-Term Perseverance",
+            fr: "La Ténacité et Persévérance Longue Durée (Grit)",
+            hi: "ग्रिट: लगन और दीर्घकालिक धैर्य (Grit)",
+            de: "Grit: Beharrlichkeit und Leidenschaft"
+        },
+        citation: "Duckworth, A. L., Peterson, C., Matthews, M. D., & Kelly, D. R. (2007). Grit: Perseverance and passion for long-term goals. Journal of Personality and Social Psychology, 92(6), 1087-1101.",
+        description: {
+            ar: "المقياس المعتمد للقدرة على المثابرة المستمرة لسنوات في خدمة أهداف كبرى وتجاوز رتابة هضاب التعلم.",
+            en: "Standardized psychometric assessment evaluating consistency of interest and perseverance of effort across multi-year plateaus.",
+            fr: "Mesure psychométrique standardisée de la persévérance et de la passion pour les objectifs à long terme.",
+            hi: "दीर्घकालिक लक्ष्यों के प्रति समर्पण और अटूट धैर्य का वैज्ञानिक पैमाना।",
+            de: "Standardisierte Erfassung von Ausdauer und Zielstrebigkeit über mehrjährige Entwicklungsphasen."
+        }
+    },
+    {
+        domain: {
+            ar: "سيكولوجية الكينونة وتجارب الذروة الوجودية (PEQ)",
+            en: "Peak Experiences & Self-Transcendence (PEQ)",
+            fr: "Expériences Paroxystiques et Dépassement de Soi",
+            hi: "चरम अनुभव और आत्म-साक्षात्कार (PEQ)",
+            de: "Gipfelerlebnisse und Selbsttranszendenz (PEQ)"
+        },
+        citation: "Maslow, A. H. (1968). Toward a Psychology of Being. Van Nostrand Reinhold; Hood, R. W. (1975). The Mysticism Scale (M-Scale). Journal for the Scientific Study of Religion.",
+        description: {
+            ar: "مقياس اختبار حالات الدهشة الوجودية، ذوبان الأنا، والاتصال العضوي بالكون كقمة لتحقيق الذات.",
+            en: "Assessing transcendent awe, oceanic unity, and ego-dissolution as the ultimate marker of self-actualization.",
+            fr: "Mesure de l'émerveillement transcendant, du sentiment d'unité cosmique et du dépassement du moi.",
+            hi: "अहंकार से मुक्ति और ब्रह्मांडीय शांति के चरम अनुभवों का वैज्ञानिक मूल्यांकन।",
+            de: "Erfassung transpersonaler Ehrfurcht und kosmischer Verbundenheit als Gipfel der Selbstverwirklichung."
         }
     }
 ];

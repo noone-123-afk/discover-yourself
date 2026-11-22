@@ -60,35 +60,57 @@ const BookContentGenerator = {
                 ? essayAnswers[eq.id] 
                 : (eq.defaultResponse[lang] || eq.defaultResponse.ar);
             const promptText = eq.prompt[lang] || eq.prompt.en || eq.prompt.ar;
+            const instrumentName = eq.instrument ? (eq.instrument[lang] || eq.instrument.ar) : 'مقياس إكلينيكي معتمد';
             const theoryText = typeof eq.theory === 'object' ? (eq.theory[lang] || eq.theory.ar) : eq.theory;
-            const categoryText = typeof eq.category === 'object' ? (eq.category[lang] || eq.category.ar) : (eq.category || '');
-            const clinicalFocusText = typeof eq.clinicalFocus === 'object' ? (eq.clinicalFocus[lang] || eq.clinicalFocus.ar) : (eq.clinicalFocus || '');
-            const interpText = eq.interpretation ? (eq.interpretation[lang] || eq.interpretation.ar) : 'تكشف إجابتك عن وعي ذاتي متقدم ورغبة صادقة في الاتساق الأخلاقي.';
+            const constructText = eq.construct ? (eq.construct[lang] || eq.construct.ar) : '';
+            const targetText = eq.diagnosticTarget ? (eq.diagnosticTarget[lang] || eq.diagnosticTarget.ar) : '';
+            const outcomeMetricText = eq.outcomeMetric ? (eq.outcomeMetric[lang] || eq.outcomeMetric.ar) : '';
+            const interpText = eq.interpretation ? (eq.interpretation[lang] || eq.interpretation.ar) : 'تكشف استجابتك عن وعي ذاتي متقدم ورغبة صادقة في الاتساق الأخلاقي.';
             const adviceText = eq.advice ? (eq.advice[lang] || eq.advice.ar) : 'واصل كتابة وتدوين يومياتك النفسية لترسيخ هذا الفهم.';
 
             essaySectionHTML += `
-                <div class="p-6 bg-white rounded-2xl border border-gray-300 space-y-4 shadow-sm mb-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider font-mono">سؤال إنشائي #${eq.id} (${eq.code})</span>
-                        <span class="text-[10px] text-gray-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full font-medium">${theoryText}</span>
+                <div class="p-6 bg-white rounded-2xl border border-gray-300 space-y-4 shadow-sm mb-8 page-break">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white bg-amber-900 px-3 py-1 rounded-lg font-mono">بند تشخيصي #${eq.id} (${eq.code})</span>
+                            <span class="text-xs font-bold text-amber-950 bg-amber-100/80 border border-amber-300 px-3 py-1 rounded-lg font-mono">🔬 ${instrumentName}</span>
+                        </div>
+                        ${outcomeMetricText ? `<span class="text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full">📊 ${outcomeMetricText}</span>` : ''}
                     </div>
+
+                    <div class="bg-gray-50/80 p-3.5 rounded-xl border border-gray-200 text-xs space-y-1">
+                        <p><span class="font-bold text-gray-900">📚 المرجعية والنظرية النفسية:</span> <span class="text-gray-700">${theoryText}</span></p>
+                        ${constructText ? `<p><span class="font-bold text-amber-900">🎯 البعد السيكومتري المقاس:</span> <span class="text-gray-800">${constructText}</span></p>` : ''}
+                        ${targetText ? `<p><span class="font-bold text-gray-700">🔍 الغاية التشخيصية:</span> <span class="text-gray-600">${targetText}</span></p>` : ''}
+                    </div>
+
                     <div>
-                        <div class="text-[11px] text-amber-900 font-semibold mb-1">${categoryText}${clinicalFocusText ? ' • ' + clinicalFocusText : ''}</div>
-                        <h5 class="text-sm font-bold text-gray-950 mb-1 leading-relaxed">المحور الإنشائي: ${promptText}</h5>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">نص المثير الاستبصاري المقنن:</span>
+                        <h5 class="text-sm sm:text-base font-bold text-gray-950 leading-relaxed bg-amber-50/50 p-4 rounded-xl border border-amber-200/80">
+                            ${promptText}
+                        </h5>
                     </div>
-                    <div class="p-4 bg-amber-50/40 rounded-xl border border-amber-200/80">
-                        <p class="text-xs font-bold text-gray-800 mb-1">استجابتك وتحليلك الذاتي:</p>
-                        <p class="text-xs text-gray-900 leading-relaxed italic">"${userResp}"</p>
+
+                    <div class="p-4 bg-white rounded-xl border-2 border-dashed border-amber-300">
+                        <span class="text-xs font-bold text-amber-900 block mb-1">✍️ استجابتك الذاتية الحرة الموثقة:</span>
+                        <p class="text-xs sm:text-sm text-gray-900 leading-relaxed italic">"${userResp}"</p>
                     </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1">
-                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
-                            <span class="font-bold text-gray-900 block mb-1">🔍 التحليل السيكومتري لاستجابتك:</span>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5">
+                            <span class="font-bold text-gray-950 flex items-center gap-1.5 text-xs">
+                                <span>🔍</span>
+                                <span>التحليل السيكومتري والتشخيص الإكلينيكي:</span>
+                            </span>
                             <p class="text-gray-700 leading-relaxed">
                                 ${interpText}
                             </p>
                         </div>
-                        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200">
-                            <span class="font-bold text-emerald-950 block mb-1">💡 التوجيه والتمكين التطبيقي:</span>
+                        <div class="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1.5">
+                            <span class="font-bold text-emerald-950 flex items-center gap-1.5 text-xs">
+                                <span>💡</span>
+                                <span>التوجيه والتمكين التطبيقي لتطوير الذات:</span>
+                            </span>
                             <p class="text-emerald-900 leading-relaxed">
                                 ${adviceText}
                             </p>
