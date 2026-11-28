@@ -293,6 +293,23 @@ const SCIENTIFIC_REFERENCES = [
             hi: "लचीलापन अनुसंधान संदर्भ पहचान, विविध रणनीतियों और प्रतिक्रिया की समीक्षा पर बल देता है। मंच का संकेत इन सभी को नहीं मापता। श्वसन अध्ययन में एक महीने तक प्रतिदिन पाँच मिनट का अभ्यास था।",
             de: "Forschung zur Flexibilität betont Kontextsensibilität, ein vielfältiges Repertoire und Rückmeldung. Die Plattformanzeige misst diese Komponenten nicht vollständig. Die Atemstudie untersuchte fünf Minuten tägliche Praxis über einen Monat."
         }
+    },
+    {
+        domain: {
+            ar: "القيم الإنسانية الأساسية (إطار شوارتز)",
+            en: "Basic Human Values (Schwartz Framework)",
+            fr: "Valeurs humaines fondamentales (cadre de Schwartz)",
+            hi: "मूल मानवीय मूल्य (श्वार्ट्ज़ रूपरेखा)",
+            de: "Grundlegende menschliche Werte (Schwartz-Rahmen)"
+        },
+        citation: "Schwartz, S. H. (2012). An overview of the Schwartz theory of basic values. Online Readings in Psychology and Culture, 2(1). https://doi.org/10.9707/2307-0919.1116",
+        description: {
+            ar: "الإطار النظري للقيم العشر الأساسية. بنود الموقع صياغة استكشافية مستقلة وليست PVQ-21 أو نسخة مقننة.",
+            en: "The theoretical framework for ten basic values. The site's items are original exploratory wording, not the PVQ-21 or a validated adaptation.",
+            fr: "Cadre théorique des dix valeurs fondamentales. Les items du site sont des formulations exploratoires originales, et non le PVQ-21 ou une adaptation validée.",
+            hi: "दस मूल्यों की सैद्धांतिक रूपरेखा। साइट के कथन मौलिक खोजपरक भाषा हैं, PVQ-21 या मान्य अनुवाद नहीं।",
+            de: "Theoretischer Rahmen für zehn Grundwerte. Die Aussagen der Website sind eigene explorative Formulierungen, keine PVQ-21- oder validierte Übersetzung."
+        }
     }
 ];
 
