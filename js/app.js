@@ -5,6 +5,7 @@
 // ==========================================
 
 let currentLang = 'ar';
+const SUPPORTED_LANGUAGES = new Set(['ar','en']);
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
 let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_values_exploration_v6')) || 0;
 let userAnswers = JSON.parse(localStorage.getItem('psy_answers_values_exploration_v6')) || {};
@@ -53,6 +54,7 @@ function setLikertScaleForAxis(axis) {
 
 // تطبيق اللغة على كافة عناصر الصفحة
 function applyLanguage(lang) {
+    if (!SUPPORTED_LANGUAGES.has(lang)) lang = 'en';
     currentLang = lang;
     const t = window.I18N_DATA[lang];
     if (!t) return;
@@ -137,6 +139,24 @@ function applyLanguage(lang) {
     document.getElementById('lblConfidence').innerText = t.report.confidenceLabel;
     document.getElementById('radarMapTitle').innerText = t.report.radarTitle;
     document.getElementById('swotMapTitle').innerText = t.report.swotTitle;
+    const reportTextIds = currentLang === "en" ? {
+        facetScoresTitle: t.report.facetScoresTitle, facetScoresIntro: t.report.facetScoresIntro, facetDomainsSubhead: t.report.facetDomainsSubhead,
+        eqPanelTitle: t.report.eqPanelTitle, eqPanelDesc: t.report.eqPanelDesc, attachmentIntro: t.report.attachmentIntro,
+        attachmentCutoffNote: t.report.attachmentCutoffNote, copingIntro: t.report.copingIntro, copingGroupingNote: t.report.copingGroupingNote,
+        attachmentProfileTitle: 'Close-relationship self-reflection', copingProfileTitle: 'Coping responses in context'
+    } : {
+        facetScoresTitle: 'ملف السمات والمهارات العاطفية',
+        facetScoresIntro: 'هذه صياغات أصلية مستوحاة من مجالات نموذج السمات الخمس، وليست نسخة BFI-2 الرسمية ولا مقياساً عربياً مقنناً. الدرجات وصفية لإجاباتك ولا تقارن بمعايير سكانية أو تشخّص حالة.',
+        facetDomainsSubhead: 'أبعاد السمات الخمس',
+        eqPanelTitle: 'الاستكشاف العاطفي: أربعة أبعاد',
+        eqPanelDesc: 'محور أصلي من 16 عبارة مستوحاة من بنية WLEIS، بمقياس خماسي وصياغات معكوسة خاصة بهذه المنصة؛ ليس تطبيقاً معيارياً أو ترجمة معتمدة للمقياس.',
+        attachmentIntro: 'عبارات أصلية من 12 بنداً مستوحاة من بُعدي القلق والتجنب في أبحاث العلاقات القريبة. ليست نسخة ECR-S/ECR-R-12 الرسمية ولا ترجمة عربية متحققة. يُقرأ المتوسطان وصفياً، ويتغير الشعور بالقرب باختلاف العلاقة والسياق.',
+        attachmentCutoffNote: 'تستخدم الأرباع نقطة المنتصف (3 من 5) كقاعدة وصفية داخل الموقع، لا كحد معياري. إذا كانت الدرجة قريبة من المنتصف فقد يتغير اسم الربع بفارق صغير في الإجابات.',
+        copingIntro: '28 عبارة أصلية مستوحاة من مجالات Brief COPE، مع إضافة إلهاء رقمي/سلوكي بدلاً من أسئلة تعاطي المواد. ليست بنود المقياس الرسمي ولا تستخدم معاييره. تُعرض متوسطات الاستراتيجيات كلٌّ على حدة، فطريقة المواجهة قد تفيد أو تعيق بحسب الظرف والجرعة والسياق.',
+        copingGroupingNote: 'المجموعات الثلاث منظور وصفي من إعداد المنصة، وليست درجات كلية معيارية. لا توجد هنا درجة كلية واحدة للمواجهة، ولا تُفسر النتائج كتشخيص.',
+        attachmentProfileTitle: 'استكشاف القرب والأمان في العلاقات', copingProfileTitle: 'استراتيجياتك في مواجهة الضغط'
+    };
+    Object.entries(reportTextIds).forEach(([id,text])=>{ const el=document.getElementById(id); if(el) el.innerText=text; });
 
     document.getElementById('swotSTitle').innerText = `✅ ${t.report.swotS}`;
     document.getElementById('swotWTitle').innerText = `⚠️ ${t.report.swotW}`;
@@ -432,8 +452,63 @@ function finishAssessment() {
 }
 
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
+
+function renderEnglishAssessmentReport(profile) {
+    const {facetScores: f, domainScores: d, emotionalIntelligenceMean: eiMean, attachmentProfile: att, copingGroupScores: groups, copingFlexibilityPotential} = profile;
+    const name = currentUser?.name || "Reader";
+    const domains={extraversion:"Extraversion",agreeableness:"Agreeableness",conscientiousness:"Conscientiousness",neuroticism:"Negative emotionality",openness:"Open-mindedness"};
+    const facets={sociability:"Sociability",assertiveness:"Assertiveness",energy:"Energy",compassion:"Compassion",respect:"Respectfulness",trust:"Trust",organization:"Organization",productiveness:"Productiveness",responsibility:"Responsibility",anxiety:"Worry",depression:"Low mood",volatility:"Emotional variability",curiosity:"Intellectual curiosity",aesthetics:"Aesthetic appreciation",imagination:"Imagination",emotional_self_appraisal:"Awareness of your own emotions",others_emotion_appraisal:"Awareness of others’ emotions",use_of_emotion:"Using emotion to support thinking",regulation_of_emotion:"Emotion regulation",attachment_anxiety:"Attachment anxiety",attachment_avoidance:"Discomfort with closeness",active_coping:"Active coping",planning:"Planning",instrumental_support:"Practical support",emotional_support:"Emotional support",venting:"Expressing feelings",denial:"Denial",behavioral_disengagement:"Behavioral disengagement",self_distraction:"Mental distraction",substitute_escape:"Substitute escape",spiritual_coping:"Spiritual coping",positive_reframing:"Positive reframing",humor:"Humor",acceptance:"Acceptance",self_blame:"Self-blame",self_direction:"Self-direction",stimulation:"Stimulation",hedonism:"Hedonism",achievement_values:"Achievement",power:"Power and influence",security:"Security",conformity:"Conformity",tradition:"Tradition",benevolence:"Benevolence",universalism:"Universalism"};
+    const keys=["sociability","assertiveness","energy","compassion","respect","trust","organization","productiveness","responsibility","anxiety","depression","volatility","curiosity","aesthetics","imagination"];
+    const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const show=x=>Number.isFinite(x)?x.toFixed(2)+" / 5":"Not available";
+    const card=(key)=>{const v=f[key];const w=Number.isFinite(v)?Math.max(0,Math.min(100,((v-1)/4)*100)):0;return `<div class="rounded-xl bg-white border border-beige-300 p-4"><div class="flex justify-between gap-3 text-sm"><span class="font-semibold">${facets[key]||key}</span><strong>${show(v)}</strong></div><div class="mt-2 h-2 rounded bg-beige-200"><div class="h-2 rounded bg-luxury-gold" style="width:${w}%"></div></div></div>`};
+    const sorted=Object.entries(domains).filter(([k])=>Number.isFinite(d[k])).sort((a,b)=>b[1]-a[1]);
+    const topDomain=sorted[0]?.[0]||"openness";
+    const topValue=(profile.valuesProfile?.top||[])[0];
+    const valNames={self_direction:"Self-direction",stimulation:"Stimulation",hedonism:"Hedonism",achievement_values:"Achievement",power:"Power and influence",security:"Security",conformity:"Conformity",tradition:"Tradition",benevolence:"Benevolence",universalism:"Universalism"};
+    const title=`Your Self-Reflection Map: ${domains[topDomain]} & ${topValue?valNames[topValue.key]:"Your Priorities"}`;
+    document.getElementById("reportBannerBadge").innerText="Your responses are complete";
+    document.getElementById("reportBannerTitlePrefix").innerText="Your self-reflection summary,";
+    document.getElementById("reportHeaderName").innerText=name;
+    document.getElementById("reportBannerDesc").innerText="This descriptive summary organizes your responses for reflection. It is not a diagnosis, a standardized assessment, or a comparison with population norms.";
+    document.getElementById("archetypeName").innerText="A pattern in these responses";
+    document.getElementById("archetypeSummary").innerText=`Among the five personality domains, your highest average in this response set was ${domains[topDomain]} (${show(d[topDomain])}). Treat this as a prompt to explore, not as a defining label.`;
+    document.getElementById("coverArchetype").innerText="A snapshot for reflection";
+    document.getElementById("coverBookTitle").innerText=title;
+    document.getElementById("coverBookTitleVisual").innerText=title;
+    document.getElementById("coverAuthorName").innerText=name;
+    document.getElementById("confidenceScore").innerText="Exploratory; not norm-referenced";
+    window.PsychometricEngine.renderRadarChart("radarChart",d,currentLang);
+    const fc=document.getElementById("facetScoresList"); if(fc)fc.innerHTML=keys.map(card).join("");
+    const eqKeys=["emotional_self_appraisal","others_emotion_appraisal","use_of_emotion","regulation_of_emotion"];
+    const eq=document.getElementById("eqFacetScoresList");if(eq)eq.innerHTML=eqKeys.map(card).join("");
+    const eo=document.getElementById("eqOverallScore");if(eo)eo.innerText=Number.isFinite(eiMean)?`Descriptive average across four response areas: ${show(eiMean)}`:"";
+    window.PsychometricEngine.renderEmotionalFacetRadar("emotionalFacetRadar",f,currentLang);
+    const attachment=document.getElementById("attachmentProfileResult");
+    const attachmentLabels={secure:"Lower anxiety and lower avoidance in these answers",anxious:"Higher anxiety and lower avoidance in these answers",dismissive:"Lower anxiety and higher avoidance in these answers",fearful:"Higher anxiety and higher avoidance in these answers"};
+    if(attachment) attachment.innerHTML=`<div class="p-4 bg-white border border-beige-300 rounded-xl"><span class="text-xs">Attachment anxiety</span><p class="text-lg font-bold">${show(att.anxiety)}</p></div><div class="p-4 bg-white border border-beige-300 rounded-xl"><span class="text-xs">Discomfort with closeness</span><p class="text-lg font-bold">${show(att.avoidance)}</p></div><div class="md:col-span-2 p-4 rounded-xl bg-beige-100"><span class="text-xs">Descriptive midpoint grouping (3/5; not a validated cutoff)</span><p class="font-bold mt-1">${attachmentLabels[att.style]||"Not enough responses"}</p>${att.nearCutoff?'<p class="text-xs mt-2">A score is close to the midpoint; a small response change could change the descriptive grouping.</p>':""}</div>`;
+    const ag=document.getElementById("attachmentProfileGraphic");
+    if(ag&&Number.isFinite(att.anxiety)&&Number.isFinite(att.avoidance)){const x=30+((att.avoidance-1)/4)*240,y=30+((5-att.anxiety)/4)*160;ag.setAttribute("aria-label","Descriptive plot of self-reported attachment anxiety and avoidance");ag.innerHTML=`<rect x="30" y="30" width="120" height="80" fill="#faf7f0" stroke="#d8cbb4"/><rect x="150" y="30" width="120" height="80" fill="#f5eadf" stroke="#d8cbb4"/><rect x="30" y="110" width="120" height="80" fill="#f3f1e9" stroke="#d8cbb4"/><rect x="150" y="110" width="120" height="80" fill="#efe7dc" stroke="#d8cbb4"/><text x="90" y="72" text-anchor="middle" font-size="10">Lower avoidance</text><text x="210" y="72" text-anchor="middle" font-size="10">Higher on both</text><text x="90" y="150" text-anchor="middle" font-size="10">Lower on both</text><text x="210" y="150" text-anchor="middle" font-size="10">Higher avoidance</text><circle cx="${x}" cy="${y}" r="7" fill="#9a742f" stroke="#fff" stroke-width="2"/><text x="150" y="212" text-anchor="middle" font-size="10">Avoidance: lower ← → higher</text><text x="10" y="112" text-anchor="middle" font-size="10" transform="rotate(-90 10 112)">Anxiety: higher ↑</text>`;}
+    const copeKeys=["active_coping","planning","instrumental_support","emotional_support","venting","denial","behavioral_disengagement","self_distraction","substitute_escape","spiritual_coping","positive_reframing","humor","acceptance","self_blame"];
+    const cl=document.getElementById("copingFacetScores");if(cl)cl.innerHTML=copeKeys.map(card).join("");
+    const groupLabels={potentiallySupportive:"Responses that may be supportive",situationalExpression:"Expressing feelings (context-dependent)",potentiallyCostlyWhenOverused:"Responses that may become costly when overused"};
+    const cg=document.getElementById("copingGroupScores");if(cg)cg.innerHTML=Object.entries(groups||{}).map(([k,v])=>`<div class="p-4 rounded-xl bg-beige-100"><span class="text-xs">${groupLabels[k]||k}</span><p class="text-lg font-bold mt-1">${show(v)}</p></div>`).join("");
+    const flex=document.getElementById("copingFlexibilityHint");if(flex)flex.innerText=copingFlexibilityPotential?"Your responses were relatively high on both active coping and acceptance. This is a descriptive co-occurrence, not a measure of flexible switching or fit to context.":"A coping-flexibility indicator is not assigned. Active coping and acceptance are shown separately; context matters.";
+    const valueEntries=Object.entries(profile.valuesProfile?.scores||{}).map(([k,v])=>({k,v})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v);
+    const topTools=copeKeys.filter(k=>["active_coping","planning","instrumental_support","emotional_support","spiritual_coping","positive_reframing","humor","acceptance"].includes(k)).map(k=>({k,v:f[k]})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v);
+    const costly=copeKeys.filter(k=>["denial","behavioral_disengagement","self_distraction","substitute_escape","self_blame"].includes(k)).map(k=>({k,v:f[k]})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v)[0];
+    document.getElementById("swotMapTitle").innerText="Cross-domain reflection prompts";
+    document.getElementById("swotStrengthsList").innerHTML=`<li>Your highest Big Five-inspired domain in this response set is ${domains[topDomain]} (${show(d[topDomain])}).</li><li>One comparatively frequent potentially supportive coping response is ${topTools[0]?facets[topTools[0].k]:"not available"}.</li>`;
+    document.getElementById("swotGrowthList").innerHTML=`<li>Consider where the lowest-rated personality domain may matter in a particular setting; a lower score is not a deficit.</li><li>${costly?"Your most frequently reported response in the potentially costly-when-overused group is "+facets[costly.k]+". Its effect depends on context.":"No response in this group stands out clearly."}</li>`;
+    document.getElementById("swotOpportunitiesList").innerHTML=`<li>Explore work settings that align with your relatively higher values: ${valueEntries.slice(0,3).map(x=>valNames[x.k]).join(", ")||"not available"}.</li><li>These are questions for exploration, not career recommendations.</li>`;
+    document.getElementById("swotThreatsList").innerHTML=`<li>Notice situations where stress, limited support, or conflicting priorities make your usual responses less helpful.</li><li>This summary cannot predict risk or diagnose a condition.</li>`;
+    const toc=document.getElementById("bookChaptersList");
+    if(toc)toc.innerHTML=[["Opening","How to use this workbook"],["Chapter 1","Personality patterns"],["Chapter 2","Emotional self-reflection"],["Chapter 3","Closeness and relationships"],["Chapter 4","Coping responses in context"],["Chapter 5","Values and priorities"],["Chapter 6","Integration and a 90-day plan"],["Appendix","References and support"],["Journal","Five reflection pages"]].map(([n,t])=>`<div class="p-3 bg-white rounded-xl border border-beige-300"><p class="font-bold text-sm">${n}</p><p class="text-xs">${t}</p></div>`).join("");
+}
+
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
+    if (currentLang === "en") { renderEnglishAssessmentReport(activeProfileResult); return; }
     const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, attachmentProfile, copingGroupScores, copingFlexibilityPotential, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
@@ -450,7 +525,7 @@ function renderAssessmentReport() {
 
     document.getElementById('confidenceScore').innerText = t.report.confidenceHigh;
 
-    window.PsychometricEngine.renderRadarChart('radarChart', axisScores, currentLang);
+    window.PsychometricEngine.renderRadarChart('radarChart', domainScores, currentLang);
     const facetContainer = document.getElementById('facetScoresList');
     if (facetContainer) {
         const names = window.FACET_NAMES || {};
