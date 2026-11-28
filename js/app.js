@@ -1,7 +1,7 @@
 // ==========================================
 // js/app.js - Main Application Controller
 // Five core exploratory axes (136 Likert items)
-// Self-Exploration Book Engine & Direct PDF Downloader
+// Self-exploration results and manual book-purchase requests
 // ==========================================
 
 let currentLang = 'ar';
@@ -172,6 +172,25 @@ function applyLanguage(lang) {
     document.getElementById('dedicationHeading').innerText = t.book.dedicationTitle;
     document.getElementById('bookDedicationText').innerText = `"${t.book.dedicationBody}"`;
     document.getElementById('tocHeaderTitle').innerText = t.book.tocTitle;
+    const bookTextIds = {
+        btnPreviewBook: t.book.previewBtn,
+        bookPurchaseTitle: t.book.purchaseTitle,
+        bookPurchaseDetails: t.book.purchaseDetails,
+        bookPurchaseProcess: t.book.purchaseProcess,
+        btnBookPurchaseWhatsapp: t.book.whatsappCta,
+        btnBookPurchaseEmail: t.book.emailCta,
+        readerBookTitle: t.book.readerTitle,
+        readerBookSubtitle: t.book.readerSubtitle,
+        readerPurchaseBtn: t.book.btnDownload,
+        supervisorTitle: t.about.supervisorTitle,
+        supervisorCredentials: t.about.supervisorCredentials,
+        supervisorClarification: t.about.supervisorClarification,
+        supervisorContact: t.about.supervisorContact,
+        supervisorEmailLink: t.about.supervisorEmailLabel,
+        contactSupervisorEmailLink: t.about.supervisorEmailLabel
+    };
+    Object.entries(bookTextIds).forEach(([id,text])=>{const el=document.getElementById(id);if(el)el.innerText=text;});
+
     document.getElementById('btnDownloadBook').innerText = t.book.btnDownload;
     document.getElementById('btnCustomizeBook').innerText = t.book.btnCustomize;
 
@@ -503,7 +522,7 @@ function renderEnglishAssessmentReport(profile) {
     document.getElementById("swotOpportunitiesList").innerHTML=`<li>Explore work settings that align with your relatively higher values: ${valueEntries.slice(0,3).map(x=>valNames[x.k]).join(", ")||"not available"}.</li><li>These are questions for exploration, not career recommendations.</li>`;
     document.getElementById("swotThreatsList").innerHTML=`<li>Notice situations where stress, limited support, or conflicting priorities make your usual responses less helpful.</li><li>This summary cannot predict risk or diagnose a condition.</li>`;
     const toc=document.getElementById("bookChaptersList");
-    if(toc)toc.innerHTML=[["Opening","How to use this workbook"],["Chapter 1","Personality patterns"],["Chapter 2","Emotional self-reflection"],["Chapter 3","Closeness and relationships"],["Chapter 4","Coping responses in context"],["Chapter 5","Values and priorities"],["Chapter 6","Integration and a 90-day plan"],["Appendix","References and support"],["Journal","Five reflection pages"]].map(([n,t])=>`<div class="p-3 bg-white rounded-xl border border-beige-300"><p class="font-bold text-sm">${n}</p><p class="text-xs">${t}</p></div>`).join("");
+    if(toc)toc.innerHTML=window.BookContentGenerator.getChapterTeasers(currentLang).map((ch,i)=>`<div class="p-3.5 bg-white rounded-2xl border border-beige-300"><p class="font-bold text-charcoal-900 text-xs sm:text-sm">${i+1}. ${ch.title}</p><p class="text-[11px] text-charcoal-800/70 mt-0.5">${ch.teaser}</p></div>`).join("");
 }
 
 function renderAssessmentReport() {
@@ -605,20 +624,13 @@ function renderAssessmentReport() {
     document.getElementById('swotThreatsList').innerHTML = threats.map(t => `<li>${t}</li>`).join('');
 
     const tocContainer = document.getElementById('bookChaptersList');
-    if (tocContainer && matchedArchetype.bookChapters) {
-        tocContainer.innerHTML = matchedArchetype.bookChapters.map(ch => {
-            const chTitle = ch.title[currentLang] || ch.title.en || ch.title.ar;
-            const chTeaser = ch.teaser[currentLang] || ch.teaser.en || ch.teaser.ar;
-            return `
-                <div class="p-3.5 bg-white rounded-2xl border border-beige-300 flex items-center justify-between gap-4">
-                    <div>
-                        <p class="font-bold text-charcoal-900 text-xs sm:text-sm">${chTitle}</p>
-                        <p class="text-[11px] text-charcoal-800/70 mt-0.5">${chTeaser}</p>
-                    </div>
-                    <span class="text-luxury-gold font-bold text-xs whitespace-nowrap">${t.book.pagePrefix} ${ch.page}</span>
-                </div>
-            `;
-        }).join('');
+    if (tocContainer) {
+        tocContainer.innerHTML = window.BookContentGenerator.getChapterTeasers(currentLang).map((ch,index) => `
+            <div class="p-3.5 bg-white rounded-2xl border border-beige-300">
+                <p class="font-bold text-charcoal-900 text-xs sm:text-sm">${index+1}. ${ch.title}</p>
+                <p class="text-[11px] text-charcoal-800/70 mt-0.5">${ch.teaser}</p>
+            </div>
+        `).join('');
     }
 }
 
@@ -659,24 +671,9 @@ function saveBookEdits() {
 
 // ==================== قارئ الكتاب الفاخر التفاعلي ====================
 function openBookReader() {
-    const matchedArchetype = (activeProfileResult && activeProfileResult.matchedArchetype) 
-        ? activeProfileResult.matchedArchetype 
-        : window.ARCHETYPES_REGISTRY[0];
-
-    const bookHtml = window.BookContentGenerator.generateFullBookHTML(
-        currentUser,
-        matchedArchetype,
-        userAnswers,
-        currentLang,
-        activeProfileResult
-    );
-
+    const preview = window.BookContentGenerator.generateBookTeaserHTML(currentUser, activeProfileResult, currentLang);
     const container = document.getElementById('bookReaderContentContainer');
-    if (container) {
-        container.innerHTML = bookHtml;
-        attachWorkbookPersistence(container);
-    }
-
+    if (container) container.innerHTML = preview;
     const modal = document.getElementById('bookReaderModal');
     if (modal) {
         modal.classList.remove('hidden');
@@ -692,59 +689,19 @@ function closeBookReader() {
     }
 }
 
-// ==================== تحميل وتنزيل ملف الـ PDF المباشر ====================
-function downloadBookDirectPDF() {
-    const statusMsg = document.getElementById('downloadStatusMsg');
-    if (statusMsg) {
-        statusMsg.classList.remove('hidden');
-        statusMsg.innerText = currentLang === 'ar' 
-            ? '⏳ جاري تجهيز ملخصك الشخصي كملف PDF، سيبدأ التنزيل تلقائياً خلال لحظات...' 
-            : '⏳ Preparing your personal summary as a PDF. The download will begin shortly...';
+// ==================== طلب النسخة الكاملة بعد ترتيب الدفع ====================
+function requestFullBook() {
+    const message = currentLang === 'ar'
+        ? 'مرحباً، أرغب بشراء كتاب الاستكشاف الذاتي المخصص بسعر 10 دولارات. يرجى إبلاغي بطرق الدفع المتاحة. أعلم أن النسخة الكاملة تُرسل بعد التحقق اليدوي من الدفع.'
+        : 'Hello, I would like to purchase the personalized self-reflection book for $10. Please let me know the available payment methods. I understand the full PDF is sent after payment is manually verified.';
+    const status = document.getElementById('downloadStatusMsg');
+    if (status) {
+        status.classList.remove('hidden');
+        status.innerText = currentLang === 'ar'
+            ? 'سيُفتح واتساب لترتيب الدفع. لا يعالج الموقع الدفع أو يتحقق منه تلقائياً.'
+            : 'WhatsApp will open to arrange payment. This site does not process or verify payments automatically.';
     }
-
-    const matchedArchetype = (activeProfileResult && activeProfileResult.matchedArchetype) 
-        ? activeProfileResult.matchedArchetype 
-        : window.ARCHETYPES_REGISTRY[0];
-
-    const bookHtml = window.BookContentGenerator.generateFullBookHTML(
-        currentUser,
-        matchedArchetype,
-        userAnswers,
-        currentLang,
-        activeProfileResult
-    );
-
-    const stage = document.getElementById('pdfRenderStage');
-    stage.innerHTML = bookHtml;
-    attachWorkbookPersistence(stage);
-
-    const authorName = currentUser && currentUser.name ? currentUser.name : (currentLang === 'ar' ? 'أحمد' : 'User');
-    const bookTitle = matchedArchetype.title[currentLang] || matchedArchetype.title.ar;
-    const cleanFileName = `${bookTitle}_${authorName}_Master_Book.pdf`.replace(/[\s\/:*?"<>|]+/g, '_');
-
-    const opt = {
-        margin: [6, 6, 6, 6],
-        filename: cleanFileName,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-    };
-
-    if (window.html2pdf) {
-        window.html2pdf().set(opt).from(stage.firstElementChild).save().then(() => {
-            if (statusMsg) {
-                statusMsg.innerText = currentLang === 'ar'
-                    ? '✅ تم تنزيل الملخص بنجاح! تفقد مجلد التنزيلات في جهازك.'
-                    : '✅ Your summary has been downloaded successfully! Check your Downloads folder.';
-            }
-        }).catch(err => {
-            console.error('PDF generation error, switching to print fallback:', err);
-            window.print();
-        });
-    } else {
-        window.print();
-    }
+    window.open('https://wa.me/962770795947?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
 }
 
 // ملفات تعريف الارتباط
