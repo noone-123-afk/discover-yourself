@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="htmlPageTitle">اكتشف ذاتك | المنصة السيكومترية الشاملة</title>
+    <title id="htmlPageTitle">اكتشف ذاتك | الاستكشاف الذاتي</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js CDN -->
@@ -112,7 +112,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold tracking-tight text-charcoal-900 leading-none" id="brandTitle">اكتشف ذاتك</h1>
-                    <span class="text-[10px] tracking-widest text-beige-900 uppercase font-semibold block mt-1" id="brandSub">المنظومة السيكومترية العلمية المتكاملة</span>
+                    <span class="text-[10px] tracking-widest text-beige-900 uppercase font-semibold block mt-1" id="brandSub">أداة متقدمة للاستكشاف الذاتي والتثقيف النفسي</span>
                 </div>
             </div>
 
@@ -155,7 +155,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 bg-beige-200/80 border border-beige-300 px-3.5 py-1.5 rounded-full text-xs font-semibold text-beige-900 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-luxury-gold"></span>
-                        <span id="hero-badge">أشمل منظومة سيكومترية علمية متكاملة</span>
+                        <span id="hero-badge">أداة للاستكشاف الذاتي والتثقيف النفسي</span>
                     </div>
 
                     <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-charcoal-900" id="hero-title">
@@ -163,7 +163,7 @@
                     </h2>
 
                     <p class="text-base sm:text-lg text-charcoal-800/80 leading-relaxed max-w-2xl" id="hero-desc">
-                        ليس مجرد استبيان عابر؛ بل مقياس نفسي دقيق مكون من 320 سؤالاً عبر 15 محوراً علمياً، يحلل السمات الكبرى، الذكاء العاطفي، وأنماط التعلق، ويتوج بإنتاج كتابك الشخصي المخصص "ذاتي وأنا" المطبوع لك خصيصاً.
+                        أداة متقدمة للاستكشاف الذاتي والتثقيف النفسي، تضم أسئلة تأملية في مجالات متعددة. تساعدك الإجابات على تنظيم أفكارك، ولا تمثل قياساً معيارياً أو تشخيصاً.
                     </p>
 
                     <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -180,11 +180,11 @@
                     <div class="grid grid-cols-3 gap-6 pt-6 border-t border-beige-300/60 max-w-lg">
                         <div>
                             <p class="text-3xl font-extrabold text-charcoal-900">320</p>
-                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-1-label">سؤالاً سيكومترياً دقيقاً</p>
+                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-1-label">بنداً للتأمل الذاتي</p>
                         </div>
                         <div>
                             <p class="text-3xl font-extrabold text-charcoal-900">15</p>
-                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-2-label">محوراً نفسياً معتمداً</p>
+                            <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-2-label">مجالاً للاستكشاف</p>
                         </div>
                         <div>
                             <p class="text-3xl font-extrabold text-charcoal-900">11</p>
@@ -202,6 +202,10 @@
                             تسجيل فوري ببريدك الإلكتروني واسمك دون الحاجة لانتظار كود أو رسالة تفعيل، لحفظ تقدمك واستخراج كتابك.
                         </p>
 
+<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-charcoal-800 leading-relaxed mb-4" role="note" aria-labelledby="clinical-disclaimer-title">
+                                <p class="font-bold mb-1" id="clinical-disclaimer-title">تنويه مهني هام</p>
+                                <p id="clinical-disclaimer-body">صُممت هذه الأداة للاستكشاف الذاتي والتثقيف النفسي وتنمية الوعي بالذات فقط. لا تُعد نتائجها تشخيصاً سريرياً أو بديلاً عن التقييم لدى أخصائي أو طبيب نفسي مرخص. إذا كنت تمر بضائقة نفسية أو أزمة حادة، فتوجّه فوراً لطلب المساعدة المهنية المتخصصة.</p>
+                            </div>
                         <form id="authForm" onsubmit="handleQuickAuth(event)" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lbl-name">اسمك الكريم (أو اللقب المفضل للكتاب)</label>
@@ -211,8 +215,8 @@
                                 <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lbl-email">البريد الإلكتروني</label>
                                 <input type="email" id="inputEmail" required placeholder="name@example.com" class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
                             </div>
-                            <div class="text-[11px] text-charcoal-800/60 leading-tight" id="auth-agree-text">
-                                بالمتابعة، أنت توافق على سياسة الخصوصية وضمان سرية بيانات التقييم بالكامل.
+                                                        <div class="text-[11px] text-charcoal-800/60 leading-tight" id="auth-agree-text">
+                                بالمواصلة، تقرّ بأن هذه الأداة للاستكشاف والتثقيف فقط وليست للتشخيص أو بديلاً عن الرعاية النفسية المهنية.
                             </div>
                             <button type="submit" class="w-full bg-charcoal-900 text-beige-50 font-bold py-3.5 rounded-xl hover:bg-black transition text-sm flex justify-center items-center gap-2 shadow-md">
                                 <span id="btn-auth-submit">دخول وتجهيز التقييم السيكومتري</span>
@@ -294,7 +298,7 @@
                                 🔬 أداة القياس المعتمدة
                             </span>
                             <span id="essayOutcomeBadge" class="text-[11px] font-bold text-emerald-900 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
-                                📊 النتيجة التشخيصية
+                                🧭 الخريطة الاستكشافية لأبعادك
                             </span>
                         </div>
                         <p id="essayTheoryDetail" class="text-charcoal-800 text-[11px] leading-relaxed">
@@ -358,18 +362,14 @@
 
                     <div class="mt-8 pt-6 border-t border-beige-300/80 space-y-3">
                         <div class="flex justify-between text-xs">
-                            <span class="text-charcoal-800/80" id="lblConfidence">مؤشر الثقة بالنتائج:</span>
-                            <span class="font-bold text-emerald-600" id="confidenceScore">94% (مرتفع جداً - موثوق)</span>
-                        </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-charcoal-800/80" id="lblLieScale">مقياس الصدق وتجنب المثالية (Lie Scale):</span>
-                            <span class="font-bold text-charcoal-900" id="lieScore">واقعي وصادق (غير متكلف)</span>
+                            <span class="text-charcoal-800/80" id="lblConfidence">طبيعة النتائج:</span>
+                            <span class="font-bold text-emerald-700" id="confidenceScore">استكشافية وغير معيارية</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7 luxury-card p-6 sm:p-8 rounded-3xl flex flex-col items-center justify-center">
-                    <h4 class="text-sm font-bold text-charcoal-900 self-start mb-2" id="radarMapTitle">خريطة الأبعاد النفسية الكبرى (Radar Map)</h4>
+                    <h4 class="text-sm font-bold text-charcoal-900 self-start mb-2" id="radarMapTitle">مؤشرات إجاباتك (غير معيارية)</h4>
                     <div class="w-full max-w-md h-80 flex items-center justify-center">
                         <canvas id="radarChart"></canvas>
                     </div>
@@ -378,7 +378,7 @@
 
             <!-- مصفوفة SWOT الشخصية -->
             <div class="luxury-card p-8 rounded-3xl space-y-6" id="swotContainer">
-                <h4 class="text-xl font-bold text-charcoal-900" id="swotMapTitle">مصفوفة التحليل النفسي الاستراتيجي (Personal SWOT)</h4>
+                <h4 class="text-xl font-bold text-charcoal-900" id="swotMapTitle">ملخص للتأمل الذاتي</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
                         <h5 class="font-bold text-emerald-900 text-sm mb-2" id="swotSTitle">✅ نقاط القوة الجوهرية (Strengths)</h5>
@@ -488,28 +488,28 @@
             <div class="text-center space-y-3">
                 <h3 class="text-3xl font-extrabold text-charcoal-900" id="about-title">عن منصة اكتشف ذاتك</h3>
                 <p class="text-sm text-charcoal-800/80 max-w-xl mx-auto" id="about-sub">
-                    صرح علمي سيكومتري أسس لتمكين الإنسان من فهم ذاته بعمق وموضوعية.
+                    أداة للتأمل والاستكشاف الذاتي والتثقيف النفسي.
                 </p>
             </div>
             <div class="luxury-card p-8 rounded-3xl space-y-6 text-sm leading-relaxed text-charcoal-800">
                 <p id="about-p1">
-                    نؤمن في «اكتشف ذاتك» بأن المعرفة بالذات هي أسمى درجات الحكمة. تم بناء هذه المنظومة على يد نخبة من الباحثين والمتخصصين في علم النفس الإكلينيكي والسيكومتري، استناداً إلى أمهات النظريات المعتمدة عالمياً مثل نموذج العوامل الخمسة الكبرى (Costa & McCrae)، نظريات التعلق العاطفي (Bowlby)، مقاييس الذكاء العاطفي لغولمان، ونماذج المرونة النفسية (Connor-Davidson).
+                    الأسئلة المعروضة هنا صياغات خاصة بالمنصة للتأمل الذاتي، ولا يثبت توثيق المشروع الحالي أنها نسخة معرّبة أو مقننة أو تطبيق مباشر لمقياس معياري محدد. ترد أسماء الأطر النفسية بوصفها خلفية نظرية عامة، لا دليلاً على صلاحية سيكومترية أو تشخيصية.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
                     <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
                         <span class="text-2xl mb-1 block">🔬</span>
-                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c1-t">دقة سيكومترية</h5>
-                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c1-d">معايير صدق وثبات ومقاييس كشف التناقض والرغبة الاجتماعية الزائفة.</p>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c1-t">طبيعة الأداة</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c1-d">أسئلة للتأمل الذاتي؛ لم تُعرض هنا بوصفها مقياساً معيارياً مقنناً.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
                         <span class="text-2xl mb-1 block">🔒</span>
-                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c2-t">خصوصية مطلقة</h5>
-                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c2-d">تشفير كامل لكافة إجاباتك وبياناتك الشخصية دون أي مشاركة مع طرف ثالث.</p>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c2-t">البيانات والخصوصية</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c2-d">راجع سياسة الخصوصية لمعرفة طريقة معالجة البيانات والخيارات المتاحة لك.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300 text-center">
                         <span class="text-2xl mb-1 block">📖</span>
-                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c3-t">مخرجات إنسانية ملموسة</h5>
-                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c3-d">كتاب نفسي وأدبي مخصص متكامل يتجاوز 200 صفحة مرجعية جاهز للطباعة.</p>
+                        <h5 class="font-bold text-xs text-charcoal-900" id="about-c3-t">مواد للتأمل</h5>
+                        <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c3-d">ملخصات وأسئلة تأملية تساعدك على مواصلة التفكير في إجاباتك.</p>
                     </div>
                 </div>
             </div>
@@ -647,6 +647,7 @@
                 <button onclick="navigate('contact')" class="hover:text-charcoal-900" id="footerContact">تواصل معنا</button>
             </div>
         </div>
+        <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 text-[11px] leading-relaxed text-charcoal-700" id="footer-disclaimer">تنويه: هذه الأداة مخصصة للاستكشاف الذاتي والتثقيف النفسي، وليست تشخيصاً سريرياً أو بديلاً عن الرعاية النفسية المهنية.</p>
     </footer>
 
     <!-- ==================== استدعاء نصوص الجافاسكريبت والمكتبات ==================== -->
