@@ -174,6 +174,11 @@ function applyLanguage(lang) {
     document.getElementById('tocHeaderTitle').innerText = t.book.tocTitle;
     const bookTextIds = {
         bookPreviewNotice: t.book.fullBookNote,
+        bookOrderTitle: t.book.bookOrderTitle,
+        bookOrderDescription: t.book.bookOrderDescription,
+        bookWhatsAppLink: t.book.bookWhatsAppLabel,
+        bookEmailLink: t.book.bookEmailLabel,
+        bookOrderManualNote: t.book.bookOrderManualNote,
         readerBookTitle: t.book.readerTitle,
         readerBookSubtitle: t.book.readerSubtitle,
         supervisorTitle: t.about.supervisorTitle,
