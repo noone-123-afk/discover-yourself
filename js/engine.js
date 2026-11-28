@@ -61,10 +61,10 @@ const PsychometricEngine = {
 
         const labelsMap = {
             ar: ['الانبساط', 'التوافق', 'الانضباط', 'الاستقرار الانفعالي', 'الانفتاح', 'الذكاء العاطفي', 'تقدير الذات', 'المرونة'],
-            en: ['Extraversion', 'Agreeableness', 'Conscientiousness', 'Emotional Stability', 'Openness', 'Emotional Intel', 'Self-Esteem', 'Resilience'],
-            fr: ['Extraversion', 'Agréabilité', 'Conscience', 'Stabilité Émotive', 'Ouverture', 'Intel Émotionnelle', 'Estime de Soi', 'Résilience'],
-            hi: ['बहिर्मुखता', 'सहमति', 'कर्तव्यनिष्ठा', 'भावनात्मक स्थिरता', 'खुलापन', 'भावनात्मक बुद्धि', 'आत्मसम्मान', 'लचीलापन'],
-            de: ['Extraversion', 'Verträglichkeit', 'Gewissenhaftigkeit', 'Emotionale Stabilität', 'Offenheit', 'Emotionale Intel', 'Selbstwert', 'Resilienz']
+            en: ['Extraversion', 'Agreeableness', 'Conscientiousness', 'Negative Emotionality', 'Openness', 'Emotional Intel', 'Self-Esteem', 'Resilience'],
+            fr: ['Extraversion', 'Agréabilité', 'Conscience', 'Émotivité négative', 'Ouverture', 'Intel Émotionnelle', 'Estime de Soi', 'Résilience'],
+            hi: ['बहिर्मुखता', 'सहमति', 'कर्तव्यनिष्ठा', 'नकारात्मक भावुकता', 'खुलापन', 'भावनात्मक बुद्धि', 'आत्मसम्मान', 'लचीलापन'],
+            de: ['Extraversion', 'Verträglichkeit', 'Gewissenhaftigkeit', 'Negative Emotionalität', 'Offenheit', 'Emotionale Intel', 'Selbstwert', 'Resilienz']
         };
 
         const currentLabels = labelsMap[lang] || labelsMap.ar;
@@ -79,7 +79,7 @@ const PsychometricEngine = {
                         scores.extraversion || 75,
                         scores.agreeableness || 82,
                         scores.conscientiousness || 86,
-                        scores.neuroticism ? (100 - scores.neuroticism) : 74, // تحويل العصابية لاستقرار
+                        scores.neuroticism || 75,
                         scores.openness || 80,
                         scores.eq || 78,
                         scores.self_esteem || 81,
