@@ -19,11 +19,12 @@ const PsychometricEngine = {
             motivation: [],
         };
 
+        const valueFacetKeys = ["self_direction","stimulation","hedonism","achievement_values","power","security","conformity","tradition","benevolence","universalism"];
         const facetBuckets = {};
 
         // تجميع الإجابات بحسب المحور
         Object.values(answers).forEach(ans => {
-            if (axisBuckets[ans.axis]) axisBuckets[ans.axis].push(ans.calibrated);
+            if (axisBuckets[ans.axis] && (ans.axis !== "motivation" || valueFacetKeys.includes(ans.facet))) axisBuckets[ans.axis].push(ans.calibrated);
             if (ans.facet) (facetBuckets[ans.facet] ||= []).push(ans.calibrated);
         });
 
@@ -90,6 +91,13 @@ const PsychometricEngine = {
                 (Math.abs(attachmentAnxiety-3) <= 0.25 || Math.abs(attachmentAvoidance-3) <= 0.25)
         };
 
+        const valueEntries = valueFacetKeys.map(key=>({key,score:facetScores[key]})).filter(item=>Number.isFinite(item.score)).sort((a,b)=>b.score-a.score);
+        const valuesProfile = {
+            top: valueEntries.slice(0,3),
+            lower: valueEntries.slice(-2).sort((a,b)=>a.score-b.score),
+            scores: Object.fromEntries(valueEntries.map(item=>[item.key,item.score]))
+        };
+
         return {
             axisScores: percentageScores,
             facetScores,
@@ -98,6 +106,7 @@ const PsychometricEngine = {
             attachmentProfile,
             copingGroupScores,
             copingFlexibilityPotential,
+            valuesProfile,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
