@@ -113,69 +113,29 @@ const PsychometricEngine = {
 
     // إنشاء وتحديث رسم الرادار الرسومي عبر Chart.js
     renderRadarChart: function(canvasId, scores, lang) {
-        const ctx = document.getElementById(canvasId).getContext('2d');
-        if (window.activeChartInstance) {
-            window.activeChartInstance.destroy();
-        }
-
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        if (window.activeChartInstance) window.activeChartInstance.destroy();
         const labelsMap = {
-            ar: ['الانبساط', 'التوافق', 'الانضباط', 'الاستقرار الانفعالي', 'الانفتاح', 'الاستكشاف العاطفي', 'تقدير الذات', 'المرونة'],
-            en: ['Extraversion', 'Agreeableness', 'Conscientiousness', 'Negative Emotionality', 'Openness', 'Emotional self-exploration', 'Self-Esteem', 'Resilience'],
-            fr: ['Extraversion', 'Agréabilité', 'Conscience', 'Émotivité négative', 'Ouverture', 'Exploration émotionnelle', 'Estime de Soi', 'Résilience'],
-            hi: ['बहिर्मुखता', 'सहमति', 'कर्तव्यनिष्ठा', 'नकारात्मक भावुकता', 'खुलापन', 'भावनात्मक आत्म-अन्वेषण', 'आत्मसम्मान', 'लचीलापन'],
-            de: ['Extraversion', 'Verträglichkeit', 'Gewissenhaftigkeit', 'Negative Emotionalität', 'Offenheit', 'Emotionale Selbsterkundung', 'Selbstwert', 'Resilienz']
+            ar: ["الانبساط", "التوافق", "الضمير الحي", "الانفعالية السلبية", "الانفتاح على الخبرة"],
+            en: ["Extraversion", "Agreeableness", "Conscientiousness", "Negative emotionality", "Open-mindedness"],
+            fr: ["Extraversion", "Agréabilité", "Conscience", "Émotivité négative", "Ouverture d’esprit"],
+            hi: ["बहिर्मुखता", "सहमतिशीलता", "कर्तव्यनिष्ठा", "नकारात्मक भावुकता", "खुलापन"],
+            de: ["Extraversion", "Verträglichkeit", "Gewissenhaftigkeit", "Negative Emotionalität", "Offenheit"]
         };
-
-        const currentLabels = labelsMap[lang] || labelsMap.ar;
-
-        window.activeChartInstance = new Chart(ctx, {
-            type: 'radar',
-            data: {
-                labels: currentLabels,
-                datasets: [{
-                    label: lang === 'ar' ? 'درجة إجاباتك (%)' : 'Response score (%)',
-                    data: [
-                        scores.extraversion || 75,
-                        scores.agreeableness || 82,
-                        scores.conscientiousness || 86,
-                        scores.neuroticism || 75,
-                        scores.openness || 80,
-                        scores.eq || 78,
-                        scores.self_esteem || 81,
-                        scores.resilience || 85
-                    ],
-                    backgroundColor: 'rgba(197, 160, 89, 0.25)',
-                    borderColor: '#C5A059',
-                    pointBackgroundColor: '#141414',
-                    pointBorderColor: '#C5A059',
-                    pointHoverBackgroundColor: '#FAF7F0',
-                    pointHoverBorderColor: '#141414',
-                    borderWidth: 2.5
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        angleLines: { color: '#EAE1D2' },
-                        grid: { color: '#EAE1D2' },
-                        pointLabels: {
-                            font: {
-                                family: lang === 'ar' ? 'Cairo' : 'sans-serif',
-                                size: 11,
-                                weight: '600'
-                            },
-                            color: '#141414'
-                        },
-                        suggestedMin: 30,
-                        suggestedMax: 100
-                    }
-                },
-                plugins: {
-                    legend: { display: false }
-                }
-            }
+        const keys=["extraversion","agreeableness","conscientiousness","neuroticism","openness"];
+        const data=keys.map(key=>Number.isFinite(scores?.[key])?((scores[key]-1)/4)*100:null);
+        window.activeChartInstance = new Chart(canvas.getContext("2d"), {
+            type: "radar",
+            data: { labels: labelsMap[lang] || labelsMap.en, datasets: [{
+                label: lang==="ar" ? "نطاق متوسط الإجابات (1–5)، وليس معياراً سكانياً" : "Mapped response range (1–5), not population norms",
+                data,
+                backgroundColor: "rgba(197, 160, 89, 0.25)",
+                borderColor: "#C5A059",
+                pointBackgroundColor: "#141414",
+                borderWidth: 2
+            }]},
+            options: { responsive:true, maintainAspectRatio:false, scales:{r:{min:0,max:100,ticks:{stepSize:25},grid:{color:"#EAE1D2"},pointLabels:{font:{family:lang==="ar"?"Cairo":"sans-serif",size:11,weight:"600"}}}},plugins:{legend:{display:false}}}
         });
     },
 
@@ -189,7 +149,7 @@ const PsychometricEngine = {
             type: "radar",
             data: { labels, datasets: [{
                 label: lang === "ar" ? "متوسط الإجابة (1–5)" : "Response mean (1–5)",
-                data: keys.map(key => scores[key] || 0),
+                data: keys.map(key => Number.isFinite(scores[key]) ? scores[key] : null),
                 backgroundColor: "rgba(197, 160, 89, 0.25)",
                 borderColor: "#C5A059", borderWidth: 2,
                 pointBackgroundColor: "#141414"
