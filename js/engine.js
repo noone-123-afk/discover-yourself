@@ -45,9 +45,27 @@ const PsychometricEngine = {
             facetScores[facet] = values.length ? Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)) : null;
         });
 
+        const meanFor = key => facetScores[key];
+        const domainScores = {
+            extraversion: ["sociability","assertiveness","energy"],
+            agreeableness: ["compassion","respect","trust"],
+            conscientiousness: ["organization","productiveness","responsibility"],
+            neuroticism: ["anxiety","depression","volatility"],
+            openness: ["curiosity","aesthetics","imagination"]
+        };
+        Object.keys(domainScores).forEach(key => {
+            const vals = domainScores[key].map(meanFor).filter(Number.isFinite);
+            domainScores[key] = vals.length ? Number((vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2)) : null;
+        });
+        const eiFacets = ["emotional_self_appraisal","others_emotion_appraisal","use_of_emotion","regulation_of_emotion"];
+        const eiValues = eiFacets.map(meanFor).filter(Number.isFinite);
+        const emotionalIntelligenceMean = eiValues.length ? Number((eiValues.reduce((a,b)=>a+b,0)/eiValues.length).toFixed(2)) : null;
+
         return {
             axisScores: percentageScores,
             facetScores,
+            domainScores,
+            emotionalIntelligenceMean,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
@@ -60,11 +78,11 @@ const PsychometricEngine = {
         }
 
         const labelsMap = {
-            ar: ['الانبساط', 'التوافق', 'الانضباط', 'الاستقرار الانفعالي', 'الانفتاح', 'الذكاء العاطفي', 'تقدير الذات', 'المرونة'],
-            en: ['Extraversion', 'Agreeableness', 'Conscientiousness', 'Negative Emotionality', 'Openness', 'Emotional Intel', 'Self-Esteem', 'Resilience'],
-            fr: ['Extraversion', 'Agréabilité', 'Conscience', 'Émotivité négative', 'Ouverture', 'Intel Émotionnelle', 'Estime de Soi', 'Résilience'],
-            hi: ['बहिर्मुखता', 'सहमति', 'कर्तव्यनिष्ठा', 'नकारात्मक भावुकता', 'खुलापन', 'भावनात्मक बुद्धि', 'आत्मसम्मान', 'लचीलापन'],
-            de: ['Extraversion', 'Verträglichkeit', 'Gewissenhaftigkeit', 'Negative Emotionalität', 'Offenheit', 'Emotionale Intel', 'Selbstwert', 'Resilienz']
+            ar: ['الانبساط', 'التوافق', 'الانضباط', 'الاستقرار الانفعالي', 'الانفتاح', 'الاستكشاف العاطفي', 'تقدير الذات', 'المرونة'],
+            en: ['Extraversion', 'Agreeableness', 'Conscientiousness', 'Negative Emotionality', 'Openness', 'Emotional self-exploration', 'Self-Esteem', 'Resilience'],
+            fr: ['Extraversion', 'Agréabilité', 'Conscience', 'Émotivité négative', 'Ouverture', 'Exploration émotionnelle', 'Estime de Soi', 'Résilience'],
+            hi: ['बहिर्मुखता', 'सहमति', 'कर्तव्यनिष्ठा', 'नकारात्मक भावुकता', 'खुलापन', 'भावनात्मक आत्म-अन्वेषण', 'आत्मसम्मान', 'लचीलापन'],
+            de: ['Extraversion', 'Verträglichkeit', 'Gewissenhaftigkeit', 'Negative Emotionalität', 'Offenheit', 'Emotionale Selbsterkundung', 'Selbstwert', 'Resilienz']
         };
 
         const currentLabels = labelsMap[lang] || labelsMap.ar;
@@ -116,6 +134,28 @@ const PsychometricEngine = {
                 plugins: {
                     legend: { display: false }
                 }
+            }
+        });
+    },
+
+    renderEmotionalFacetRadar: function(canvasId, scores, lang) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        if (window.emotionalFacetChartInstance) window.emotionalFacetChartInstance.destroy();
+        const keys = ["emotional_self_appraisal","others_emotion_appraisal","use_of_emotion","regulation_of_emotion"];
+        const labels = keys.map(key => window.FACET_NAMES[key][lang] || window.FACET_NAMES[key].en);
+        window.emotionalFacetChartInstance = new Chart(canvas.getContext("2d"), {
+            type: "radar",
+            data: { labels, datasets: [{
+                label: lang === "ar" ? "متوسط الإجابة (1–5)" : "Response mean (1–5)",
+                data: keys.map(key => scores[key] || 0),
+                backgroundColor: "rgba(197, 160, 89, 0.25)",
+                borderColor: "#C5A059", borderWidth: 2,
+                pointBackgroundColor: "#141414"
+            }]},
+            options: { responsive: true, maintainAspectRatio: false,
+                scales: { r: { min: 1, max: 5, ticks: { stepSize: 1 }, grid: { color: "#EAE1D2" } } },
+                plugins: { legend: { display: false } }
             }
         });
     },
