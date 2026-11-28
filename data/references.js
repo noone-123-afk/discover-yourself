@@ -259,6 +259,40 @@ const SCIENTIFIC_REFERENCES = [
             hi: "Wei और सहयोगियों ने लगाव की चिंता और परिहार के दो आयामों वाला 12-मद वाला संक्षिप्त रूप विकसित किया। इस मंच के प्रश्न स्वतंत्र खोजपरक रूपांतरण हैं, आधिकारिक या सत्यापित अरबी संस्करण नहीं।",
             de: "Wei und Kollegen entwickelten eine Kurzform mit 12 Items zu Bindungsangst und Vermeidung. Die Plattform nutzt eigene explorative Formulierungen und keine validierte arabische Fassung."
         }
+    },
+    {
+        domain: {
+            ar: "استراتيجيات المواجهة (إطار Brief COPE)",
+            en: "Coping Strategies (Brief COPE framework)",
+            fr: "Stratégies d'adaptation (cadre Brief COPE)",
+            hi: "सामना करने की रणनीतियाँ (Brief COPE ढाँचा)",
+            de: "Bewältigungsstrategien (Brief-COPE-Rahmen)"
+        },
+        citation: "Carver, C. S. (1997). You want to measure coping but your protocol's too long: Consider the Brief COPE. International Journal of Behavioral Medicine, 4(1), 92–100. https://doi.org/10.1207/s15327558ijbm0401_6",
+        description: {
+            ar: "يتناول Brief COPE أربعة عشر بُعداً من استجابات المواجهة، ببندين لكل بُعد. هذه المنصة تستخدم عبارات أصلية ومقياساً خماسياً، وتستبدل مجال تعاطي المواد بإلهاء رقمي/سلوكي؛ لذا فهي أداة استكشافية مستلهمة وليست نسخة Brief COPE أو استخداماً لمعاييره. تقسيم الأبعاد إلى مجموعات تكيفية/غير تكيفية ليس تصنيفاً معيارياً موحداً، وتختلف ملاءمة الاستراتيجية باختلاف السياق.",
+            en: "Brief COPE describes 14 coping responses with two items per subscale. This platform uses original prompts and a five-point response scale, and replaces the substance-use domain with digital/behavioral escape; it is an exploratory adaptation, not the official Brief COPE or its norms. Grouping strategies as adaptive or maladaptive is not a universal standardized scoring rule, and usefulness depends on context.",
+            fr: "Le Brief COPE comprend 14 dimensions avec deux items chacune. Cette plateforme utilise des formulations originales, une échelle à cinq points et remplace l'usage de substances par l'évasion numérique/comportementale. Il s'agit d'une adaptation exploratoire, non d'une version officielle.",
+            hi: "Brief COPE में 14 आयाम हैं, प्रत्येक में दो प्रश्न। इस मंच के प्रश्न मौलिक हैं, पाँच-बिंदु पैमाने पर हैं, और पदार्थ-उपयोग वाले आयाम की जगह डिजिटल/व्यवहारिक पलायन शामिल करते हैं।",
+            de: "Brief COPE umfasst 14 Bereiche mit je zwei Items. Die Plattform nutzt eigene Formulierungen, eine fünfstufige Antwortskala und ersetzt den Substanzgebrauch durch digitale/verhaltensbezogene Flucht."
+        }
+    },
+    {
+        domain: {
+            ar: "مرونة المواجهة، خطط إذا–فإن، وتنفس دوري",
+            en: "Coping Flexibility, If–Then Plans, and Cyclic Sighing",
+            fr: "Flexibilité d'adaptation, plans si-alors et soupir cyclique",
+            hi: "सामना करने का लचीलापन, यदि-तो योजनाएँ और चक्रीय श्वसन",
+            de: "Coping-Flexibilität, Wenn-dann-Pläne und zyklisches Seufzen"
+        },
+        citation: "Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591–612. https://doi.org/10.1177/1745691613504116; Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493; Balban, M. Y., et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895",
+        description: {
+            ar: "تشرح مراجع المرونة أهمية قراءة السياق وتوافر خيارات متنوعة ومراجعة أثرها؛ ومؤشر المنصة الذي يجمع المواجهة النشطة والقبول لا يقيس هذه المكونات كاملة. خطط إذا–فإن هي إطار لصياغة خطط سلوكية. دراسة التنفس اختبرت خمس دقائق يومياً على مدى شهر؛ لا تثبت أن ثلاث تنهيدات توقف القلق فوراً. الصفحة العملية استكشافية وليست تدخلاً آنياً أو خدمة أزمة.",
+            en: "Flexibility research emphasizes context sensitivity, a diverse repertoire, and feedback; the platform's active-coping plus acceptance marker does not assess all these components. If–then plans provide a format for action plans. The breathing study tested five minutes of daily practice over a month and does not show that three sighs immediately stop anxiety. The workbook page is exploratory, not a JITAI or crisis service.",
+            fr: "La recherche sur la flexibilité souligne la sensibilité au contexte, un répertoire varié et le retour d'information. L'indicateur du site ne mesure pas ces composantes entièrement. L'étude respiratoire portait sur cinq minutes quotidiennes pendant un mois.",
+            hi: "लचीलापन अनुसंधान संदर्भ पहचान, विविध रणनीतियों और प्रतिक्रिया की समीक्षा पर बल देता है। मंच का संकेत इन सभी को नहीं मापता। श्वसन अध्ययन में एक महीने तक प्रतिदिन पाँच मिनट का अभ्यास था।",
+            de: "Forschung zur Flexibilität betont Kontextsensibilität, ein vielfältiges Repertoire und Rückmeldung. Die Plattformanzeige misst diese Komponenten nicht vollständig. Die Atemstudie untersuchte fünf Minuten tägliche Praxis über einen Monat."
+        }
     }
 ];
 
