@@ -8,9 +8,152 @@ const BookContentGenerator = {
     generateFullBookHTML: function(user, archetype, answers, lang, profileResults) {
         const t = window.I18N_DATA[lang] || window.I18N_DATA.ar;
         const authorName = user && user.name ? user.name : (lang === 'ar' ? 'أحمد' : 'User');
-        const bookTitle = archetype.title[lang] || archetype.title.en || archetype.title.ar;
         const archType = archetype.typeLabel[lang] || archetype.typeLabel.en || archetype.typeLabel.ar;
+        const titleTraitLabels = {extraversion:"حضورك الاجتماعي",agreeableness:"توازنك مع الآخرين",conscientiousness:"طريقتك في الإنجاز",neuroticism:"حساسيتك الانفعالية",openness:"فضولك وانفتاحك"};
+        const rankedTraits = Object.entries(profileResults?.domainScores || {}).filter(([,score])=>Number.isFinite(score)).sort((a,b)=>b[1]-a[1]);
+        const leadTraitKey = rankedTraits[0]?.[0] || "openness";
+        const leadValueKey = profileResults?.valuesProfile?.top?.[0]?.key;
+        const titleValueLabels = {self_direction:"الاستقلال",stimulation:"التجديد",hedonism:"الاستمتاع",achievement_values:"الإنجاز",power:"التأثير",security:"الأمان",conformity:"الانسجام",tradition:"التقاليد",benevolence:"الإحسان",universalism:"الشمولية"};
+        const leadValueName = titleValueLabels[leadValueKey] || "قيمك الأساسية";
+        const personalBookTitle = `ذاتي وأنا: ${titleTraitLabels[leadTraitKey] || "ملامحك"} وبوصلة ${leadValueName}`;
+        const bookTitle = personalBookTitle || archetype.title[lang] || archetype.title.en || archetype.title.ar;
+        const issueDate = new Intl.DateTimeFormat(lang, {year:"numeric",month:"long",day:"numeric"}).format(new Date());
+        const coverReflection = `يمكنك أن تضع ${leadValueName} نصب تأملك، وتختبر بخبرتك ما يلائم ظروفك.`;
 
+        const personalityGuides = {"sociability":["الارتياح لبدء التفاعل والاستمتاع بصحبة الآخرين.","قد يساعدك الميل الاجتماعي على بناء الروابط وطلب المشاركة.","احفظ مساحة للهدوء والخصوصية عندما تحتاج إلى استعادة طاقتك.","في موقف اجتماعي قريب، لاحظ متى ترغب في الاقتراب ومتى يناسبك الانسحاب الهادئ."],"assertiveness":["المبادرة في التعبير عن الرأي وتحمل دور توجيهي.","قد يدعم التعبير الواضح عن الرأي سرعة اتخاذ القرار.","وازن الحزم بإتاحة مساحة للآخرين وتقبل اختلاف الرأي.","جرّب أن تعرض رأيك بجملة واضحة ثم تسأل شخصاً آخر عن وجهة نظره."],"energy":["النشاط والحيوية والاستعداد للانخراط في المهام.","قد يساعدك النشاط على البدء والمشاركة في أكثر من مجال.","تذكر أن الإيقاع المتواصل قد يحتاج إلى فترات راحة مقصودة.","قسّم يوماً مزدحماً إلى فترات عمل قصيرة تتخللها استراحة تختارها."],"compassion":["الانتباه إلى مشاعر الآخرين والاهتمام باحتياجاتهم.","قد تدعم العناية بالآخرين علاقات متفهمة ومساندة.","المساندة لا تعني أن تتحمل كل المسؤوليات وحدك.","قبل تقديم المساعدة، اسأل: ما الذي أستطيع تقديمه دون إهمال احتياجاتي؟"],"respect":["التعامل بلباقة واحترام كرامة الآخرين.","قد يساعد الاحترام المتبادل على بناء حوار آمن وتعاون مستمر.","لا يتطلب الاحترام إخفاء رأيك أو قبول ما يتجاوز حدودك.","تدرّب على صياغة اختلافك باحترام وبعبارة مباشرة."],"trust":["الاستعداد لمنح الآخرين قدراً من الثقة.","قد يسهّل الانفتاح المناسب بناء تعاون وعلاقات متبادلة.","من الحكمة أن تتدرج الثقة وفق السلوك والسياق، لا أن تكون مطلقة أو معدومة.","دوّن ما السلوك الذي يجعلك تثق بشخص في موقف محدد."],"organization":["ترتيب المهام والأغراض وتحديد الخطوات.","قد يساعد التنظيم على وضوح الأولويات وتقليل النسيان.","اترك مساحة للتغيير عندما تتبدل الظروف أو تظهر معلومات جديدة.","اختر مهمة واحدة لهذا الأسبوع وحدد لها وقتاً وخطوة بداية واضحة."],"productiveness":["التركيز على إنجاز المهمات ومواصلة العمل نحوها.","قد يدعم التركيز تقسيم الهدف إلى خطوات قابلة للإنجاز.","قد يحجب ضغط الإنتاجية الحاجة إلى الراحة أو إعادة ترتيب الأولويات.","اكتب ما الذي يكفي لإنجاز المهمة اليوم، بدلاً من محاولة إنهاء كل شيء."],"responsibility":["الوفاء بالالتزامات وتحمل نتائج القرارات.","قد يساعد الالتزام على بناء الثقة والاعتمادية المتبادلة.","لا يعني تحمل المسؤولية أن تتحمل ما يقع ضمن مسؤولية الآخرين.","عند التزام جديد، حدد ما تستطيع القيام به وما يحتاج إلى تفاوض أو دعم."],"anxiety":["الانتباه إلى احتمالات الخطر أو الأمور التي قد تسوء.","قد يدفع الانتباه المبكر إلى الاستعداد وطلب معلومات مفيدة.","إذا استمر القلق، فقد يستهلك الوقت والطاقة حتى مع محدودية التحكم بالموقف.","قسّم ما يقلقك إلى: ما أتحكم به، ما يمكنني الاستفسار عنه، وما أتركه الآن."],"depression":["تكرار مشاعر الحزن أو انخفاض المزاج في بعض الظروف.","ملاحظة الحزن قد تساعدك على التعرف إلى احتياجك للراحة أو المساندة.","هذه الإجابات لا تشخّص الاكتئاب ولا تقيس شدته؛ اطلب دعماً مهنياً إذا استمر الضيق.","دوّن ما يخفف العبء قليلاً، ومن يمكن أن تتحدث معه إن رغبت."],"volatility":["سرعة تغير الانفعال أو شدة التأثر في بعض المواقف.","الانتباه للتغير الانفعالي قد يساعد على ملاحظة احتياجاتك ومثيراتك.","التغير السريع قد يجعل الرد الفوري أصعب في بعض الظروف.","عندما تلاحظ انفعالاً قوياً، خذ وقفة قصيرة قبل اختيار ردك."],"curiosity":["الرغبة في التعلم وطرح الأسئلة واكتشاف الأفكار.","قد يساعد الفضول على التعلم واستكشاف وجهات نظر جديدة.","تعدد الاهتمامات قد يشتت التركيز إذا لم تحدد ما تريد متابعته الآن.","اختر سؤالاً واحداً يهمك وابحث عن إجابة موثوقة له هذا الأسبوع."],"aesthetics":["الانتباه للجمال والفن والتفاصيل الحسية في البيئة.","قد يضيف تقدير الجمال معنى ومتعة إلى الخبرات اليومية.","تختلف الأذواق؛ لا يلزم أن تتحول التجربة الجمالية إلى معيار للحكم على الآخرين.","خصص وقتاً قصيراً لنشاط فني أو طبيعي تستمتع به."],"imagination":["تصور الاحتمالات وتوليد الأفكار والصور الذهنية.","قد يساعد الخيال على توليد بدائل وحلول مبتكرة.","قد تحتاج الفكرة إلى خطوة عملية صغيرة لاختبارها في الواقع.","اكتب فكرة واحدة ثم حدد تجربة آمنة وبسيطة لاختبارها."]};
+        const personalityFacetKeys = ["sociability","assertiveness","energy","compassion","respect","trust","organization","productiveness","responsibility","anxiety","depression","volatility","curiosity","aesthetics","imagination"];
+        const personalityFacetsHTML = personalityFacetKeys.map(key=>{
+            const score=profileResults?.facetScores?.[key];
+            const [definition,resource,balance,practice]=personalityGuides[key];
+            const label=window.FACET_NAMES[key]?.ar || key;
+            const width=Number.isFinite(score)?Math.max(0,Math.min(100,((score-1)/4)*100)):0;
+            return `<article class="p-4 rounded-xl bg-white border border-gray-300 space-y-2">
+                <div class="flex justify-between gap-2"><strong>${label}</strong><strong>${Number.isFinite(score)?score.toFixed(2)+"/5":"—"}</strong></div>
+                <div class="h-2 rounded bg-gray-100"><div role="img" aria-label="مؤشر إجابة ${label}" style="width:${width}%;height:100%;background:#9a742f;border-radius:999px"></div></div>
+                <p class="text-xs"><strong>ما يتناوله البعد:</strong> ${definition}</p>
+                <p class="text-xs"><strong>قد يكون مورداً عندما:</strong> ${resource}</p>
+                <p class="text-xs"><strong>سؤال للتوازن:</strong> ${balance}</p>
+                <p class="text-xs"><strong>تجربة صغيرة:</strong> ${practice}</p>
+            </article>`;
+        }).join("");
+        const personalityDomainsHTML = Object.entries(profileResults?.domainScores || {}).map(([key,score])=>{
+            const label=window.AXIS_NAMES[key]?.ar || key;
+            const width=Number.isFinite(score)?Math.max(0,Math.min(100,((score-1)/4)*100)):0;
+            return `<div class="p-3 rounded-lg bg-gray-50 border"><div class="flex justify-between text-sm"><span>${label}</span><strong>${Number.isFinite(score)?score.toFixed(2)+"/5":"—"}</strong></div><div class="mt-2 h-2 bg-gray-200 rounded"><div style="width:${width}%;height:100%;background:#9a742f;border-radius:999px"></div></div></div>`;
+        }).join("");
+        const personalityChapter = profileResults ? `
+            <section id="chapter-1" class="p-6 sm:p-8 rounded-2xl border border-gray-300 space-y-5 page-break">
+                <h2 class="text-2xl font-bold">الفصل الأول: بصمة شخصيتك كما تصفها إجاباتك</h2><p class="text-xs italic text-amber-900">عبارة للتأمل (صياغة أصلية): السمات وصف لتفضيلاتك كما تظهر الآن، وليست حدوداً لما تستطيع أن تتعلمه.</p>
+                <p class="text-sm leading-relaxed">هذا مقياس أصلي استكشافي من 60 عبارة مستوحى من مجالات العوامل الخمسة، وليس BFI-2 الرسمي أو نسخة عربية مقننة. كل درجة متوسط إجابات ذاتية (1–5)، ولا تقارن بمعايير سكانية. توضح الأشرطة الإجابات بصرياً فقط؛ لا تمثل نسبة مئوية للصفة أو حكماً على جودتها.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${personalityDomainsHTML}</div>
+                <h3 class="text-lg font-bold">الأبعاد الفرعية الخمسة عشر</h3>
+                <p class="text-xs text-gray-600">كل بطاقة تصف مجالاً واحداً وتقترح سؤالاً أو تجربة. موارد التوازن والتحديات المحتملة ليست نتائج تشخيصية، وقد يتغير ظهورها باختلاف الموقف.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${personalityFacetsHTML}</div>
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+                    <h3 class="font-bold">كيف قد يتغير ظهور السمة بين العمل والمنزل؟</h3>
+                    <p class="text-sm">لا تستنتج إجابات هذا المحور وحدها كيف تتصرف في بيئتين مختلفتين. اكتب مثالاً من واقعك لكل منهما:</p>
+                    <div class="grid sm:grid-cols-2 gap-3"><div><strong class="text-xs">في العمل أو الدراسة</strong><p class="min-h-16 p-2 border border-dashed rounded" contenteditable="true">&nbsp;</p></div><div><strong class="text-xs">في المنزل أو مع المقربين</strong><p class="min-h-16 p-2 border border-dashed rounded" contenteditable="true">&nbsp;</p></div></div>
+                </div>
+                <p class="text-xs text-gray-600 border-t pt-3">الإطار النظري: Soto &amp; John (2017), BFI-2. هذه البنود مستقلة الصياغة؛ لا تُنسب إليها خصائص الثبات أو الصدق المنشورة للمقياس الأصلي.</p>
+            </section>` : "";
+        const snapshotValueName = leadValueName;
+        const snapshotDomains = personalityDomainsHTML;
+        const eiTopFacet = Object.entries(emotionalScores || {}).filter(([,score])=>Number.isFinite(score)).sort((a,b)=>b[1]-a[1])[0];
+        const copingSnapshot = Object.entries(profileResults?.facetScores || {}).filter(([key,score])=>["active_coping","planning","instrumental_support","emotional_support","venting","denial","behavioral_disengagement","self_distraction","substitute_escape","spiritual_coping","positive_reframing","humor","acceptance","self_blame"].includes(key)&&Number.isFinite(score)).sort((a,b)=>b[1]-a[1]).slice(0,2);
+        const snapshotChapter = profileResults ? `
+            <section id="persona-snapshot" class="p-6 sm:p-8 rounded-2xl border-2 border-amber-300 bg-[#fffdf8] space-y-4 page-break">
+                <h2 class="text-2xl font-bold">ملخصك التنفيذي: خمس نوافذ للاستكشاف</h2>
+                <p class="text-sm">لا تجمع هذه المحاور في درجة واحدة؛ فهي تقيس موضوعات وصيغ إجابة مختلفة. هذا الملخص يعرض أبرز ما أبلغت عنه، لا حكماً على هويتك.</p>
+                <div class="p-4 rounded-xl border bg-white"><h3 class="font-bold">1. الشخصية — متوسطات المجالات الخمسة</h3><div class="grid sm:grid-cols-2 gap-2 mt-2">${snapshotDomains}</div></div>
+                <div class="grid md:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-xl border bg-white"><h3 class="font-bold">2. الاستكشاف العاطفي</h3><p class="text-sm mt-2">${eiTopFacet ? `أعلى متوسط بين أبعاده: ${window.FACET_NAMES[eiTopFacet[0]]?.ar || eiTopFacet[0]} (${eiTopFacet[1].toFixed(2)}/5).` : "لا تتوفر إجابات كافية."}</p></div>
+                    <div class="p-4 rounded-xl border bg-white"><h3 class="font-bold">3. القرب في العلاقات</h3><p class="text-sm mt-2">قلق التعلق: ${Number.isFinite(attachmentProfile?.anxiety)?attachmentProfile.anxiety.toFixed(2)+"/5":"—"} · تجنب القرب: ${Number.isFinite(attachmentProfile?.avoidance)?attachmentProfile.avoidance.toFixed(2)+"/5":"—"}</p></div>
+                    <div class="p-4 rounded-xl border bg-white"><h3 class="font-bold">4. استراتيجيات المواجهة</h3><p class="text-sm mt-2">${copingSnapshot.map(([key,score])=>`${window.FACET_NAMES[key]?.ar || key} (${score.toFixed(2)}/5)`).join(" · ") || "لا تتوفر إجابات كافية."}</p><p class="text-xs mt-1">الأكثر تكراراً في إجاباتك لا يعني بالضرورة الأكثر فاعلية.</p></div>
+                    <div class="p-4 rounded-xl border bg-white"><h3 class="font-bold">5. القيم</h3><p class="text-sm mt-2">القيمة الأعلى ترتيباً في هذا التقرير: ${snapshotValueName}. راجع صفحة القيم للتفاصيل والتعادلات.</p></div>
+                </div>
+                <p class="text-xs text-gray-600">كل مؤشر مرتبط ببنوده وسلمه الخاص؛ لا تقارن الدرجة بين المحاور ولا تفسرها وفق معايير سريرية.</p>
+            </section>` : "";
+        const guideChapter = `
+            <section id="intro-guide" class="p-6 rounded-2xl border border-sky-200 bg-sky-50 space-y-3 page-break">
+                <h2 class="text-xl font-bold">دليل استخدام هذا الكتاب</h2>
+                <p class="text-sm">اقرأ كل نتيجة بوصفها انعكاساً لإجاباتك في هذه اللحظة. اسأل نفسك: هل تصف تجربتي؟ في أي سياق؟ وما الذي أريد اختباره؟ يمكنك تجاهل أي تمرين لا يناسبك.</p>
+                <p class="text-sm"><strong>حدود الاستخدام:</strong> صُمم للاستكشاف والتثقيف الذاتي، ولا يشخّص اضطرابات ولا يحدد ملاءمة مهنية أو علاجاً. البنود صيغت للمنصة ومستوحاة من أطر نظرية؛ لم تُقنن أو تُتحقق صلاحيتها على عينة، ولذلك لا تُنقل خصائص المقاييس الأصلية إليها.</p>
+                <p class="text-sm">هذا المحتوى مولد آلياً من إجاباتك، وليس تقريراً كتبه أخصائي أو بديلاً عن تقييم مهني. عند استمرار الضيق أو الحاجة إلى رعاية، تواصل مع مختص نفسي مرخص في منطقتك؛ وفي الخطر المباشر تواصل مع خدمات الطوارئ المحلية.</p>
+            </section>`;
+        const integrationFacetKeys = ["sociability","assertiveness","energy","compassion","respect","trust","organization","productiveness","responsibility","anxiety","depression","volatility","curiosity","aesthetics","imagination"];
+        const sortedPersonalityFacets = integrationFacetKeys.map(key=>({key,score:profileResults?.facetScores?.[key]})).filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score);
+        const topReportedFacet = sortedPersonalityFacets[0];
+        const growthFacet = sortedPersonalityFacets[sortedPersonalityFacets.length-1];
+        const topValuesKeys = profileResults?.valuesProfile?.top || [];
+        const topValueLabel = topValuesKeys[0] ? (window.FACET_NAMES[topValuesKeys[0].key]?.ar || "قيمة بارزة") : "قيمة تختارها";
+        const integrationInsights = [];
+        if (profileResults?.facetScores?.positive_reframing >= 4 && profileResults?.facetScores?.self_blame >= 4) integrationInsights.push("تجاورت إجابتان مرتفعتان نسبياً في إعادة التقييم الإيجابي واللوم الذاتي. قد تحاول إيجاد منظور مساعد بينما يستمر النقد؛ تحقق هل حدث ذلك في الموقف نفسه، ولا تجعل البحث عن معنى شرطاً لإعطاء نفسك حق الشعور.");
+        if (profileResults?.facetScores?.emotional_support >= 4 && attachmentProfile?.avoidance >= 4) integrationInsights.push("تجاور في إجاباتك بين طلب الدعم وعدم الارتياح للقرب. قد يرتبط كل منهما بعلاقات أو ظروف مختلفة؛ لا يثبت تناقضاً. جرّب طلب دعم محدد من شخص تثق به ولاحظ ما يناسبك.");
+        if (Number.isFinite(profileResults?.facetScores?.active_coping) && profileResults.facetScores.active_coping >= 3.5 && Number.isFinite(profileResults?.facetScores?.acceptance) && profileResults.facetScores.acceptance >= 3.5) integrationInsights.push("أشرت إلى استخدام المبادرة والقبول معاً. قد يكون ذلك مورداً حين تميّز بين ما يمكن تغييره وما يحتاج إلى التعايش؛ هذه الدرجات لا تقيس وحدها مرونتك في تبديل الاستراتيجيات.");
+        if (topValuesKeys.some(row=>row.key==="self_direction") && profileResults?.facetScores?.active_coping >= 3.5) integrationInsights.push("اجتماع أولوية الاستقلال مع إجابة متكررة عن المبادرة قد يجعل مساحة القرار مهمة لك. اختبر ذلك في بيئة واقعية ولاحظ هل تساعدك الاستقلالية فعلاً على التقدم.");
+        const insightCards = integrationInsights.length ? integrationInsights.map((text,index)=>`<article class="p-4 rounded-xl border bg-sky-50"><strong>تقاطع استكشافي ${index+1}</strong><p class="text-sm mt-2">${text}</p></article>`).join("") : '<p class="text-sm">لا يظهر تقاطع مختار وفق قواعد العرض الحالية. هذا لا يعني غياب العلاقات بين خبراتك؛ استخدم الأسئلة في صفحات المحاور.</p>';
+        const integrationChapter = profileResults ? `
+            <section id="chapter-6" class="space-y-5 p-6 sm:p-8 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">الفصل السادس: ربط الملامح بخطة نمو تختارها</h2>
+                <p class="text-sm">هذه خريطة أسئلة من تزامن إجابات ذاتية، وليست تحليلاً نفسياً سريرياً أو ارتباطاً إحصائياً. لا تقارن المقاييس المختلفة مباشرة، واعتبر كل تقاطع فرضية تفحصها في تجربتك.</p>
+                <p class="text-sm italic text-amber-900">${quoteLine}</p>
+                <div class="grid md:grid-cols-2 gap-3">
+                    <article class="p-4 rounded-xl bg-emerald-50 border"><h3 class="font-bold">موارد أبلغت عنها</h3><p class="text-sm mt-2">${topReportedFacet ? `أعلى متوسط بين أبعاد الشخصية هنا: ${window.FACET_NAMES[topReportedFacet.key]?.ar} (${topReportedFacet.score.toFixed(2)}/5). اسأل نفسك أين يساعدك هذا الميل.` : "أكمل بنود الشخصية لعرض المتوسطات."}</p></article>
+                    <article class="p-4 rounded-xl bg-amber-50 border"><h3 class="font-bold">مساحة تختار استكشافها</h3><p class="text-sm mt-2">${growthFacet ? `كان متوسط ${window.FACET_NAMES[growthFacet.key]?.ar} الأقل ضمن أبعاد الشخصية في إجاباتك (${growthFacet.score.toFixed(2)}/5). انخفاضه لا يثبت نقصاً؛ اختره فقط إذا كان مهماً لك.` : "لا تتوفر بيانات كافية."}</p></article>
+                    <article class="p-4 rounded-xl bg-sky-50 border"><h3 class="font-bold">بيئة تستحق التجربة</h3><p class="text-sm mt-2">${topValueLabel} ضمن القيم الأعلى ترتيباً. جرّب اختيار مهمة أو نشاط يسمح بالتعبير عن هذه القيمة، ثم قيّم أثره عليك.</p></article>
+                    <article class="p-4 rounded-xl bg-violet-50 border"><h3 class="font-bold">مواقف تستحق عناية</h3><p class="text-sm mt-2">${Number.isFinite(attachmentProfile?.anxiety)&&attachmentProfile.anxiety>=4 ? "كانت إجابات قلق التعلق أعلى نسبياً؛ إذا لاحظت أن القلق يضغط على علاقة مهمة، جرّب التواصل الواضح أو اطلب مساندة مناسبة." : "لاحظ ظروف الضغط التي تجعل بعض الاستجابات أصعب، ودوّن ما يساعدك على طلب الراحة أو المساندة."}</p></article>
+                </div>
+                <h3 class="text-lg font-bold">خطة 90 يوماً — مسودة قابلة للتعديل</h3>
+                <p class="text-xs text-gray-600">اختر أهدافاً واقعية تناسبك. الاقتراحات التالية ليست وصفة علاجية، ويمكنك تغييرها أو تركها.</p>
+                <div class="grid md:grid-cols-3 gap-3">
+                    <article class="p-4 border rounded-xl space-y-2"><h4 class="font-bold">الأيام 1–30 · ملاحظة</h4><p class="text-sm">سجّل ${eiTopFacet ? window.FACET_NAMES[eiTopFacet[0]]?.ar : "شعوراً أو حاجة"} في ثلاث مواقف أسبوعياً، مع ملاحظة ما الذي ساعدك.</p><p class="text-xs">قياسي الشخصي: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-metric-1">عدد المواقف التي دوّنتها</span></p><p class="text-xs">ملاحظاتي: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-note-1">&nbsp;</span></p></article>
+                    <article class="p-4 border rounded-xl space-y-2"><h4 class="font-bold">الأيام 31–60 · تجربة</h4><p class="text-sm">اختر استراتيجية مواجهة أبلغت عن استخدامها، وجرّبها مرة أسبوعياً في موقف مناسب، ثم سجل أثرها كما عشته.</p><p class="text-xs">الاستراتيجية/القياس: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-metric-2">اكتب الاستراتيجية ومؤشر الأثر</span></p><p class="text-xs">ملاحظاتي: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-note-2">&nbsp;</span></p></article>
+                    <article class="p-4 border rounded-xl space-y-2"><h4 class="font-bold">الأيام 61–90 · تثبيت أو تعديل</h4><p class="text-sm">خصص نشاطاً أسبوعياً يعبّر عن ${topValueLabel}، ثم قرر إن كنت ترغب في الاستمرار أو التعديل.</p><p class="text-xs">النشاط/القياس: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-metric-3">نشاط واحد أسبوعياً</span></p><p class="text-xs">ملاحظاتي: <span contenteditable="true" class="border-b border-dashed" data-workbook-field="goal-note-3">&nbsp;</span></p></article>
+                </div>
+                <p class="text-xs text-gray-600">راجع الخطة كل أسبوعين. إذا زاد الضغط أو لم تناسبك إحدى التجارب، أوقفها واختر بديلاً داعماً أو استشر مختصاً.</p>
+            </section>` : "";
+        const glossaryAndSupport = `
+            <section id="appendix" class="p-6 sm:p-8 border border-gray-300 rounded-2xl space-y-5 page-break">
+                <h2 class="text-2xl font-bold">الملاحق: مصطلحات ومراجع وحدود القراءة</h2>
+                <div class="grid md:grid-cols-2 gap-3 text-sm">
+                    <p><strong>السمة:</strong> نمط وصفي عام قد يظهر بدرجات مختلفة عبر المواقف، وليس هوية ثابتة.</p>
+                    <p><strong>البعد الفرعي:</strong> جانب أكثر تحديداً ضمن مجال أوسع مثل التنظيم ضمن الضمير.</p>
+                    <p><strong>القيم:</strong> أولويات يراها الشخص مهمة، وقد تتبدل أهميتها حسب السياق.</p>
+                    <p><strong>استراتيجية المواجهة:</strong> طريقة يحاول بها الشخص التعامل مع ضغط أو مطلب؛ ملاءمتها مرتبطة بالسياق.</p>
+                    <p><strong>قلق التعلق/تجنب القرب:</strong> بُعدان وصفيان لإجابات عن علاقات قريبة، لا تصنيف سريري.</p>
+                    <p><strong>معايير سكانية:</strong> نتائج عينة مرجعية مقارنة بها درجات اختبار مقنن؛ لا تستخدم هذه المنصة مثل تلك المعايير.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+                    <h3 class="font-bold">الدعم المهني</h3>
+                    <p class="text-sm">لا يوفر هذا الملخص خدمة علاجية أو دليلاً محلياً موثقاً لمقدمي الرعاية. إذا رغبت بدعم متخصص، ابحث عن أخصائي نفسي مرخص في منطقتك أو تواصل مع جهة صحية موثوقة. عند الخطر المباشر، اتصل بخدمات الطوارئ المحلية أو بشخص موثوق.</p>
+                </div>
+                <div class="space-y-2 text-xs text-gray-700 leading-relaxed border-t pt-4">
+                    <h3 class="font-bold text-sm">المراجع العلمية للأطر النظرية</h3>
+                    <p>Soto, C. J., &amp; John, O. P. (2017). The next Big Five Inventory (BFI-2). <em>Journal of Personality and Social Psychology, 113</em>(1), 117–143. <a href="https://doi.org/10.1037/pspp0000096">doi:10.1037/pspp0000096</a>.</p>
+                    <p>Wong, C. S., &amp; Law, K. S. (2002). The effects of leader and follower emotional intelligence on performance and attitude. <em>The Leadership Quarterly, 13</em>(3), 243–274. <a href="https://doi.org/10.1016/S1048-9843(02)00099-1">doi:10.1016/S1048-9843(02)00099-1</a>.</p>
+                    <p>Wei, M., Russell, D. W., Mallinckrodt, B., &amp; Vogel, D. L. (2007). The Experiences in Close Relationships Scale (ECR)-short form: Reliability, validity, and factor structure. <em>Journal of Personality Assessment, 88</em>(2), 187–204. <a href="https://doi.org/10.1080/00223890701268041">doi:10.1080/00223890701268041</a>.</p>
+                    <p>Carver, C. S. (1997). You want to measure coping but your protocol's too long: Consider the Brief COPE. <em>International Journal of Behavioral Medicine, 4</em>(1), 92–100. <a href="https://doi.org/10.1207/s15327558ijbm0401_6">doi:10.1207/s15327558ijbm0401_6</a>.</p>
+                    <p>Schwartz, S. H. (2012). An Overview of the Schwartz Theory of Basic Values. <em>Online Readings in Psychology and Culture, 2</em>(1). <a href="https://doi.org/10.9707/2307-0919.1116">doi:10.9707/2307-0919.1116</a>.</p>
+                    <p>Bonanno, G. A., &amp; Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. <em>Perspectives on Psychological Science, 8</em>(6), 591–612. <a href="https://doi.org/10.1177/1745691613504116">doi:10.1177/1745691613504116</a>.</p>
+                    <p>Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493">doi:10.1037/0003-066X.54.7.493</a>.</p>
+                </div>
+            </section>`;
+        const journalPages = [
+            ["مراجعة أسبوعي","ما الذي شغل انتباهي هذا الأسبوع؟ ما الذي ساعدني؟"],
+            ["قيمي في الممارسة",`كيف عبّرت عن ${topValueLabel} بخطوة واقعية هذا الأسبوع؟`],
+            ["بين العمل والمنزل","ما الذي أحتاج إلى تعديله بحسب البيئة أو العلاقة؟"],
+            ["علاقاتي واحتياجاتي","ما الحاجة التي تمكنت من التعبير عنها بوضوح؟"],
+            ["مراجعة خطتي","ما الهدف الذي أريد الاستمرار فيه أو تعديله خلال الأسبوع القادم؟"]
+        ];
+        const journalPagesHTML = journalPages.map(([title,prompt],index)=>`
+            <section id="journal-page-${index+1}" class="p-7 sm:p-10 border border-gray-300 rounded-2xl page-break space-y-4">
+                <p class="text-xs tracking-wide text-amber-800">مساحة كتابة اختيارية · ${index+1} من ${journalPages.length}</p>
+                <h2 class="text-2xl font-bold">${title}</h2>
+                <p class="text-sm">${prompt}</p>
+                <p class="text-xs text-gray-500">اكتب ما ترغب بمراجعته لاحقاً. يمكنك ترك الصفحة فارغة أو حذف ما دونته من التخزين المحلي.</p>
+                <div class="min-h-[60vh] p-4 rounded-xl border border-dashed border-gray-400 bg-[#fffefa]" contenteditable="true" data-workbook-field="journal-${index+1}">&nbsp;</div>
+            </section>`).join("");
+        const quoteLine = `عبارة للتأمل، صيغت لهذا الملخص وليست اقتباساً منسوباً إلى مؤلف: «${coverReflection}».`;
         const emotionalKeys = ["emotional_self_appraisal", "others_emotion_appraisal", "use_of_emotion", "regulation_of_emotion"];
         const emotionalScores = profileResults ? profileResults.facetScores : {};
         const emotionalLabels = emotionalKeys.map(key => window.FACET_NAMES[key].ar);
@@ -98,14 +241,31 @@ const BookContentGenerator = {
             ? attachmentGuide[attachmentProfile.style]
             : {title:"لا تتوفر إجابات كافية",strength:"أكمل البنود الاثني عشر لعرض هذا الجزء.",reflection:"",practice:""};
         const attachmentLabels = {attachment_anxiety:"قلق التعلق",attachment_avoidance:"تجنب القرب العاطفي"};
+        const attachmentPlotX = Number.isFinite(attachmentProfile?.avoidance) ? 50+((attachmentProfile.avoidance-1)/4)*200 : 150;
+        const attachmentPlotY = Number.isFinite(attachmentProfile?.anxiety) ? 215-((attachmentProfile.anxiety-1)/4)*180 : 125;
+        const attachmentChart = `<svg viewBox="0 0 300 260" role="img" aria-label="موضع وصفي لإجابتي قلق التعلق وتجنب القرب" class="w-full max-w-md mx-auto">
+            <rect x="50" y="35" width="200" height="180" fill="#fff" stroke="#d1d5db"/>
+            <line x1="150" y1="35" x2="150" y2="215" stroke="#d1d5db" stroke-dasharray="4 4"/>
+            <line x1="50" y1="125" x2="250" y2="125" stroke="#d1d5db" stroke-dasharray="4 4"/>
+            <circle cx="${attachmentPlotX}" cy="${attachmentPlotY}" r="7" fill="#9a742f" stroke="#fff" stroke-width="2"/>
+            <text x="150" y="18" text-anchor="middle" font-size="10">قلق أعلى</text><text x="150" y="236" text-anchor="middle" font-size="10">قلق أقل</text>
+            <text x="48" y="250" text-anchor="start" font-size="10">تجنب أقل</text><text x="252" y="250" text-anchor="end" font-size="10">تجنب أعلى</text>
+        </svg>`;
+        const attachmentCommunication = {
+            secure:"«أريد أن أفهم وجهة نظرك، ويمكننا البحث عن طريقة تناسب احتياجاتنا معاً.»",
+            anxious:"«عندما يتأخر التواصل، ألاحظ قلقي. هل يمكن أن نتفق على طريقة أو وقت تواصل يناسبنا؟»",
+            dismissive:"«أحتاج بعض الوقت لترتيب أفكاري، وسأعود إلى الحديث في وقت نتفق عليه.»",
+            fearful:"«أرغب في القرب، وأحتاج أن نتقدم في هذا الحديث بالتدريج وبما يشعرنا بالارتياح.»"
+        }[attachmentProfile?.style] || "«أشعر بـ… عندما يحدث… وأحتاج إلى… هل يمكن أن نتحدث عن ذلك؟»";
         const attachmentChapter = attachmentProfile ? `
-            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
-                <h2 class="text-2xl font-bold">خريطة القرب في علاقاتك</h2>
+            <section id="chapter-3" class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">الفصل الثالث: خريطة القرب في علاقاتك</h2><p class="text-xs italic text-amber-900">عبارة للتأمل (صياغة أصلية): القرب والحدود يمكن أن يتعايشا في علاقة تحترم الطرفين.</p>
                 <p class="text-sm leading-relaxed">هذا تلخيص استكشافي مستوحى من بُعدي القلق والتجنب في بحوث العلاقات القريبة. العبارات هنا صياغة مستقلة من 12 بنداً بمقياس خماسي؛ ليست ECR-S أو ECR-R-12 الرسمية ولا ترجمة عربية متحققة. تتعلق الدرجات بما أبلغت عنه إجاباتك، وقد تختلف بين علاقة وأخرى ومع الوقت.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="p-4 bg-gray-50 border rounded-xl"><strong>قلق التعلق:</strong> ${Number.isFinite(attachmentProfile.anxiety) ? attachmentProfile.anxiety.toFixed(2)+"/5" : "—"}</div>
                     <div class="p-4 bg-gray-50 border rounded-xl"><strong>تجنب القرب العاطفي:</strong> ${Number.isFinite(attachmentProfile.avoidance) ? attachmentProfile.avoidance.toFixed(2)+"/5" : "—"}</div>
                 </div>
+                <div class="p-4 bg-gray-50 border rounded-xl space-y-2">${attachmentChart}<p class="text-xs text-gray-600">يعرض الشكل درجتين مستمرتين. نقطة المنتصف في هذا النموذج ليست معياراً منشوراً، وتصنيف الربع الوصفي لا يثبت نمطاً ثابتاً.</p></div>
                 <div class="p-5 bg-amber-50 border border-amber-200 rounded-2xl">
                     <h3 class="font-bold text-lg">${attachmentContent.title}</h3>
                     <p class="text-sm leading-relaxed mt-3"><strong>ما قد يساعدك:</strong> ${attachmentContent.strength}</p>
@@ -113,6 +273,12 @@ const BookContentGenerator = {
                     <p class="text-sm leading-relaxed mt-3"><strong>خطوة عملية:</strong> ${attachmentContent.practice}</p>
                 </div>
                 <p class="text-xs text-gray-600">الربع المستخدم هنا وصفي: 3/5 هو نقطة المنتصف في هذا النموذج؛ لا يمثل معياراً منشوراً أو تشخيصاً. ${attachmentProfile.nearCutoff ? " إحدى درجتيك قريبة من نقطة المنتصف، لذا قد يتغير اسم الربع بفارق بسيط في الإجابات." : ""} يظل عرض القلق والتجنب كدرجتين مستمرتين أدق من التعامل مع اسم واحد كهوية ثابتة.</p>
+                <div class="p-4 rounded-xl bg-sky-50 border space-y-2">
+                    <h3 class="font-bold">جملة تواصل قابلة للتعديل</h3>
+                    <p class="text-sm">${attachmentCommunication}</p>
+                    <p class="text-xs text-gray-600">هذه صيغة للتدريب على الوضوح، لا نصيحة علاجية. قد تختلف احتياجاتك في العلاقات العاطفية والصداقات والعمل؛ اكتب مثالاً واحداً لكل سياق قبل تعميم أي استنتاج.</p>
+                    <div class="grid sm:grid-cols-3 gap-2"><p class="p-2 border border-dashed rounded text-xs" contenteditable="true">&nbsp;في علاقة قريبة…</p><p class="p-2 border border-dashed rounded text-xs" contenteditable="true">&nbsp;مع صديق…</p><p class="p-2 border border-dashed rounded text-xs" contenteditable="true">&nbsp;في العمل…</p></div>
+                </div>
                 <p class="text-xs text-gray-600 border-t pt-3">المرجع النظري: Wei, M., Russell, D. W., Mallinckrodt, B., &amp; Vogel, D. L. (2007). The Experiences in Close Relationships Scale (ECR)-short form: Reliability, validity, and factor structure. <em>Journal of Personality Assessment, 88</em>(2), 187–204. <a href="https://doi.org/10.1080/00223890701268041">doi:10.1080/00223890701268041</a>.</p>
             </section>` : "";
         const copingKeys = ["active_coping","planning","instrumental_support","emotional_support","venting","denial","behavioral_disengagement","self_distraction","substitute_escape","spiritual_coping","positive_reframing","humor","acceptance","self_blame"];
@@ -253,8 +419,8 @@ const BookContentGenerator = {
             copingNarrative = ["استراتيجيات تتغير بحسب الموقف","لا يبرز في هذا الملخص اعتماد مرتفع بوضوح على مجموعة واحدة وفق نطاقات العرض الداخلية. قد تتغير استجاباتك باختلاف نوع الضغوط والموارد المتاحة.","دوّن ما جربته في موقف حديث: ماذا ساعد؟ ماذا زاد العبء؟ وما الخيار الذي تود تجربته المرة القادمة؟"];
         }
         const copingChapter = profileResults ? `
-            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
-                <h2 class="text-2xl font-bold">ترسانتك في مواجهة الحياة</h2>
+            <section id="chapter-4" class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">الفصل الرابع: خياراتك للمواجهة والتوازن</h2><p class="text-xs italic text-amber-900">عبارة للتأمل (صياغة أصلية): اختيار الأداة بحسب الموقف قد يكون أنفع من تكرار استجابة واحدة.</p>
                 <p class="text-sm leading-relaxed">هذا محور استكشافي من 28 عبارة أصلية مستوحاة من أبعاد Brief COPE، بخيارات إجابة خماسية ومن دون عكس للدرجات. أُضيف الإلهاء الرقمي/السلوكي كبديل عصري، ولا يساوي بُعد تعاطي المواد في النسخة الأصلية. كما نفصل الإلهاء الذهني عن الانسحاب السلوكي. لذلك لا تمثل هذه البنود نسخة Brief COPE الرسمية ولا تستخدم معاييرها.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${copingRows}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -337,8 +503,8 @@ const BookContentGenerator = {
             ? [valueGuides[pairedValues[0].key].prompt,valueGuides[pairedValues[1].key].prompt]
             : [];
         const valuesChapter = profileResults ? `
-            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
-                <h2 class="text-2xl font-bold">بوصلتك الحياتية والمهنية: استكشاف القيم</h2>
+            <section id="chapter-5" class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">الفصل الخامس: بوصلتك الحياتية والمهنية</h2><p class="text-xs italic text-amber-900">عبارة للتأمل (صياغة أصلية): القيم اتجاهات للتفكير، وليست أوامر تحدد مسارك.</p>
                 <p class="text-sm leading-relaxed">هذا محور من 20 عبارة أصلية، بعبارتين لكل واحدة من القيم العشر في إطار شوارتز. هو أداة استكشافية غير مقننة، وليس النسخة الرسمية أو ترجمة PVQ-21 أو اختباراً تشخيصياً. استخدم النتائج لطرح أسئلة عن أولوياتك الحالية؛ لا تثبت وحدها دوافعك أو تختار لك مهنة.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
@@ -381,6 +547,7 @@ const BookContentGenerator = {
             }).join("");
         }
 
+
         // تجميع محتوى الكتاب بالكامل
         return `
             <div id="compiledBookRoot" class="bg-white text-gray-900 p-8 sm:p-14 font-sans space-y-20 max-w-5xl mx-auto shadow-2xl rounded-3xl border border-gray-300">
@@ -394,9 +561,10 @@ const BookContentGenerator = {
                         <h1 class="text-4xl sm:text-7xl font-extrabold serif-font text-gray-950 pt-8 leading-tight">
                             ${bookTitle}
                         </h1>
-                        <p class="text-2xl sm:text-3xl text-gray-800 font-semibold pt-4 serif-font">
+                        <p class="text-base sm:text-lg text-gray-700 font-medium pt-4 serif-font">
                             ${authorName}
                         </p>
+                        <p class="text-sm text-gray-700 mt-2">${coverReflection}</p>
                     </div>
 
                     <div class="my-auto py-12">
@@ -406,8 +574,8 @@ const BookContentGenerator = {
                     </div>
 
                     <div class="space-y-3 pb-8 border-t-2 border-gray-400/60 w-full pt-8">
-                        <p class="text-xl font-bold text-gray-900 uppercase tracking-wide">${archType}</p>
-                        <p class="text-xs text-gray-600 font-medium">${t.book.publisher} © 2026</p>
+                        <p class="text-xl font-bold text-gray-900 uppercase tracking-wide">ملخص استكشافي مخصص</p>
+                        <p class="text-xs text-gray-600 font-medium">تاريخ الإصدار: ${issueDate}</p>
                         <p class="text-[10px] text-gray-500 tracking-widest font-mono">SELF-REFLECTION SUMMARY</p>
                     </div>
                 </div>
@@ -416,11 +584,13 @@ const BookContentGenerator = {
                     <strong>${t.disclaimer.title}:</strong> ${t.disclaimer.body}
                 </div>
 
-                ${profileResults && profileResults.facetScores ? `<section class="p-6 rounded-2xl border border-gray-300 space-y-4 page-break"><h2 class="text-2xl font-bold">ملف الأبعاد الاستكشافي للسمات الخمس</h2><p class="text-sm leading-relaxed">هذه الأسئلة صياغات أصلية مستوحاة من مجالات السمات الخمس، وليست بنود BFI-2 الرسمية ولا نسخة عربية مقننة أو معيارية. الدرجات متوسطات إجاباتك (1–5) للتأمل الذاتي فقط.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${Object.entries(profileResults.facetScores).map(([key, score]) => `<div class="p-3 rounded-xl bg-gray-50 border"><strong>${(window.FACET_NAMES[key][lang] || window.FACET_NAMES[key].en)}:</strong> ${score === null ? "—" : `${score.toFixed(2)} / 5`}</div>`).join("")}</div></section>` : ""}
+                ${guideChapter}
+                ${snapshotChapter}
+                ${personalityChapter}
 
-                <section class="space-y-6 p-7 border border-gray-300 rounded-2xl page-break">
+                <section id="chapter-2" class="space-y-6 p-7 border border-gray-300 rounded-2xl page-break">
                     <div>
-                        <h2 class="text-2xl font-bold mb-2">نظامك العاطفي الداخلي</h2>
+                        <h2 class="text-2xl font-bold mb-2">الفصل الثاني: نظامك العاطفي الداخلي</h2><p class="text-xs italic text-amber-900">عبارة للتأمل (صياغة أصلية): تسمية الشعور قد تمنحك لحظة لاختيار استجابتك.</p>
                         <p class="text-sm leading-relaxed">يعرض هذا الفصل متوسطات استكشافية لأربع مجموعات من العبارات (1–5). بُنيت العبارات في هذه المنصة بصياغة أصلية من 16 بنداً، مع أربعة بنود معكوسة، واستُلهم تنظيم الأبعاد من WLEIS. لذلك لا تمثل هذه الصياغة النسخة الرسمية أو ترجمة عربية معتمدة للمقياس، ولا تُفسَّر وفق معايير سكانية أو سريرية. تختلف صيغ الاستجابة بين النسخة الأصلية وبعض الدراسات العربية؛ لذلك لا تُنقل خصائص التقنين إلى هذه الصياغة الخماسية. توجد دراسات تحقق عربية على عينات وسياقات محددة؛ ولا يعني ذلك صلاحية كل ترجمة أو صيغة استجابة لكل المستخدمين.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${emotionalKeys.map((key,index)=>`<div class="p-4 bg-white border rounded-xl"><strong>${emotionalLabels[index]}:</strong> ${Number.isFinite(emotionalScores[key]) ? emotionalScores[key].toFixed(2)+" / 5" : "لا توجد إجابة"}</div>`).join("")}</div>
@@ -481,360 +651,28 @@ ${attachmentChapter}
                     </div>
                 </div>
 
-                <!-- ================= 3. الفهرس التفاعلي المرقم ================= -->
-                <div class="space-y-8 p-8 border-b-2 border-gray-200 page-break">
-                    <div class="text-center space-y-2 mb-8">
-                        <h2 class="text-3xl sm:text-4xl font-extrabold serif-font border-b-4 border-gray-900 pb-4 inline-block">
-                            فهرس الأبواب والفصول المرجعية الشاملة
-                        </h2>
-                        <p class="text-xs text-gray-500 font-medium">ملخص استكشافي لإجاباتك، وليس مرجعاً تشخيصياً أو علاجياً</p>
-                    </div>
+                <!-- ================= فهرس المحتويات ================= -->
+                <nav class="space-y-5 p-8 border-b-2 border-gray-200 page-break" aria-label="فهرس الكتاب">
+                    <h2 class="text-3xl font-bold serif-font">خريطة الكتاب</h2>
+                    <p class="text-sm text-gray-600">تختلف الصفحات المطبوعة بحسب الجهاز وحجم الخط؛ لذلك لا نضع أرقام صفحات ثابتة أو نضيف صفحات لمجرد بلوغ عدد محدد.</p>
+                    <ol class="grid sm:grid-cols-2 gap-3 text-sm">
+                        <li><a class="text-amber-900 underline" href="#intro-guide">دليل الاستخدام والتنويه</a></li>
+                        <li><a class="text-amber-900 underline" href="#persona-snapshot">الملخص التنفيذي</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-1">الفصل الأول: الشخصية</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-2">الفصل الثاني: الاستكشاف العاطفي</a></li>
+                        <li><a class="text-amber-900 underline" href="#emotion-diary">سجل التدقيق العاطفي</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-3">الفصل الثالث: العلاقات والقرب</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-4">الفصل الرابع: المواجهة والتوازن</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-5">الفصل الخامس: القيم والدوافع</a></li>
+                        <li><a class="text-amber-900 underline" href="#chapter-6">الفصل السادس: التكامل وخطة 90 يوماً</a></li>
+                        <li><a class="text-amber-900 underline" href="#appendix">المصطلحات والمراجع والدعم</a></li>
+                        <li><a class="text-amber-900 underline" href="#journal-page-1">صفحات اليوميات الخمس</a></li>
+                    </ol>
+                </nav>
 
-                    <div class="space-y-4 text-sm leading-loose">
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الأول: فك شفرة الذات والدوافع السلوكية العميقة (تشريح العوامل الخمسة)</span>
-                            <span class="font-bold font-mono text-amber-800">ص 1</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الثاني: فيزياء المشاعر وترويض القلق والتوتر (العلاج المعرفي السلوكي CBT)</span>
-                            <span class="font-bold font-mono text-amber-800">ص 38</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الثالث: سجل إجابات المحاور الاستكشافية الخمسة (136 بنداً)</span>
-                            <span class="font-bold font-mono text-amber-800">ص 75</span>
-                        </div>
-                        <div class="pl-6 text-xs text-gray-600 space-y-1.5 border-l-2 border-amber-300 my-2">
-                            <p>• المحور الأول: الشخصية (60 بنداً) والاستكشاف العاطفي (16 بنداً).</p>
-                            <p>• المحور الثاني: العلاقات القريبة (12 بنداً) والمواجهة (28 بنداً).</p>
-                            <p>• المحور الثالث: القيم والدوافع (20 بنداً)، مع سجل إجابات البنود.</p>
-                            <p>تُعرض المتوسطات وصفياً داخل إجاباتك؛ ولا تمثل تشخيصاً أو معايير سكانية.</p>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الرابع: ديناميكية العلاقات الإنسانية وفن التعلق العاطفي الآمن</span>
-                            <span class="font-bold font-mono text-amber-800">ص 135</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الخامس: خواطر وجدانية وأدبيات حول جمال إنسانيتك وسلامك الداخلي</span>
-                            <span class="font-bold font-mono text-amber-800">ص 160</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب السادس: هندسة الكفاءة والتوافق المهني الاستراتيجي والقيادة المستدامة</span>
-                            <span class="font-bold font-mono text-amber-800">ص 185</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب السابع: مختبر التمارين السلوكية وجداول المتابعة اليومية وخطة الـ 90 يوماً</span>
-                            <span class="font-bold font-mono text-amber-800">ص 210</span>
-                        </div>
-                        <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الملاحق الرسمية: مراجع للاطلاع النظري</span>
-                            <span class="font-bold font-mono text-amber-800">ص 240</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= الباب الأول ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 01</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب الأول: فك شفرة الذات والدوافع السلوكية العميقة</h3>
-                        <p class="text-xs text-gray-600 mt-1">تشريح جذورك السلوكية في ضوء نظرية العوامل الخمسة، ولماذا تجمع بين الانضباط والتعاطف.</p>
-                    </div>
-
-                    <div class="space-y-6 text-sm leading-relaxed text-gray-800">
-                        <h4 class="text-lg font-bold text-gray-950">1.1 هندسة الشخصية الكبرى ومفهوم التوازن الديناميكي</h4>
-                        <p>
-                            يعرض هذا الملخص عنواناً وصفياً مولّداً من إجاباتك: <strong>«${archType}»</strong>. استخدمه كبداية للتأمل، لا كتصنيف ثابت أو وصف شامل لشخصيتك. قد تختلف قراءتك لنتائجك بحسب السياق والتجربة.
-                        </p>
-                        
-                        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
-                            <h5 class="font-bold text-xs uppercase tracking-wider text-gray-900">تشريح الأبعاد الخمسة في شخصيتك:</h5>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                                <div>
-                                    <p class="font-bold text-gray-950">• الانفتاح على الخبرة (Openness):</p>
-                                    <p class="text-gray-700">شغف عميق باستكشاف المفاهيم غير المألوفة، مع قدرة عالية على الربط بين الأفكار المتباعدة.</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-950">• الضمير الحي (Conscientiousness):</p>
-                                    <p class="text-gray-700">حس عالٍ بالمسؤولية، والالتزام الصارم بالعهود، والتخطيط المحكم قبل خوض أي تجربة مصيرية.</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-950">• التوافق الاجتماعي (Agreeableness):</p>
-                                    <p class="text-gray-700">ميل أصيل للتعاون وبث الانسجام والتعاطف مع آلام الآخرين دون انتظار ثناء أو مقابل.</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-950">• الاستقرار الانفعالي (Emotional Stability):</p>
-                                    <p class="text-gray-700">قدرة ملحوظة على امتصاص الصدمات واستعادة التوازن الذهني بعد نوبات القلق العابرة.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4 class="text-lg font-bold text-gray-950">1.2 الدوافع النفسية الخفية ونظرية تقرير المصير (Self-Determination Theory)</h4>
-                        <p>
-                            وفقاً لأبحاث ريان وديسي (Ryan & Deci)، فإن الدافع البشري الأصيل يتغذى على ثلاثة أركان رئيسية: <em>الاستقلالية (Autonomy)</em>، <em>الكفاءة (Competence)</em>، و<em>الانتماء (Relatedness)</em>. في حالتك الشخصية، يمثل الاستقلال الفكري خطاً أحمر لا تساوم عليه، وعندما تجد نفسك في بيئة تحاول مصادرة رأيك أو فرض وصاية عليها، يظهر رد فعلك في صورة انسحاب هادئ أو مقاومة عقلانية حازمة.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ================= الباب الثاني ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 02</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب الثاني: فيزياء المشاعر وترويض القلق والتوتر</h3>
-                        <p class="text-xs text-gray-600 mt-1">استراتيجيات عملية من العلاج السلوكي المعرفي لتهدئة عاصفة الأفكار وتقليل اجترار الماضي.</p>
-                    </div>
-
-                    <div class="space-y-6 text-sm leading-relaxed text-gray-800">
-                        <h4 class="text-lg font-bold text-gray-950">2.1 فسيولوجيا التوتر والجهاز العصبي المستقل</h4>
-                        <p>
-                            عندما تواجه موقفاً غامضاً أو تشعر بالتهديد في علاقاتك، يفرز جسمك هرمون الكورتيزول والأدرينالين كاستجابة وقائية فطرية. تكمن المشكلة في أن عقلك التحليلي المفرط قد يفسر غياب الإجابات الفورية على أنه خطر داهم، مما يجعلك تعيش في حالة استنفار عصبي دائم.
-                        </p>
-
-                        <!-- جدول إعادة الهيكلة المعرفية CBT -->
-                        <div class="space-y-2">
-                            <h5 class="font-bold text-xs text-gray-900">مصفوفة العلاج المعرفي السلوكي (CBT Cognitive Restructuring Table):</h5>
-                            <div class="overflow-x-auto border border-gray-300 rounded-2xl">
-                                <table class="w-full text-xs text-right divide-y divide-gray-200">
-                                    <thead class="bg-gray-100 font-bold">
-                                        <tr>
-                                            <th class="p-3">الموقف المثير</th>
-                                            <th class="p-3 text-rose-800">الفكرة المشوهة (تشويه معرفي)</th>
-                                            <th class="p-3 text-emerald-800">البديل العقلاني المتزن (إعادة صياغة)</th>
-                                            <th class="p-3">النتيجة السلوكية</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-gray-200 bg-white">
-                                        <tr>
-                                            <td class="p-3 font-semibold">تأخر وصول رد من شخص مقرب</td>
-                                            <td class="p-3 text-rose-700">"قراءة الأفكار: لقد أخطأت في حقه ولذلك يتجاهلني"</td>
-                                            <td class="p-3 text-emerald-800">"الناس لديهم ظروف طارئة، وغياب الرد لا يعني وجود أزمة بيننا"</td>
-                                            <td class="p-3 text-gray-700">هدوء عصبي وتجنب إرسال رسائل عتاب متسرعة</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold">ملاحظة نقدية على عمل أنجزته</td>
-                                            <td class="p-3 text-rose-700">"التفكير الكارثي: لقد فشلت بالكامل وعملي بلا قيمة"</td>
-                                            <td class="p-3 text-emerald-800">"النقد موجه لجزئية محددة قابلة للتحسين وليس لشخصي وقيمتي"</td>
-                                            <td class="p-3 text-gray-700">استثمار الملاحظة لتطوير المشروع دون إحباط</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="p-3 font-semibold">مواجهة قرار مصيري مستقبلي</td>
-                                            <td class="p-3 text-rose-700">"التعميم المفرط: إذا أخطأت في هذا القرار ستدمر حياتي"</td>
-                                            <td class="p-3 text-emerald-800">"كل قرار يحمل هامش مخاطرة طبيعي، ولدي المرونة لتعديل المسار"</td>
-                                            <td class="p-3 text-gray-700">اتخاذ القرار بشجاعة وثقة مع خطة طوارئ بديلة</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <h4 class="text-lg font-bold text-gray-950">2.2 بروتوكول التهدئة الجسدية السريعة (Somatic Grounding)</h4>
-                        <p>
-                            استخدم تقنية "الزفير المزدوج الفسيولوجي (Physiological Sigh)": خذ شهيقين متتاليين من الأنف، ثم زفيراً طويلاً وبطيئاً من الفم لمدة 6 ثوانٍ. تكرار هذا التمرين 3 مرات يرسل إشارة فورية للعصب الحائر (Vagus Nerve) لتخفيض ضربات القلب وإعادة توجيه تدفق الدم إلى الفص الجبهي المسؤول عن الحكمة والتفكير المنطقي.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ================= الباب الثالث: سجل إجابات البنود الاستكشافية ================= -->
-                <section class="space-y-5 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 03</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">سجل إجابات المحاور الخمسة</h3>
-                        <p class="text-sm text-gray-600 mt-2">يتضمن هذا السجل 136 عبارة استكشافية: الشخصية (60)، الاستكشاف العاطفي (16)، العلاقات (12)، المواجهة (28)، والقيم (20). هذه البنود ليست نسخاً رسمية مقننة؛ الدرجات وصف لإجاباتك على سلم خماسي فقط، وليست تشخيصاً أو مقارنة بمعايير سكانية.</p>
-                    </div>
-                    <div class="overflow-x-auto rounded-xl border border-gray-300">
-                        <table class="w-full min-w-[680px] text-right border-collapse">
-                            <thead class="bg-gray-100">
-                                <tr><th class="p-2.5">#</th><th class="p-2.5">المحور والبعد</th><th class="p-2.5">العبارة</th><th class="p-2.5 text-center">إجابتك / 5</th></tr>
-                            </thead>
-                            <tbody>${buildQuestionRows()}</tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <!-- ================= الباب الرابع ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 04</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب الرابع: ديناميكية العلاقات وفن التعلق الآمن</h3>
-                        <p class="text-xs text-gray-600 mt-1">كيف تبني روابط وثيقة دون خوف من الهجر أو فقدان استقلاليتك الفكرية والشخصية، بما يتناسب مع شخصيتك.</p>
-                    </div>
-
-                    <div class="space-y-6 text-sm leading-relaxed text-gray-800">
-                        <h4 class="text-lg font-bold text-gray-950">4.1 تشريح نمط التعلق: الثنائية بين الرغبة في القرب والخوف من الاختناق</h4>
-                        <p>
-                            يمكن استخدام أسئلة العلاقات في هذا القسم للتأمل في احتياجاتك وحدودك في العلاقات. لا تكفي هذه الإجابات لتحديد نمط تعلق أو التنبؤ بسلوكك في علاقة بعينها.
-                        </p>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-300 space-y-2">
-                                <h5 class="font-bold text-amber-950">فنون إدارة الخلاف الزوجي والعاطفي (Gottman Method):</h5>
-                                <ul class="list-disc list-inside space-y-1.5 text-gray-800">
-                                    <li><strong>تجنب البدايات القاسية:</strong> ابدأ الحوار بوصف مشاعرك وحاجتك بدلاً من توجيه أصابع الاتهام.</li>
-                                    <li><strong>الاعتراف بالمحاولات الودية (Repair Attempts):</strong> التقط إشارات التهدئة التي يرسلها الطرف الآخر أثناء الشجار.</li>
-                                    <li><strong>احترام الفروق الفردية:</strong> 69% من الخلافات الزوجية مستمرة ولا تحل نهائياً بل تدار بحكمة وتفهم.</li>
-                                </ul>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-300 space-y-2">
-                                <h5 class="font-bold text-emerald-950">صيغ صريحة لوضع الحدود النفسية دون صدام:</h5>
-                                <ul class="list-disc list-inside space-y-1.5 text-gray-800">
-                                    <li>"أنا أقدر جداً حرصك واهتمامك، لكنني أحتاج لساعتين بمفردي لأستعيد طاقتي الذهنية."</li>
-                                    <li>"أحبك وأريد أن أستمع إليك باهتمام، ولكن دعنا نؤجل النقاش حتى نهدأ كلينا."</li>
-                                    <li>"أنا مستعد لدعمك في هذا الأمر، لكن لا يمكنني تولي إدارته نيابة عنك بالكامل."</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= الباب الخامس ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break bg-[#FCFAF5] p-10 rounded-3xl border border-amber-200">
-                    <div class="border-b border-gray-300 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 05</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب الخامس: خواطر وجدانية وأدبيات حول جمال إنسانيتك</h3>
-                        <p class="text-xs text-gray-600 mt-1">نصوص تأملية أدبية تناسب هدوء روحك وتذكرك بقيمتك الذاتية المطلقة دون شروط مسبقة.</p>
-                    </div>
-
-                    <div class="space-y-6 text-base leading-loose serif-font italic text-gray-900">
-                        <p>
-                            "تجلس أحياناً في سكون الليل، تحاور صمتك وتبحث في مرآة الأيام عما أنجزته، وربما تجلد روحك لأنك لم تبلغ كل ما حلمت به، وتنسى كم كنت نبيلاً في طريقك. تنسى أنك لم تبع مبادئك يوماً، وأنك لم تجرح ضعيفاً لتعلو فوق كتفيه، وأنك في كل محطة عثرت فيها، كنت تنهض وقلبك يحمل غفراناً لمن أساء إليك."
-                        </p>
-                        <p>
-                            "إن قيمتك يا ${authorName} ليست مشروطة بمديح الناس، وليست رهينة بعدد الأهداف التي دونتها في دفاترك. قيمتك تنبع من ذلك السر الإلهي المودع فيك؛ من قدرتك على العطاء، من دمعتك الصادقة التي تسيل تعاطفاً مع محتاج، ومن شجاعتك في أن تبقى إنساناً رحيماً في عالم يضج بالقسوة والضجيج."
-                        </p>
-                        <p>
-                            "استرح يا صديقي... ليس عليك أن تصلح كل عطب في هذا الكون. دع الأمور تجري في أعنتها، وآمن بأنك كافٍ كما أنت، بنقائصك التي تجعلك بشراً، وبفضائلك التي تضيء دروب من يحبونك. تنفس بملء رئتيك، وعش هذه اللحظة بامتنان وسلام."
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ================= الباب السادس ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 06</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب السادس: هندسة الكفاءة والتوافق المهني الاستراتيجي</h3>
-                        <p class="text-xs text-gray-600 mt-1">توظيف سماتك في القيادة، التخطيط، والبحث لتجنب الاحتراق النفسي وبناء مسار مهني ملهم، بما يتناسب مع شخصيتك.</p>
-                    </div>
-
-                    <div class="space-y-6 text-sm leading-relaxed text-gray-800">
-                        <h4 class="text-lg font-bold text-gray-950">6.1 التوافق المهني ونموذج هولاند (RIASEC Framework)</h4>
-                        <p>
-                            تتطابق مصفوفة درجاتك مع البيئات التي تجمع بين <strong>البحث التحليلي (Investigative)</strong> و<strong>المبادرة الإدارية الإنسانية (Enterprising & Social)</strong>. هذا يعني أنك تتألق حينما توكل إليك مهام تتطلب تخطيطاً بعيد المدى، وتفكيكاً لمعضلات معقدة، وتوجيهاً لفرق العمل بروح الفريق المشترك.
-                        </p>
-
-                        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
-                            <h5 class="font-bold text-xs text-gray-900 uppercase">استراتيجيات تجنب الاحتراق النفسي الوظيفي (Burnout Prevention):</h5>
-                            <ul class="list-disc list-inside text-xs text-gray-700 space-y-2">
-                                <li><strong>فصل الهوية عن الإنجاز:</strong> تذكر أن عملك هو ما تفعله، وليس جوهر من أنت.</li>
-                                <li><strong>قاعدة الإغلاق الذهني الصارم (Shutdown Ritual):</strong> حدد ساعة ثابتة في المساء يتوقف فيها تفقد رسائل العمل تماماً.</li>
-                                <li><strong>تفويض المهام التشغيلية:</strong> لا تقع في فخ "سأفعلها بنفسي لتكون متقنة"؛ فالتفويض جزء أساسي من نضج القيادة.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= الباب السابع ================= -->
-                <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 07</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب السابع: مختبر التمارين السلوكية واليوميات التطبيقية</h3>
-                        <p class="text-xs text-gray-600 mt-1">تمارين تفريغ ويوميات نفسية عملية مصممة لنمطك تحديداً مع جداول المتابعة اليومية، بما يتناسب مع شخصيتك.</p>
-                    </div>
-
-                    <div class="space-y-6 text-sm leading-relaxed text-gray-800">
-                        <!-- تمرين اليوميات النفسية الصباحية والمسائية -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                            <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 space-y-3">
-                                <h5 class="font-bold text-amber-950 flex items-center gap-1.5">
-                                    <span>☀️</span> أسئلة التفريغ الذهني الصباحي (Morning Pages):
-                                </h5>
-                                <ol class="list-decimal list-inside space-y-2 text-gray-800">
-                                    <li>ما هو الشعور الأساسي الذي أستيقظ به اليوم في جسدي؟</li>
-                                    <li>ما الشيء الوحيد الذي إذا أنجزته اليوم سأشعر بالرضا والامتنان؟</li>
-                                    <li>ما القلق الذي يحاول تشتيتي وكيف أسمح له بالمرور دون مقاومة؟</li>
-                                </ol>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-sky-50/80 border border-sky-300 space-y-3">
-                                <h5 class="font-bold text-sky-950 flex items-center gap-1.5">
-                                    <span>🌙</span> أسئلة التفريغ والسكينة المسائية (Evening Reflection):
-                                </h5>
-                                <ol class="list-decimal list-inside space-y-2 text-gray-800">
-                                    <li>ما هي ثلاثة مواقف أو نعم صغيرة شعرت بالامتنان تجاهها اليوم؟</li>
-                                    <li>ما الخطأ الذي ارتكبته اليوم وأسامح نفسي عليه تماماً؟</li>
-                                    <li>ما الكلمة الطيبة التي قلتها لشخص آخر وتركت أثراً في قلبي؟</li>
-                                </ol>
-                            </div>
-                        </div>
-
-                        <!-- خطة الـ 90 يوماً والـ 180 يوماً -->
-                        <div class="space-y-3 pt-4">
-                            <h4 class="font-bold text-base text-gray-950">خارطة التحول والتمكين (بروتوكول الـ 180 يوماً):</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-                                <div class="p-4 bg-gray-50 border border-gray-300 rounded-xl space-y-1">
-                                    <span class="font-bold text-amber-800 block">أيام 1 - 30: التأسيس</span>
-                                    <p class="text-gray-700">ترويض الأفكار التلقائية والتنفس الفسيولوجي اليومي وضبط ساعات النوم.</p>
-                                </div>
-                                <div class="p-4 bg-gray-50 border border-gray-300 rounded-xl space-y-1">
-                                    <span class="font-bold text-amber-800 block">أيام 31 - 60: الحدود</span>
-                                    <p class="text-gray-700">ممارسة وضع الحدود الصحية دون ذنب وتصفية العلاقات المستنزفة.</p>
-                                </div>
-                                <div class="p-4 bg-gray-50 border border-gray-300 rounded-xl space-y-1">
-                                    <span class="font-bold text-amber-800 block">أيام 61 - 90: التمكين</span>
-                                    <p class="text-gray-700">توجيه نقاط القوة المهنية نحو مشاريع ذات أثر ومعنى حقيقي.</p>
-                                </div>
-                                <div class="p-4 bg-gray-50 border border-gray-300 rounded-xl space-y-1">
-                                    <span class="font-bold text-amber-800 block">أيام 91 - 180: التوازن</span>
-                                    <p class="text-gray-700">ترسيخ الصلابة النفسية، السلام الروحي، والتصالح الكامل مع الذات.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ================= الملاحق والمراجع ================= -->
-                <div class="space-y-8 pt-4">
-                    <div class="border-b border-gray-200 pb-4">
-                        <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">APPENDICES & BIBLIOGRAPHY</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الملاحق: التوثيق الكامل لإجاباتك والمراجع العالمية المعتمدة</h3>
-                        <p class="text-xs text-gray-600 mt-1">سجل إجاباتك على 136 بنداً استكشافياً ومراجع الأطر النظرية المستخدمة.</p>
-                    </div>
-
-                    <div class="space-y-3 text-xs text-gray-700 leading-relaxed font-mono bg-gray-50 p-6 rounded-2xl border border-gray-300">
-                        <h5 class="font-bold text-gray-900 text-sm mb-3">المراجع الأكاديمية العالمية ونظريات التحليل النفسي المعتمدة:</h5>
-                        <p>1. Costa, P. T., & McCrae, R. R. (1992). Revised NEO Personality Inventory (NEO-PI-R). Psychological Assessment Resources.</p>
-                        <p>2. Bowlby, J. (1988). A Secure Base: Parent-Child Attachment and Healthy Human Development. Basic Books.</p>
-                        <p>3. Goleman, D. (1995). Emotional Intelligence: Why It Can Matter More Than IQ. Bantam Books.</p>
-                        <p>4. Beck, A. T. (1979). Cognitive Therapy of Depression. Guilford Press.</p>
-                        <p>5. Frankl, V. E. (1959). Man's Search for Meaning. Beacon Press.</p>
-                        <p>6. McAdams, D. P. (2001). The psychology of life stories. Review of General Psychology, 5(2), 100-122.</p>
-                        <p>7. Rogers, C. R. (1961). On Becoming a Person: A Therapist's View of Psychotherapy. Houghton Mifflin.</p>
-                        <p>8. Lazarus, R. S., & Folkman, S. (1984). Stress, Appraisal, and Coping. Springer Publishing.</p>
-                        <p>9. Gottman, J. M. (1999). The Marriage Clinic: A Scientifically Based Marital Therapy. W. W. Norton.</p>
-                        <p>10. Super, D. E. (1990). A life-span, life-space approach to career development. Career Choice and Development.</p>
-                        <p>11. Adler, A. (1938). Social Interest: A Challenge to Mankind. Faber & Faber.</p>
-                        <p>12. Jung, C. G. (1959). The Archetypes and the Collective Unconscious (Collected Works Vol. 9). Princeton University Press.</p>
-                        <p>13. Bandura, A. (1997). Self-Efficacy: The Exercise of Control. W. H. Freeman.</p>
-                        <p>14. Erikson, E. H. (1968). Identity: Youth and Crisis. W. W. Norton & Company.</p>
-                        <p>15. Peterson, C., & Seligman, M. E. P. (2004). Character Strengths and Virtues: A Handbook and Classification. Oxford University Press.</p>
-                        <p>16. Young, J. E., Klosko, J. S., & Weishaar, M. E. (2003). Schema Therapy: A Practitioner's Guide. Guilford Press.</p>
-                        <p>17. Yalom, I. D. (1980). Existential Psychotherapy. Basic Books.</p>
-                        <p>18. Gilbert, P. (2010). Compassion Focused Therapy: Distinctive Features. Routledge.</p>
-                        <p>19. Csikszentmihalyi, M. (1990). Flow: The Psychology of Optimal Experience. Harper & Row.</p>
-                        <p>20. Festinger, L. (1957). A Theory of Cognitive Dissonance. Stanford University Press.</p>
-                        <p>21. Horney, K. (1945). Our Inner Conflicts: A Constructive Theory of Neurosis. W. W. Norton.</p>
-                        <p>22. Rotter, J. B. (1966). Generalized expectancies for internal versus external control of reinforcement. Psychological Monographs.</p>
-                        <p>23. Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (1999). Acceptance and Commitment Therapy. Guilford Press.</p>
-                        <p>24. Kohut, H. (1977). The Restoration of the Self. International Universities Press.</p>
-                        <p>25. Linehan, M. M. (1993). Cognitive-Behavioral Treatment of Borderline Personality Disorder. Guilford Press.</p>
-                        <p>26. Schwartz, S. H. (1992). Universals in the content and structure of values. Advances in Experimental Social Psychology.</p>
-                        <p>27. Klein, M. (1946). Notes on some schizoid mechanisms. International Journal of Psycho-Analysis, 27, 99-110.</p>
-                        <p>28. Sternberg, R. J. (1986). A triangular theory of love. Psychological Review, 93(2), 119-135.</p>
-                        <p>29. Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation. American Psychologist.</p>
-                        <p>30. Duckworth, A. L. (2016). Grit: The Power of Passion and Perseverance. Scribner.</p>
-                        <p>31. Maslow, A. H. (1968). Toward a Psychology of Being. Van Nostrand Reinhold.</p>
-                        <p>32. Connor, K. M., & Davidson, J. R. (2003). Development of a new resilience scale: CD-RISC. Depression and Anxiety.</p>
-                        <p>33. Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.</p>
-                    </div>
-                </div>
+                ${integrationChapter}
+                ${glossaryAndSupport}
+                ${journalPagesHTML}
 
             </div>
         `;
