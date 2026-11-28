@@ -1,11 +1,11 @@
 // ==========================================
 // data/bookContent.js - Personalized Self-Reflection Summary Generator
 // Fully Multilingual, Detailed Chapters, 4-Part Full Test Audit
-// (320 Likert items + 30 Essay items with interpretations & advice)
+// (136 exploratory Likert items across five core axes)
 // ==========================================
 
 const BookContentGenerator = {
-    generateFullBookHTML: function(user, archetype, answers, essayAnswers, lang, profileResults) {
+    generateFullBookHTML: function(user, archetype, answers, lang, profileResults) {
         const t = window.I18N_DATA[lang] || window.I18N_DATA.ar;
         const authorName = user && user.name ? user.name : (lang === 'ar' ? 'أحمد' : 'User');
         const bookTitle = archetype.title[lang] || archetype.title.en || archetype.title.ar;
@@ -316,89 +316,70 @@ const BookContentGenerator = {
                     <p>خطة «إذا… فسأ…» مستندة إلى إطار نوايا التنفيذ: Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493">doi:10.1037/0003-066X.54.7.493</a>.</p>
                 </div>
             </section>` : "";
+        const valueKeys = ["self_direction","stimulation","hedonism","achievement_values","power","security","conformity","tradition","benevolence","universalism"];
+        const valueGuides = {"self_direction":{"motive":"الاستقلال في التفكير والاختيار","setting":"مساحة لاتخاذ القرار وابتكار أساليب العمل","prompt":"أين تحتاج مساحة قرار أكبر، وأين يفيدك التنسيق مع الآخرين؟"},"stimulation":{"motive":"التجديد والتحدي","setting":"تنوع المهام وفرص التجربة المحسوبة","prompt":"كيف توازن بين التجديد وما يحتاجه هدفك من استمرارية؟"},"hedonism":{"motive":"الاستمتاع والراحة وجودة الحياة","setting":"إيقاع عمل يحترم الراحة ويتيح لحظات إنجاز ممتعة","prompt":"ما متعة صغيرة يمكنك الحفاظ عليها دون أن تزاحم التزاماتك المهمة؟"},"achievement_values":{"motive":"الكفاءة وتحقيق أهداف ذات معنى","setting":"أهداف واضحة وتغذية راجعة وفرص لتطوير المهارات","prompt":"كيف تعرّف النجاح بمعاييرك، لا بالتقدير الخارجي وحده؟"},"power":{"motive":"التأثير والمكانة والقدرة على توجيه الموارد","setting":"مسؤولية واضحة وصوت في القرارات وحساب مسؤول للأثر","prompt":"كيف تستخدم نفوذك أو مواردك بطريقة تتفق مع قيمك وعلاقاتك؟"},"security":{"motive":"الاستقرار والحماية وتقليل المخاطر","setting":"وضوح التوقعات واستقرار مناسب وخطة للتعامل مع المخاطر","prompt":"ما مقدار الأمان الذي تحتاجه لتجربة خطوة جديدة محسوبة؟"},"conformity":{"motive":"الانسجام واحترام القواعد المتفق عليها","setting":"توقعات وإجراءات واضحة وعلاقات تعاونية","prompt":"متى تخدمك القاعدة، ومتى تحتاج إلى طرح سؤال أو اقتراح تعديل؟"},"tradition":{"motive":"صلة بالعادات أو المعتقدات والممارسات الموروثة","setting":"احترام السياق الثقافي وإتاحة مساحة لممارسة ما يحمل معنى لك","prompt":"ما الذي تريد الحفاظ عليه من إرثك، وما الذي ترغب في اختياره بوعي؟"},"benevolence":{"motive":"رعاية الأشخاص القريبين ودعم رفاههم","setting":"عمل تعاوني يتيح المساندة مع حدود ومسؤوليات واضحة","prompt":"كيف تساند المقربين مع الحفاظ على وقتك واحتياجاتك؟"},"universalism":{"motive":"العدل والاهتمام برفاه الناس والطبيعة","setting":"فرصة للمساهمة في أثر اجتماعي أو بيئي منصف","prompt":"ما مساهمة صغيرة ومستدامة يمكنك تقديمها لقضية تهمك؟"}};
+        const valueScores = profileResults ? profileResults.valuesProfile?.scores || {} : {};
+        const valueRows = valueKeys.map(key=>({key,score:valueScores[key]})).filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score);
+        const topValues = valueRows.slice(0,3);
+        const topBoundary = topValues.length ? topValues[topValues.length-1].score : null;
+        const topValuesWithTies = topBoundary === null ? [] : valueRows.filter(row=>row.score >= topBoundary);
+        const lowerValues = valueRows.slice(-2).sort((a,b)=>a.score-b.score);
+        const valueLabel = key => window.FACET_NAMES[key]?.ar || key;
+        const topValuesHTML = topValuesWithTies.map(row=>`<li><strong>${valueLabel(row.key)}</strong> — ${row.score.toFixed(2)}/5</li>`).join("");
+        const lowerValuesHTML = lowerValues.map(row=>`<li><strong>${valueLabel(row.key)}</strong> — ${row.score.toFixed(2)}/5</li>`).join("");
+        const leadValues = valueRows.slice(0,2);
+        const pairedValues = leadValues.length===2 ? leadValues : [];
+        const valuesPairTitle = pairedValues.length ? `بوصلتك: ${valueLabel(pairedValues[0].key)} + ${valueLabel(pairedValues[1].key)}` : "ملامح أولية لبوصلة القيم";
+        const valuesPairInsight = pairedValues.length
+            ? `في إجاباتك الحالية، برزت ${valueGuides[pairedValues[0].key].motive} و${valueGuides[pairedValues[1].key].motive} كأولويتين نسبيتين. قد يكون من المفيد استكشاف أدوار تتيح ${valueGuides[pairedValues[0].key].setting}، إلى جانب ${valueGuides[pairedValues[1].key].setting}. هذه فرضية للتأمل وليست توصية مهنية أو تنبؤاً بالملاءمة.`
+            : "أكمل بنود القيم لعرض هذا الجزء.";
+        const valuesReflection = pairedValues.length
+            ? [valueGuides[pairedValues[0].key].prompt,valueGuides[pairedValues[1].key].prompt]
+            : [];
+        const valuesChapter = profileResults ? `
+            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">بوصلتك الحياتية والمهنية: استكشاف القيم</h2>
+                <p class="text-sm leading-relaxed">هذا محور من 20 عبارة أصلية، بعبارتين لكل واحدة من القيم العشر في إطار شوارتز. هو أداة استكشافية غير مقننة، وليس النسخة الرسمية أو ترجمة PVQ-21 أو اختباراً تشخيصياً. استخدم النتائج لطرح أسئلة عن أولوياتك الحالية؛ لا تثبت وحدها دوافعك أو تختار لك مهنة.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                        <h3 class="font-bold">أعلى المتوسطات في إجاباتك</h3>
+                        <ol class="list-decimal list-inside text-sm mt-2 space-y-1">${topValuesHTML || "<li>لا تتوفر إجابات كافية بعد.</li>"}</ol>
+                        <p class="text-xs text-gray-600 mt-3">تُعرض القيم المتعادلة عند حد القائمة أيضاً. ومع بندين لكل قيمة، قد تعكس الفروق الصغيرة تبايناً عابراً؛ راجعها في ضوء سياقك.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                        <h3 class="font-bold">قيم أقل أولوية في هذه الإجابات</h3>
+                        <ol class="list-decimal list-inside text-sm mt-2 space-y-1">${lowerValuesHTML || "<li>لا تتوفر إجابات كافية بعد.</li>"}</ol>
+                        <p class="text-xs text-gray-600 mt-3">انخفاض الترتيب لا يعني نقصاً أو عيباً أو «نقطة عمى»؛ قد تتغير الأولويات باختلاف المرحلة والموقف.</p>
+                    </div>
+                </div>
+                <div class="p-5 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-3">
+                    <h3 class="font-bold text-lg">${valuesPairTitle}</h3>
+                    <p class="text-sm leading-relaxed">${valuesPairInsight}</p>
+                    ${valuesReflection.map((item,index)=>`<p class="text-sm"><strong>للتأمل ${index+1}:</strong> ${item}</p>`).join("")}
+                    <p class="text-sm"><strong>خطوة عملية:</strong> اختر موقفاً حديثاً شعرت فيه بالرضا أو عدم الارتياح. أي قيمة من القيم التي برزت كانت حاضرة؟ وما تغيير صغير في بيئتك أو طريقة عملك تود اختباره؟</p>
+                </div>
+                <p class="text-xs text-gray-600">الدرجات متوسطات ذاتية من 1 إلى 5، بلا معايير سكانية أو حدود مرتفعة/منخفضة. الترتيب وصفي داخل إجاباتك فقط؛ لا يُستخدم لتصنيف شخصيتك أو تحديد بيئة «مثالية» لك.</p>
+                <p class="text-xs text-gray-600 border-t pt-3">الإطار النظري: Schwartz, S. H. (2012). An Overview of the Schwartz Theory of Basic Values. <em>Online Readings in Psychology and Culture, 2</em>(1). <a href="https://doi.org/10.9707/2307-0919.1116">doi:10.9707/2307-0919.1116</a>.</p>
+            </section>` : "";
         const allQuestions = window.ASSESSMENT_QUESTIONS || [];
-        const allEssayQuestions = window.ESSAY_QUESTIONS_LIST || [];
 
-        // دالة مساعدة لتوليد سطور جداول بنود الاختبار مع التقييم والتفسير
-        function buildQuestionRows(startIdx, endIdx) {
-            let html = '';
-            for (let i = startIdx; i < endIdx && i < allQuestions.length; i++) {
-                const q = allQuestions[i];
+        // سجل إجابات البنود الاستكشافية دون تحويلها إلى تشخيصات أو أحكام معيارية.
+        function buildQuestionRows() {
+            return allQuestions.map(q => {
                 const ans = answers[q.id];
-                const rawScore = ans ? ans.raw : 4;
                 const qText = q.text[lang] || q.text.en || q.text.ar;
                 const axisInfo = window.AXIS_NAMES[q.axis];
                 const axisName = axisInfo ? (axisInfo[lang] || axisInfo.en) : q.axis;
-
-                // تفسير دلالة الدرجة
-                let interpretation = '';
-                let advice = '';
-                if (rawScore >= 4) {
-                    interpretation = lang === 'ar' ? 'مؤشر مرتفع: يعكس قوة ونضجاً في هذا الجانب.' : 'High indicator: reflects strength and maturity.';
-                    advice = lang === 'ar' ? 'حافظ على هذا النمط الإيجابي واستثمره كركيزة استقرار.' : 'Maintain this strength as an anchor for stability.';
-                } else if (rawScore === 3) {
-                    interpretation = lang === 'ar' ? 'مؤشر معتدل: توازن طبيعي مع وجود فرصة لتعزيز المهارة.' : 'Moderate indicator: balanced with room for refinement.';
-                    advice = lang === 'ar' ? 'انتبه للمواقف التي تتطلب تدخلاً حازماً لترقية درجتك.' : 'Focus on conscious practice to elevate this trait.';
-                } else {
-                    interpretation = lang === 'ar' ? 'مؤشر منخفض: نقطة حساسة قد تولد إجهاداً عند الضغط.' : 'Low indicator: a sensitivity point under pressure.';
-                    advice = lang === 'ar' ? 'طبق تمارين الوعي الذاتي وتجنب جلد الذات عند التعثر.' : 'Apply self-compassion and deliberate cognitive re-framing.';
-                }
-
-                html += `
-                    <tr class="border-b border-gray-200 text-[11px] leading-relaxed">
-                        <td class="p-2.5 font-mono text-gray-500 font-bold">${q.id}</td>
-                        <td class="p-2.5 text-gray-700 font-semibold text-[10px] uppercase">${axisName}</td>
-                        <td class="p-2.5 text-gray-900">${qText}</td>
-                        <td class="p-2.5 text-center font-bold text-gray-950 bg-gray-50">${rawScore} / 5</td>
-                        <td class="p-2.5 text-gray-800">${interpretation}</td>
-                        <td class="p-2.5 text-amber-900 bg-amber-50/50">${advice}</td>
-                    </tr>
-                `;
-            }
-            return html;
+                const facetInfo = q.facet && window.FACET_NAMES[q.facet];
+                const facetName = facetInfo ? (facetInfo[lang] || facetInfo.en) : "";
+                return `<tr class="border-b border-gray-200 text-[11px] leading-relaxed">
+                    <td class="p-2.5 font-mono text-gray-500 font-bold">${q.id}</td>
+                    <td class="p-2.5 text-gray-700 font-semibold">${axisName}${facetName ? " — "+facetName : ""}</td>
+                    <td class="p-2.5 text-gray-900">${qText}</td>
+                    <td class="p-2.5 text-center font-bold bg-gray-50">${ans ? ans.raw : "—"} / 5</td>
+                </tr>`;
+            }).join("");
         }
-
-        // توليد جدول الأسئلة التأملية مع الإجابات
-        let essaySectionHTML = '';
-        allEssayQuestions.forEach((eq, index) => {
-            const userResp = (essayAnswers && essayAnswers[eq.id]) 
-                ? essayAnswers[eq.id] 
-                : (eq.defaultResponse[lang] || eq.defaultResponse.ar);
-            const promptText = eq.prompt[lang] || eq.prompt.en || eq.prompt.ar;
-            
-            
-            
-            
-            
-            const interpText = eq.interpretation ? (eq.interpretation[lang] || eq.interpretation.ar) : 'تكشف استجابتك عن وعي ذاتي متقدم ورغبة صادقة في الاتساق الأخلاقي.';
-            const adviceText = eq.advice ? (eq.advice[lang] || eq.advice.ar) : 'واصل كتابة وتدوين يومياتك النفسية لترسيخ هذا الفهم.';
-
-            essaySectionHTML += `
-                <div class="p-6 bg-white rounded-2xl border border-gray-300 space-y-4 shadow-sm mb-8 page-break">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-white bg-amber-900 px-3 py-1 rounded-lg font-mono">سؤال تأملي #${eq.id}</span>
-                        </div>
-                        
-                    </div>
-
-
-
-                    <div>
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">سؤال للتأمل:</span>
-                        <h5 class="text-sm sm:text-base font-bold text-gray-950 leading-relaxed bg-amber-50/50 p-4 rounded-xl border border-amber-200/80">
-                            ${promptText}
-                        </h5>
-                    </div>
-
-                    <div class="p-4 bg-white rounded-xl border-2 border-dashed border-amber-300">
-                        <span class="text-xs font-bold text-amber-900 block mb-1">✍️ إجابتك:</span>
-                        <p class="text-xs sm:text-sm text-gray-900 leading-relaxed italic">"${userResp}"</p>
-                    </div>
-
-                </div>
-            `;
-        });
 
         // تجميع محتوى الكتاب بالكامل
         return `
@@ -479,6 +460,7 @@ const BookContentGenerator = {
 
 ${attachmentChapter}
                 ${copingChapter}
+                ${valuesChapter}
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
                 <div class="min-h-[85vh] flex flex-col justify-center items-center text-center p-8 sm:p-16 border-b-2 border-gray-200 page-break">
@@ -518,14 +500,14 @@ ${attachmentChapter}
                             <span class="font-bold font-mono text-amber-800">ص 38</span>
                         </div>
                         <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الباب الثالث: عينة الاختبارات وتوثيق وتحليل الاستجابات (4 أقسام مفصلة لـ 350 سؤالاً)</span>
+                            <span class="font-bold text-gray-950">الباب الثالث: سجل إجابات المحاور الاستكشافية الخمسة (136 بنداً)</span>
                             <span class="font-bold font-mono text-amber-800">ص 75</span>
                         </div>
                         <div class="pl-6 text-xs text-gray-600 space-y-1.5 border-l-2 border-amber-300 my-2">
-                            <p>• القسم الأول: الأسئلة 1 - 100 مع عرض درجات الإجابات.</p>
-                            <p>• القسم الثاني: الأسئلة 101 - 200 مع تحليل درجاتك وتقييمها والنصائح التطويرية.</p>
-                            <p>• القسم الثالث: الأسئلة 201 - 320 مع تحليل درجاتك وتقييمها والنصائح التطويرية.</p>
-                            <p>• القسم الرابع: الأسئلة الإنشائية الـ 30 مع استجاباتك وعرضها لأغراض التأمل.</p>
+                            <p>• المحور الأول: الشخصية (60 بنداً) والاستكشاف العاطفي (16 بنداً).</p>
+                            <p>• المحور الثاني: العلاقات القريبة (12 بنداً) والمواجهة (28 بنداً).</p>
+                            <p>• المحور الثالث: القيم والدوافع (20 بنداً)، مع سجل إجابات البنود.</p>
+                            <p>تُعرض المتوسطات وصفياً داخل إجاباتك؛ ولا تمثل تشخيصاً أو معايير سكانية.</p>
                         </div>
                         <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
                             <span class="font-bold text-gray-950">الباب الرابع: ديناميكية العلاقات الإنسانية وفن التعلق العاطفي الآمن</span>
@@ -651,116 +633,22 @@ ${attachmentChapter}
                     </div>
                 </div>
 
-                <!-- ================= الباب الثالث (عينة الاختبارات وتوثيق وتحليل الاستجابات - 4 أقسام) ================= -->
-                <div class="space-y-12 border-b-2 border-gray-200 pb-16 page-break">
+                <!-- ================= الباب الثالث: سجل إجابات البنود الاستكشافية ================= -->
+                <section class="space-y-5 border-b-2 border-gray-200 pb-16 page-break">
                     <div class="border-b border-gray-200 pb-4">
                         <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">MODULE 03</span>
-                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الباب الثالث: عينة الاختبارات وتوثيق وتقييم الاستجابات (4 أقسام)</h3>
-                        <p class="text-xs text-gray-600 mt-1">
-                            سجل شامل وموثق لجميع أسئلتك الـ 320 وبنودك الإنشائية الـ 30 مع تقييم درجاتك وتحليل دلالاتها ونصائح عملية لتحسين الجوانب الحساسة.
-                        </p>
+                        <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">سجل إجابات المحاور الخمسة</h3>
+                        <p class="text-sm text-gray-600 mt-2">يتضمن هذا السجل 136 عبارة استكشافية: الشخصية (60)، الاستكشاف العاطفي (16)، العلاقات (12)، المواجهة (28)، والقيم (20). هذه البنود ليست نسخاً رسمية مقننة؛ الدرجات وصف لإجاباتك على سلم خماسي فقط، وليست تشخيصاً أو مقارنة بمعايير سكانية.</p>
                     </div>
-
-                    <!-- القسم الأول: الأسئلة 1 إلى 100 -->
-                    <div class="space-y-4">
-                        <div class="bg-amber-100/70 p-4 rounded-xl border border-amber-300 flex justify-between items-center">
-                            <h4 class="text-base font-bold text-amber-950">القسم الأول: الأسئلة من 1 إلى 100 (السمات الأساسية والذكاء العاطفي)</h4>
-                            <span class="text-xs font-bold bg-amber-800 text-white px-3 py-1 rounded-full">100 سؤال موثق</span>
-                        </div>
-                        <p class="text-xs text-gray-700 leading-relaxed">
-                            <strong>التحليل الإجمالي للقسم الأول:</strong> أظهرت استجاباتك في هذه الحزمة الأولى اتساقاً ملحوظاً في التوافق الاجتماعي والضمير الحي، مع درجات مرتفعة في تقدير الذات والتعاطف. نقاط الحذر تتركز في الحساسية المفرطة للنقد الاجتماعي.
-                        </p>
-                        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-300 rounded-2xl custom-scroll">
-                            <table class="w-full text-right divide-y divide-gray-200">
-                                <thead class="bg-gray-100 sticky top-0 font-bold text-xs text-gray-800">
-                                    <tr>
-                                        <th class="p-2.5">#</th>
-                                        <th class="p-2.5">المحور</th>
-                                        <th class="p-2.5">نص السؤال السيكومتري</th>
-                                        <th class="p-2.5 text-center">الدرجة</th>
-                                        <th class="p-2.5">درجة الإجابة</th>
-                                        <th class="p-2.5">نصيحة التطوير المباشرة</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${buildQuestionRows(0, 100)}
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="overflow-x-auto rounded-xl border border-gray-300">
+                        <table class="w-full min-w-[680px] text-right border-collapse">
+                            <thead class="bg-gray-100">
+                                <tr><th class="p-2.5">#</th><th class="p-2.5">المحور والبعد</th><th class="p-2.5">العبارة</th><th class="p-2.5 text-center">إجابتك / 5</th></tr>
+                            </thead>
+                            <tbody>${buildQuestionRows()}</tbody>
+                        </table>
                     </div>
-
-                    <!-- القسم الثاني: الأسئلة 101 إلى 200 -->
-                    <div class="space-y-4 pt-6">
-                        <div class="bg-amber-100/70 p-4 rounded-xl border border-amber-300 flex justify-between items-center">
-                            <h4 class="text-base font-bold text-amber-950">القسم الثاني: الأسئلة من 101 إلى 200 (المرونة، أنماط التعلق، وأساليب التفكير)</h4>
-                            <span class="text-xs font-bold bg-amber-800 text-white px-3 py-1 rounded-full">100 سؤال موثق</span>
-                        </div>
-                        <p class="text-xs text-gray-700 leading-relaxed">
-                            <strong>التحليل الإجمالي للقسم الثاني:</strong> درجاتك في المرونة النفسية والصلابة (CD-RISC) تبرز قدرة نادرة على التكيف مع التغيير، بينما تظهر أسئلة التعلق رغبة قوية في الأمان والوضوح الصادق في العلاقات القريبة.
-                        </p>
-                        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-300 rounded-2xl custom-scroll">
-                            <table class="w-full text-right divide-y divide-gray-200">
-                                <thead class="bg-gray-100 sticky top-0 font-bold text-xs text-gray-800">
-                                    <tr>
-                                        <th class="p-2.5">#</th>
-                                        <th class="p-2.5">المحور</th>
-                                        <th class="p-2.5">نص السؤال السيكومتري</th>
-                                        <th class="p-2.5 text-center">الدرجة</th>
-                                        <th class="p-2.5">التقييم السيكومتري</th>
-                                        <th class="p-2.5">نصيحة التطوير المباشرة</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${buildQuestionRows(100, 200)}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- القسم الثالث: الأسئلة 201 إلى 320 -->
-                    <div class="space-y-4 pt-6">
-                        <div class="bg-amber-100/70 p-4 rounded-xl border border-amber-300 flex justify-between items-center">
-                            <h4 class="text-base font-bold text-amber-950">القسم الثالث: الأسئلة من 201 إلى 320 (القيم العليا، الاستعداد المهني، وأسئلة تأملية)</h4>
-                            <span class="text-xs font-bold bg-amber-800 text-white px-3 py-1 rounded-full">120 إجابة</span>
-                        </div>
-                        <p class="text-xs text-gray-700 leading-relaxed">
-                            <strong>ملخص إجابات هذا القسم:</strong> تعرض الدرجات هنا وصفاً حسابياً لإجاباتك فقط، من دون معايير مقارنة أو مؤشر موثوقية معياري.
-                        </p>
-                        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-300 rounded-2xl custom-scroll">
-                            <table class="w-full text-right divide-y divide-gray-200">
-                                <thead class="bg-gray-100 sticky top-0 font-bold text-xs text-gray-800">
-                                    <tr>
-                                        <th class="p-2.5">#</th>
-                                        <th class="p-2.5">المحور</th>
-                                        <th class="p-2.5">نص السؤال السيكومتري</th>
-                                        <th class="p-2.5 text-center">الدرجة</th>
-                                        <th class="p-2.5">التقييم السيكومتري</th>
-                                        <th class="p-2.5">نصيحة التطوير المباشرة</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${buildQuestionRows(200, 320)}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- القسم الرابع: الأسئلة الإنشائية الـ 30 -->
-                    <div class="space-y-6 pt-8">
-                        <div class="bg-charcoal-900 text-beige-100 p-6 rounded-2xl flex justify-between items-center shadow-lg">
-                            <div>
-                                <h4 class="text-lg font-bold text-beige-50">القسم الرابع: الأسئلة الإنشائية الـ 30 وأسئلة للتأمل</h4>
-                                <p class="text-xs text-beige-300 mt-1">مدخلاتك السردية الحرة مع تحليل معانيها وتوصيات التمكين النفسي</p>
-                            </div>
-                            <span class="text-xs font-bold bg-luxury-gold text-charcoal-900 px-3.5 py-1.5 rounded-full font-mono">30 ESSAYS</span>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            ${essaySectionHTML}
-                        </div>
-                    </div>
-
-                </div>
+                </section>
 
                 <!-- ================= الباب الرابع ================= -->
                 <div class="space-y-8 border-b-2 border-gray-200 pb-16 page-break">
@@ -907,7 +795,7 @@ ${attachmentChapter}
                     <div class="border-b border-gray-200 pb-4">
                         <span class="text-xs font-bold text-amber-800 uppercase tracking-widest font-mono">APPENDICES & BIBLIOGRAPHY</span>
                         <h3 class="text-3xl font-bold serif-font text-gray-950 mt-1">الملاحق: التوثيق الكامل لإجاباتك والمراجع العالمية المعتمدة</h3>
-                        <p class="text-xs text-gray-600 mt-1">سجل درجاتك في الـ 320 سؤالاً + الـ 30 سؤالاً إنشائياً مع قائمة أبحاث كبار علماء النفس في رحلتك.</p>
+                        <p class="text-xs text-gray-600 mt-1">سجل إجاباتك على 136 بنداً استكشافياً ومراجع الأطر النظرية المستخدمة.</p>
                     </div>
 
                     <div class="space-y-3 text-xs text-gray-700 leading-relaxed font-mono bg-gray-50 p-6 rounded-2xl border border-gray-300">
