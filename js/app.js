@@ -1,17 +1,16 @@
 // ==========================================
 // js/app.js - Main Application Controller
-// Integrated 350 Items (320 Likert + 30 Essay Questions)
+// Five core exploratory axes (136 Likert items)
 // Self-Exploration Book Engine & Direct PDF Downloader
 // ==========================================
 
 let currentLang = 'ar';
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
-let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_coping_exploration_v4')) || 0;
-let userAnswers = JSON.parse(localStorage.getItem('psy_answers_coping_exploration_v4')) || {};
-let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_coping_exploration_v4')) || {};
+let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_values_exploration_v6')) || 0;
+let userAnswers = JSON.parse(localStorage.getItem('psy_answers_values_exploration_v6')) || {};
 let activeProfileResult = null;
 
-const TOTAL_ASSESSMENT_ITEMS = 350; // 320 Likert + 30 Essay
+const TOTAL_ASSESSMENT_ITEMS = 136; // 60 Big Five + 16 emotional + 12 relationships + 28 coping + 20 values
 
 document.addEventListener('DOMContentLoaded', () => {
     if (localStorage.getItem('psy_cookies_accepted')) {
@@ -34,9 +33,18 @@ function setLikertScaleForAxis(axis) {
         hi: ['बिल्कुल नहीं', 'शायद ही कभी', 'कभी-कभी', 'अक्सर', 'बहुत अक्सर'],
         de: ['Gar nicht', 'Selten', 'Manchmal', 'Oft', 'Sehr oft']
     };
+    const valueLabels = {
+        ar: ['لا يشبهني أبداً', 'يشبهني قليلاً', 'يشبهني إلى حد ما', 'يشبهني كثيراً', 'يشبهني تماماً'],
+        en: ['Not like me at all', 'A little like me', 'Somewhat like me', 'Much like me', 'Very much like me'],
+        fr: ['Pas du tout comme moi', 'Un peu comme moi', 'Assez comme moi', 'Beaucoup comme moi', 'Tout à fait comme moi'],
+        hi: ['बिल्कुल मेरे जैसा नहीं', 'थोड़ा मेरे जैसा', 'कुछ हद तक मेरे जैसा', 'काफी मेरे जैसा', 'पूरी तरह मेरे जैसा'],
+        de: ['Gar nicht wie ich', 'Ein wenig wie ich', 'Etwas wie ich', 'Sehr wie ich', 'Ganz wie ich']
+    };
     const labels = axis === 'coping'
         ? (copingLabels[currentLang] || copingLabels.ar)
-        : (window.I18N_DATA[currentLang]?.assessment?.likert || window.I18N_DATA.ar.assessment.likert).map(item => item.label);
+        : axis === 'motivation'
+            ? (valueLabels[currentLang] || valueLabels.ar)
+            : (window.I18N_DATA[currentLang]?.assessment?.likert || window.I18N_DATA.ar.assessment.likert).map(item => item.label);
     labels.forEach((label,index) => {
         const element = document.getElementById(`likert-${index+1}`);
         if (element) element.innerText = label;
@@ -266,129 +274,73 @@ function renderQuestion(index) {
     }
 
     currentQuestionIndex = index;
-    localStorage.setItem('psy_current_q_coping_exploration_v4', index);
+    localStorage.setItem('psy_current_q_values_exploration_v6', index);
 
     const t = window.I18N_DATA[currentLang];
     const likertContainer = document.getElementById('likertChoicesContainer');
-    const essayContainer = document.getElementById('essayInputContainer');
+    likertContainer.classList.remove('hidden');
 
-    // الحالة 1: الأسئلة الـ 320 الأولى (مقياس ليكرت الخماسي)
-    if (index < 320) {
-        likertContainer.classList.remove('hidden');
-        essayContainer.classList.add('hidden');
+    const q = window.ASSESSMENT_QUESTIONS[index];
+    setLikertScaleForAxis(q.axis);
+    const currentStage = q.stage;
+    const stageCount = Math.ceil(TOTAL_ASSESSMENT_ITEMS / 30);
+    const qInStage = index - ((currentStage - 1) * 30) + 1;
+    const stageQuestionCount = Math.min(30, TOTAL_ASSESSMENT_ITEMS - ((currentStage - 1) * 30));
 
-        const q = window.ASSESSMENT_QUESTIONS[index];
-        setLikertScaleForAxis(q.axis);
-        const currentStage = q.stage;
-        const qInStage = (index % 30) + 1;
+    document.getElementById('stage-badge').innerText = `${t.assessment.stagePrefix} ${currentStage} من ${stageCount} مراحل`;
+    document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: ${t.assessment.stageDesc}`;
 
-        document.getElementById('stage-badge').innerText = `${t.assessment.stagePrefix} ${currentStage} من 12 مرحلة`;
-        document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: ${t.assessment.stageDesc}`;
-        if (q.axis === 'coping') {
-            const copingPrompt = {
-                ar: 'اختر موقفاً ضاغطاً واحداً حديثاً، وأجب عن جميع البنود بحسب ما فعلته للتعامل معه.',
-                en: 'Choose one recent stressful situation and answer all items based on what you did about it.',
-                fr: 'Pensez à une situation stressante récente et répondez selon ce que vous avez réellement fait.',
-                hi: 'हाल की तनावपूर्ण स्थिति को याद करें और आपने वास्तव में क्या किया, उसके आधार पर उत्तर दें।',
-                de: 'Denken Sie an eine kürzliche belastende Situation und antworten Sie danach, was Sie tatsächlich getan haben.'
-            };
-            document.getElementById('stage-title').innerText = copingPrompt[currentLang] || copingPrompt.ar;
-        }
-        if (q.axis === 'attachment') {
-            const relationPrompt = {
-                ar: 'أجب بحسب ما تلاحظه عادةً في علاقاتك القريبة عموماً، لا عن موقف عابر واحد.',
-                en: 'Answer about your usual experience across close relationships, not one isolated event.',
-                fr: 'Répondez selon votre expérience habituelle des relations proches, et non un événement isolé.',
-                hi: 'एक अकेली घटना के बजाय निकट संबंधों के अपने सामान्य अनुभव के आधार पर उत्तर दें।',
-                de: 'Antworten Sie nach Ihren üblichen Erfahrungen in engen Beziehungen, nicht nach einem einzelnen Ereignis.'
-            };
-            document.getElementById('stage-title').innerText = relationPrompt[currentLang] || relationPrompt.ar;
-        }
-        
-        const axisInfo = window.AXIS_NAMES[q.axis];
-        const axisName = axisInfo ? (axisInfo[currentLang] || axisInfo.en) : q.axis.toUpperCase();
-        document.getElementById('questionCategory').innerText = `${t.assessment.dimensionPrefix}: ${axisName}`;
-        
-        const qText = q.text[currentLang] || q.text.en || q.text.ar;
-        document.getElementById('questionText').innerText = qText;
-
-        document.getElementById('questionNumberIndicator').innerText = 
-            `سؤال ${qInStage} من 30 في هذه المرحلة (الإجمالي: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`;
-    } 
-    // الحالة 2: الأسئلة الـ 30 التالية (المرحلة 12: الاستكشاف الإنشائي السردي)
-    else {
-        likertContainer.classList.add('hidden');
-        essayContainer.classList.remove('hidden');
-
-        const essayIdx = index - 320;
-        const eq = window.ESSAY_QUESTIONS_LIST[essayIdx];
-
-        const theoryText = typeof eq.theory === 'object' ? (eq.theory[currentLang] || eq.theory.ar) : eq.theory;
-        const categoryText = typeof eq.category === 'object' ? (eq.category[currentLang] || eq.category.ar) : (eq.category || '');
-
-        const stageBadgeLabels = {
-            ar: 'المرحلة 12: الاستكشاف الإنشائي السردي والتحليل النوعي',
-            en: 'Stage 12: Deep Qualitative & Narrative Exploration',
-            fr: 'Étape 12 : Exploration Qualitative et Narrative Approfondie',
-            hi: 'चरण 12: गहन गुणात्मक और कथात्मक अन्वेषण',
-            de: 'Stufe 12: Tiefenpsychologische & Narrative Exploration'
+    if (q.axis === 'coping') {
+        const copingPrompt = {
+            ar: 'اختر موقفاً ضاغطاً واحداً حديثاً، وأجب عن جميع البنود بحسب ما فعلته للتعامل معه.',
+            en: 'Choose one recent stressful situation and answer all items based on what you did about it.',
+            fr: 'Pensez à une situation stressante récente et répondez selon ce que vous avez réellement fait.',
+            hi: 'हाल की तनावपूर्ण स्थिति को याद करें और आपने वास्तव में क्या किया, उसके आधार पर उत्तर दें।',
+            de: 'Denken Sie an eine kürzliche belastende Situation und antworten Sie danach, was Sie tatsächlich getan haben.'
         };
-
-        const stageTitleLabels = {
-            ar: `المرحلة 12: تحليلك واستجابتك الذاتية الحرة (السؤال ${essayIdx + 1} من 30)`,
-            en: `Stage 12: Your Autonomous Narrative Insights (Item ${essayIdx + 1} of 30)`,
-            fr: `Étape 12 : Votre Réflexion Narrative Autonome (Question ${essayIdx + 1} sur 30)`,
-            hi: `चरण 12: आपकी स्वतंत्र कथात्मक अंतर्दृष्टि (प्रश्न ${essayIdx + 1}/30)`,
-            de: `Stufe 12: Ihre narrative Selbsteinschätzung (Frage ${essayIdx + 1} von 30)`
+        document.getElementById('stage-title').innerText = copingPrompt[currentLang] || copingPrompt.ar;
+    }
+    if (q.axis === 'motivation') {
+        const valuesPrompt = {
+            ar: 'اختر مدى شبه كل عبارة بأولوياتك وما تراه مهماً لك عموماً. لا توجد إجابات صحيحة أو خاطئة، وقد تتغير الأولويات بحسب المرحلة والسياق.',
+            en: 'Rate how well each statement reflects priorities that matter to you. There are no right or wrong answers, and priorities may vary with context and life stage.',
+            fr: 'Indiquez dans quelle mesure chaque affirmation reflète vos priorités. Il n’y a pas de bonne ou mauvaise réponse; les priorités peuvent varier selon le contexte.',
+            hi: 'बताएँ कि प्रत्येक कथन आपकी प्राथमिकताओं से कितना मेल खाता है। सही या गलत उत्तर नहीं हैं; प्राथमिकताएँ संदर्भ के अनुसार बदल सकती हैं।',
+            de: 'Geben Sie an, wie gut jede Aussage Ihre Prioritäten widerspiegelt. Es gibt keine richtigen oder falschen Antworten; Prioritäten können sich je nach Kontext ändern.'
         };
-
-        const questionIndicatorLabels = {
-            ar: `سؤال إنشائي ${essayIdx + 1} من 30 (الإجمالي: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
-            en: `Essay Item ${essayIdx + 1} of 30 (Overall: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
-            fr: `Question narrative ${essayIdx + 1} sur 30 (Total : ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
-            hi: `कथात्मक प्रश्न ${essayIdx + 1}/30 (कुल: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
-            de: `Essay-Frage ${essayIdx + 1} von 30 (Gesamt: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`
+        document.getElementById('stage-title').innerText = valuesPrompt[currentLang] || valuesPrompt.ar;
+    }
+    if (q.axis === 'attachment') {
+        const relationPrompt = {
+            ar: 'أجب بحسب ما تلاحظه عادةً في علاقاتك القريبة عموماً، لا عن موقف عابر واحد.',
+            en: 'Answer about your usual experience across close relationships, not one isolated event.',
+            fr: 'Répondez selon votre expérience habituelle des relations proches, et non un événement isolé.',
+            hi: 'एक अकेली घटना के बजाय निकट संबंधों के अपने सामान्य अनुभव के आधार पर उत्तर दें।',
+            de: 'Antworten Sie nach Ihren üblichen Erfahrungen in engen Beziehungen, nicht nach einem einzelnen Ereignis.'
         };
-
-        const categoryPrefixLabels = {
-            ar: 'موضوع للتأمل',
-            en: 'Topic for reflection',
-            fr: 'Thème de réflexion',
-            hi: 'चिंतन का विषय',
-            de: 'Reflexionsthema'
-        };
-
-        // The project does not document these prompts as a standardized instrument.
-
-        document.getElementById('stage-badge').innerText = stageBadgeLabels[currentLang] || stageBadgeLabels.ar;
-        document.getElementById('stage-title').innerText = stageTitleLabels[currentLang] || stageTitleLabels.ar;
-        document.getElementById('questionCategory').innerText = `${categoryPrefixLabels[currentLang] || categoryPrefixLabels.ar}: ${theoryText}`;
-
-        ['essayInstrumentBadge', 'essayOutcomeBadge', 'essayTheoryDetail', 'essayConstructDetail'].forEach(id => {
-            const detail = document.getElementById(id);
-            if (detail) detail.hidden = true;
-        });
-
-        const promptText = eq.prompt[currentLang] || eq.prompt.en || eq.prompt.ar;
-        document.getElementById('questionText').innerText = promptText;
-
-        document.getElementById('questionNumberIndicator').innerText = 
-            questionIndicatorLabels[currentLang] || questionIndicatorLabels.ar;
-
-        const textInput = document.getElementById('essayResponseInput');
-        textInput.value = (userEssayAnswers && userEssayAnswers[eq.id]) ? userEssayAnswers[eq.id] : '';
-        textInput.focus();
+        document.getElementById('stage-title').innerText = relationPrompt[currentLang] || relationPrompt.ar;
     }
 
-    // تحديث شريط التقدم الكلي
-    const percent = Math.round(((index) / TOTAL_ASSESSMENT_ITEMS) * 100);
+    const axisInfo = window.AXIS_NAMES[q.axis];
+    const axisName = axisInfo ? (axisInfo[currentLang] || axisInfo.en) : q.axis.toUpperCase();
+    document.getElementById('questionCategory').innerText = `${t.assessment.dimensionPrefix}: ${axisName}`;
+    document.getElementById('questionText').innerText = q.text[currentLang] || q.text.en || q.text.ar;
+
+    const questionNumberLabels = {
+        ar: `السؤال ${qInStage} من ${stageQuestionCount} في هذه المرحلة (الإجمالي: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
+        en: `Question ${qInStage} of ${stageQuestionCount} in this stage (total: ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
+        fr: `Question ${qInStage} sur ${stageQuestionCount} dans cette étape (total : ${index + 1} / ${TOTAL_ASSESSMENT_ITEMS})`,
+        hi: `इस चरण में प्रश्न ${qInStage}/${stageQuestionCount} (कुल: ${index + 1}/${TOTAL_ASSESSMENT_ITEMS})`,
+        de: `Frage ${qInStage} von ${stageQuestionCount} in dieser Stufe (gesamt: ${index + 1}/${TOTAL_ASSESSMENT_ITEMS})`
+    };
+    document.getElementById('questionNumberIndicator').innerText = questionNumberLabels[currentLang] || questionNumberLabels.ar;
+
+    const percent = Math.round((index / TOTAL_ASSESSMENT_ITEMS) * 100);
     document.getElementById('progressBar').style.width = `${percent}%`;
     document.getElementById('percent-label').innerText = `${percent}%`;
-    
-    const answeredTotal = Object.keys(userAnswers).length + Object.keys(userEssayAnswers).length;
-    document.getElementById('answered-count').innerText = `${answeredTotal} سؤالاً ومحوراً تم الإجابة عليها من أصل ${TOTAL_ASSESSMENT_ITEMS}`;
+    const answeredTotal = Object.keys(userAnswers).length;
+    document.getElementById('answered-count').innerText = `${answeredTotal} سؤالاً تم الإجابة عليها من أصل ${TOTAL_ASSESSMENT_ITEMS}`;
 
-    // زر السابق
     const btnPrev = document.getElementById('btnPrev');
     if (index > 0) {
         btnPrev.classList.remove('opacity-50', 'cursor-not-allowed');
@@ -413,35 +365,11 @@ function handleAnswer(val) {
         stage: q.stage
     };
 
-    localStorage.setItem('psy_answers_coping_exploration_v4', JSON.stringify(userAnswers));
+    localStorage.setItem('psy_answers_values_exploration_v6', JSON.stringify(userAnswers));
     renderQuestion(currentQuestionIndex + 1);
 }
 
 // حفظ إجابة السؤال الإنشائي
-function handleEssaySubmit() {
-    const essayIdx = currentQuestionIndex - 320;
-    const eq = window.ESSAY_QUESTIONS_LIST[essayIdx];
-    const textInput = document.getElementById('essayResponseInput');
-    let responseText = textInput.value.trim();
-
-    if (!responseText) {
-        responseText = eq.defaultResponse[currentLang] || eq.defaultResponse.ar;
-    }
-
-    userEssayAnswers[eq.id] = responseText;
-    localStorage.setItem('psy_essay_answers_coping_exploration_v4', JSON.stringify(userEssayAnswers));
-
-    renderQuestion(currentQuestionIndex + 1);
-}
-
-// استخدام الإجابة الإرشادية المقترحة
-function fillDefaultEssayResponse() {
-    const essayIdx = currentQuestionIndex - 320;
-    const eq = window.ESSAY_QUESTIONS_LIST[essayIdx];
-    const textInput = document.getElementById('essayResponseInput');
-    textInput.value = eq.defaultResponse[currentLang] || eq.defaultResponse.ar;
-}
-
 // حفظ التقدم وعرض الرمز المكون من 6 أرقام
 function saveAndGetCode() {
     if (!currentUser) return;
@@ -634,7 +562,6 @@ function openBookReader() {
         currentUser,
         matchedArchetype,
         userAnswers,
-        userEssayAnswers,
         currentLang,
         activeProfileResult
     );
@@ -677,7 +604,6 @@ function downloadBookDirectPDF() {
         currentUser,
         matchedArchetype,
         userAnswers,
-        userEssayAnswers,
         currentLang,
         activeProfileResult
     );
