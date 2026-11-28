@@ -58,6 +58,15 @@ const BookContentGenerator = {
                     : "«الدرجة لقطة لإجاباتك في هذا التمرين، وليست تعريفاً كاملاً بك. استخدمها لتطرح سؤالاً أفضل عمّا يساعدك على الازدهار في مواقف مختلفة»."}</blockquote>
                 <p class="text-xs">${isEn ? "Illustrative sample text; not a clinical interpretation." : "صياغة توضيحية للتأمل، وليست تفسيراً سريرياً."}</p>
             </section>
+            <section class="p-6 rounded-2xl border border-amber-300 bg-amber-50 space-y-3">
+                <h2 class="text-xl font-bold">${isEn ? "Request the full book" : "طلب النسخة الكاملة"}</h2>
+                <p>${isEn ? "The complete personalized book costs USD 10. Contact us by WhatsApp or email to arrange payment using an available method. Payment is reviewed and approved manually; the supervisor then sends the full book by WhatsApp or email after confirmation." : "سعر النسخة الكاملة من الكتاب الشخصي 10 دولارات أمريكية. تواصل عبر واتساب أو البريد لترتيب الدفع بالطريقة المناسبة. تتم مراجعة الدفع والموافقة يدوياً، ثم ترسل المشرفة النسخة الكاملة عبر واتساب أو البريد بعد التأكيد."}</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://wa.me/962770795947" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 text-white font-bold">${isEn ? "WhatsApp: +962 77 079 5947" : "واتساب: +962 77 079 5947"}</a>
+                    <a href="mailto:one497303@gmail.com?subject=Full%20book%20request" class="px-4 py-3 rounded-xl border font-bold">${isEn ? "Email: one497303@gmail.com" : "البريد: one497303@gmail.com"}</a>
+                </div>
+                <p class="text-xs">${isEn ? "Payments and delivery are arranged manually; this site does not process payments or provide an automatic download." : "يتم تنسيق الدفع والتسليم يدوياً؛ لا يعالج الموقع المدفوعات ولا يوفر تنزيلاً تلقائياً."}</p>
+            </section>
             <section class="p-6 border border-stone-300 rounded-2xl space-y-3">
                 <h2 class="text-xl font-bold">${isEn ? "Preview only" : "معاينة فقط"}</h2>
                 <p>${isEn
