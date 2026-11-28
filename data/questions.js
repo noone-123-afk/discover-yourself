@@ -1,6 +1,6 @@
 // ==========================================
-// data/questions.js - 320 Psychometric Items Matrix
-// Distributed across 15 scientific dimensions & 11 stages
+// data/questions.js - 320 self-exploration items
+// 60 original Big Five-inspired items + 16 original EI-inspired items + exploratory prompts
 // With reverse-coding & lie-scale markers
 // Multilingual: Arabic, English, French, Hindi, German
 // ==========================================
@@ -11,7 +11,7 @@ const AXIS_NAMES = {
     conscientiousness: { ar: "الانضباط والضمير الحي", en: "Conscientiousness", fr: "Conscience", hi: "कर्तव्यनिष्ठा", de: "Gewissenhaftigkeit" },
     neuroticism: { ar: "الانفعالية السلبية", en: "Negative Emotionality", fr: "Stabilité Émotionnelle", hi: "भावनात्मक स्थिरता", de: "Emotionale Stabilität" },
     openness: { ar: "الانفتاح على الخبرة", en: "Open-Mindedness", fr: "Ouverture d'Esprit", hi: "अनुभव के प्रति खुलापन", de: "Offenheit für Erfahrungen" },
-    eq: { ar: "الذكاء العاطفي", en: "Emotional Intelligence", fr: "Intelligence Émotionnelle", hi: "भावनात्मक बुद्धिमत्ता", de: "Emotionale Intelligenz" },
+    eq: { ar: "الاستكشاف العاطفي", en: "Emotional Self-Exploration", fr: "Exploration émotionnelle", hi: "भावनात्मक आत्म-अन्वेषण", de: "Emotionale Selbsterkundung" },
     self_esteem: { ar: "تقدير الذات والكفاءة", en: "Self-Esteem & Efficacy", fr: "Estime de Soi", hi: "आत्मसम्मान", de: "Selbstwertgefühl" },
     resilience: { ar: "المرونة النفسية", en: "Psychological Resilience", fr: "Résilience Psychologique", hi: "मानसिक लचीलापन", de: "Psychologische Resilienz" },
     attachment: { ar: "أنماط التعلق العاطفي", en: "Attachment Styles", fr: "Styles d'Attachement", hi: "लगाव के प्रकार", de: "Bindungsstile" },
@@ -776,12 +776,18 @@ const FACET_NAMES = {
     "imagination": {
         "ar": "الخيال الإبداعي",
         "en": "Creative Imagination"
-    }
+    },
+    "emotional_self_appraisal": {"ar": "تقييم المشاعر الذاتية", "en": "Self-Emotion Appraisal"},
+    "others_emotion_appraisal": {"ar": "تقييم مشاعر الآخرين", "en": "Others’ Emotion Appraisal"},
+    "use_of_emotion": {"ar": "توظيف المشاعر", "en": "Use of Emotion"},
+    "regulation_of_emotion": {"ar": "تنظيم المشاعر", "en": "Regulation of Emotion"}
 };
 
 function generateFullAssessmentQuestions() {
  const questions = BIG_FIVE_EXPLORATION_ITEMS.map((item,i)=>({id:i+1,stage:Math.floor(i/30)+1,axis:item.axis,facet:item.facet,facetName:item.facetName,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.en,hi:item.en,de:item.en}}));
- for(let i=60;i<320;i++){const item=RAW_ITEMS_BLUEPRINT[(i-60)%RAW_ITEMS_BLUEPRINT.length];questions.push({id:i+1,stage:Math.floor(i/30)+1,axis:item.axis,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.fr||item.en,hi:item.hi||item.en,de:item.de||item.en}});}
+ const eiItems = [{"ar":"أفهم مشاعري بوضوح عندما تبدأ بالظهور.","en":"I understand my feelings clearly as they arise.","axis":"eq","facet":"emotional_self_appraisal","facetName":{"ar":"تقييم المشاعر الذاتية","en":"Self-Emotion Appraisal"},"rev":false},{"ar":"أستطيع عادة تحديد سبب شعوري بانفعال معين.","en":"I can usually identify why I feel a particular emotion.","axis":"eq","facet":"emotional_self_appraisal","facetName":{"ar":"تقييم المشاعر الذاتية","en":"Self-Emotion Appraisal"},"rev":false},{"ar":"نادراً ما أنتبه إلى مشاعري الداخلية.","en":"I rarely notice my inner feelings.","axis":"eq","facet":"emotional_self_appraisal","facetName":{"ar":"تقييم المشاعر الذاتية","en":"Self-Emotion Appraisal"},"rev":true},{"ar":"أستطيع التمييز بين مشاعر مثل السعادة أو الحزن أو الغضب.","en":"I can distinguish emotions such as happiness, sadness, or anger.","axis":"eq","facet":"emotional_self_appraisal","facetName":{"ar":"تقييم المشاعر الذاتية","en":"Self-Emotion Appraisal"},"rev":false},{"ar":"ألاحظ تعابير الوجه ونبرة الصوت لفهم ما قد يشعر به الآخرون.","en":"I notice facial expressions and tone of voice to understand how others may feel.","axis":"eq","facet":"others_emotion_appraisal","facetName":{"ar":"تقييم مشاعر الآخرين","en":"Others' Emotion Appraisal"},"rev":false},{"ar":"يسهل عليّ استنتاج مشاعر أصدقائي أو زملائي من سلوكهم.","en":"I can easily infer my friends' or colleagues' feelings from their behavior.","axis":"eq","facet":"others_emotion_appraisal","facetName":{"ar":"تقييم مشاعر الآخرين","en":"Others' Emotion Appraisal"},"rev":false},{"ar":"غالباً ما أسيء فهم مشاعر الأشخاص من حولي.","en":"I often misread the feelings of people around me.","axis":"eq","facet":"others_emotion_appraisal","facetName":{"ar":"تقييم مشاعر الآخرين","en":"Others' Emotion Appraisal"},"rev":true},{"ar":"أنتبه إلى التغيرات في مزاج الأشخاص الذين أتفاعل معهم.","en":"I notice changes in the moods of people I interact with.","axis":"eq","facet":"others_emotion_appraisal","facetName":{"ar":"تقييم مشاعر الآخرين","en":"Others' Emotion Appraisal"},"rev":false},{"ar":"أستفيد من مشاعري الإيجابية للمساعدة على التركيز وإنجاز المهام.","en":"I use positive feelings to help me focus and complete tasks.","axis":"eq","facet":"use_of_emotion","facetName":{"ar":"توظيف المشاعر","en":"Use of Emotion"},"rev":false},{"ar":"عندما يكون مزاجي جيداً أجد أفكاراً أكثر إبداعاً لحل المشكلات.","en":"When I am in a good mood, I find more creative ways to solve problems.","axis":"eq","facet":"use_of_emotion","facetName":{"ar":"توظيف المشاعر","en":"Use of Emotion"},"rev":false},{"ar":"تمنعني مشاعري السلبية دائماً من التفكير بوضوح.","en":"My negative feelings always prevent me from thinking clearly.","axis":"eq","facet":"use_of_emotion","facetName":{"ar":"توظيف المشاعر","en":"Use of Emotion"},"rev":true},{"ar":"أحفز نفسي بالتركيز على الجوانب الإيجابية في الموقف.","en":"I motivate myself by focusing on positive aspects of a situation.","axis":"eq","facet":"use_of_emotion","facetName":{"ar":"توظيف المشاعر","en":"Use of Emotion"},"rev":false},{"ar":"أستطيع تهدئة نفسي عندما أشعر بغضب أو انزعاج شديد.","en":"I can calm myself when I feel very angry or upset.","axis":"eq","facet":"regulation_of_emotion","facetName":{"ar":"تنظيم المشاعر","en":"Regulation of Emotion"},"rev":false},{"ar":"أجد صعوبة في إدارة مشاعري عندما أكون تحت الضغط.","en":"I find it difficult to manage my feelings under pressure.","axis":"eq","facet":"regulation_of_emotion","facetName":{"ar":"تنظيم المشاعر","en":"Regulation of Emotion"},"rev":true},{"ar":"أتعافى تدريجياً بعد المرور بتجربة مزعجة.","en":"I recover gradually after going through an upsetting experience.","axis":"eq","facet":"regulation_of_emotion","facetName":{"ar":"تنظيم المشاعر","en":"Regulation of Emotion"},"rev":false},{"ar":"أحافظ على قدر من الهدوء وضبط النفس في المواقف الصعبة.","en":"I remain reasonably calm and self-controlled in difficult situations.","axis":"eq","facet":"regulation_of_emotion","facetName":{"ar":"تنظيم المشاعر","en":"Regulation of Emotion"},"rev":false}];
+ eiItems.forEach((item,i)=>questions.push({id:61+i,stage:Math.floor((60+i)/30)+1,axis:item.axis,facet:item.facet,facetName:item.facetName,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.en,hi:item.en,de:item.en}}));
+ for(let i=76;i<320;i++){const item=RAW_ITEMS_BLUEPRINT[(i-76)%RAW_ITEMS_BLUEPRINT.length];questions.push({id:i+1,stage:Math.floor(i/30)+1,axis:item.axis,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.fr||item.en,hi:item.hi||item.en,de:item.de||item.en}});}
  return questions;
 }
 window.FACET_NAMES=FACET_NAMES;
