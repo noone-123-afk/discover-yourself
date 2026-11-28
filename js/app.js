@@ -183,13 +183,13 @@ function applyLanguage(lang) {
     document.getElementById('privacy-p2-d').innerText = t.privacy.p2Desc;
     document.getElementById('privacy-p3-t').innerText = t.privacy.p3Title;
     document.getElementById('privacy-p3-d').innerText = t.privacy.p3Desc;
+    const clearDataButton = document.getElementById('clearLocalDataButton');
+    if (clearDataButton) clearDataButton.innerText = t.privacy.clearDataBtn;
 
     document.getElementById('contact-title').innerText = t.contact.title;
     document.getElementById('contact-sub').innerText = t.contact.sub;
-    document.getElementById('lblContactName').innerText = t.contact.name;
-    document.getElementById('lblContactEmail').innerText = t.contact.email;
-    document.getElementById('lblContactMsg').innerText = t.contact.msg;
-    document.getElementById('btnContactSubmit').innerText = t.contact.submit;
+    const contactNotice = document.getElementById('contactOfflineNotice');
+    if (contactNotice) contactNotice.innerText = t.contact.offlineNotice;
 
     const footerRights = document.getElementById('footerRightsText');
     if (footerRights) footerRights.innerText = `${t.appName} - ${t.footerRights}`;
@@ -266,7 +266,7 @@ function startOrResumeTest() {
     navigate('assessment');
 }
 
-// عرض السؤال الحالي (الـ 320 الأولية ليكرت، والـ 30 التالية إنشائية)
+// عرض السؤال الحالي ضمن بنود التأمل الذاتي
 function renderQuestion(index) {
     if (index >= TOTAL_ASSESSMENT_ITEMS) {
         finishAssessment();
@@ -371,6 +371,36 @@ function handleAnswer(val) {
 
 // حفظ إجابة السؤال الإنشائي
 // حفظ التقدم وعرض الرمز المكون من 6 أرقام
+function clearLocalData() {
+    const privacyText = window.I18N_DATA[currentLang].privacy;
+    if (!window.confirm(privacyText.clearConfirm)) return;
+    Object.keys(localStorage).filter(key=>key.startsWith('psy_')).forEach(key=>localStorage.removeItem(key));
+    window.location.reload();
+}
+
+// Attach local-only persistence to editable workbook areas.
+function attachWorkbookPersistence(root) {
+    if (!root) return;
+    const userTag = currentUser?.code || 'guest';
+    const storageKey = `psy_book_workbook_${userTag}`;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (_) { saved = {}; }
+    const fields = [...root.querySelectorAll('[contenteditable="true"], [data-workbook-field]')];
+    fields.forEach((field,index)=>{
+        const fieldKey = field.dataset.workbookField || `field-${index+1}`;
+        field.dataset.workbookField = fieldKey;
+        if (Object.prototype.hasOwnProperty.call(saved,fieldKey)) field.textContent = saved[fieldKey];
+        field.addEventListener('input',()=>{
+            const current = {};
+            fields.forEach((item,itemIndex)=>{
+                const key=item.dataset.workbookField || `field-${itemIndex+1}`;
+                current[key]=item.innerText || item.textContent || "";
+            });
+            localStorage.setItem(storageKey,JSON.stringify(current));
+        });
+    });
+}
+
 function saveAndGetCode() {
     if (!currentUser) return;
     const t = window.I18N_DATA[currentLang].assessment;
@@ -569,6 +599,7 @@ function openBookReader() {
     const container = document.getElementById('bookReaderContentContainer');
     if (container) {
         container.innerHTML = bookHtml;
+        attachWorkbookPersistence(container);
     }
 
     const modal = document.getElementById('bookReaderModal');
@@ -610,6 +641,7 @@ function downloadBookDirectPDF() {
 
     const stage = document.getElementById('pdfRenderStage');
     stage.innerHTML = bookHtml;
+    attachWorkbookPersistence(stage);
 
     const authorName = currentUser && currentUser.name ? currentUser.name : (currentLang === 'ar' ? 'أحمد' : 'User');
     const bookTitle = matchedArchetype.title[currentLang] || matchedArchetype.title.ar;
@@ -650,9 +682,4 @@ function dismissCookies() {
     document.getElementById('cookieBanner').style.display = 'none';
 }
 
-function handleContactSubmit(e) {
-    e.preventDefault();
-    const t = window.I18N_DATA[currentLang].contact;
-    alert(t.successAlert);
-    navigate('home');
-}
+
