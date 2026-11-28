@@ -6,9 +6,9 @@
 
 let currentLang = 'ar';
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
-let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q')) || 0;
-let userAnswers = JSON.parse(localStorage.getItem('psy_answers')) || {};
-let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers')) || {};
+let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_bigfive_exploration_v1')) || 0;
+let userAnswers = JSON.parse(localStorage.getItem('psy_answers_bigfive_exploration_v1')) || {};
+let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_bigfive_exploration_v1')) || {};
 let activeProfileResult = null;
 
 const TOTAL_ASSESSMENT_ITEMS = 350; // 320 Likert + 30 Essay
@@ -247,7 +247,7 @@ function renderQuestion(index) {
     }
 
     currentQuestionIndex = index;
-    localStorage.setItem('psy_current_q', index);
+    localStorage.setItem('psy_current_q_bigfive_exploration_v1', index);
 
     const t = window.I18N_DATA[currentLang];
     const likertContainer = document.getElementById('likertChoicesContainer');
@@ -369,10 +369,11 @@ function handleAnswer(val) {
         raw: val,
         calibrated: calibratedScore,
         axis: q.axis,
+        facet: q.facet || null,
         stage: q.stage
     };
 
-    localStorage.setItem('psy_answers', JSON.stringify(userAnswers));
+    localStorage.setItem('psy_answers_bigfive_exploration_v1', JSON.stringify(userAnswers));
     renderQuestion(currentQuestionIndex + 1);
 }
 
@@ -388,7 +389,7 @@ function handleEssaySubmit() {
     }
 
     userEssayAnswers[eq.id] = responseText;
-    localStorage.setItem('psy_essay_answers', JSON.stringify(userEssayAnswers));
+    localStorage.setItem('psy_essay_answers_bigfive_exploration_v1', JSON.stringify(userEssayAnswers));
 
     renderQuestion(currentQuestionIndex + 1);
 }
@@ -435,7 +436,7 @@ function finishAssessment() {
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
-    const { axisScores, matchedArchetype } = activeProfileResult;
+    const { axisScores, facetScores, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
     const archName = matchedArchetype.typeLabel[currentLang] || matchedArchetype.typeLabel.en || matchedArchetype.typeLabel.ar;
@@ -452,6 +453,16 @@ function renderAssessmentReport() {
     document.getElementById('confidenceScore').innerText = t.report.confidenceHigh;
 
     window.PsychometricEngine.renderRadarChart('radarChart', axisScores, currentLang);
+    const facetContainer = document.getElementById('facetScoresList');
+    if (facetContainer) {
+        const names = window.FACET_NAMES || {};
+        facetContainer.innerHTML = Object.entries(facetScores).map(([key, score]) => {
+            const label = names[key] ? (names[key][currentLang] || names[key].en) : key;
+            const display = score === null ? '—' : `${score.toFixed(2)} / 5`;
+            const width = score === null ? 0 : Math.max(0, Math.min(100, ((score - 1) / 4) * 100));
+            return `<div class="rounded-xl bg-white border border-beige-300 p-4"><div class="flex justify-between gap-3 text-sm"><span class="font-semibold">${label}</span><strong>${display}</strong></div><div class="mt-2 h-2 rounded bg-beige-200"><div class="h-2 rounded bg-luxury-gold" style="width:${width}%"></div></div></div>`;
+        }).join('');
+    }
 
     const swot = matchedArchetype.swot;
     const strengths = swot.strengths[currentLang] || swot.strengths.en || swot.strengths.ar;
@@ -528,7 +539,8 @@ function openBookReader() {
         matchedArchetype,
         userAnswers,
         userEssayAnswers,
-        currentLang
+        currentLang,
+        activeProfileResult
     );
 
     const container = document.getElementById('bookReaderContentContainer');
@@ -570,7 +582,8 @@ function downloadBookDirectPDF() {
         matchedArchetype,
         userAnswers,
         userEssayAnswers,
-        currentLang
+        currentLang,
+        activeProfileResult
     );
 
     const stage = document.getElementById('pdfRenderStage');
