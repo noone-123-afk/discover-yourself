@@ -67,6 +67,54 @@ const BookContentGenerator = {
         }).join("");
         const patternCards = patterns.map(([title,body])=>`<article class="p-4 rounded-xl bg-amber-50 border border-amber-200"><h3 class="font-bold mb-2">${title}</h3><p class="text-sm leading-relaxed">${body}</p></article>`).join("");
 
+        const attachmentProfile = profileResults ? profileResults.attachmentProfile : null;
+        const attachmentGuide = {
+            secure: {
+                title: "مؤشرات أقرب إلى التوازن بين القرب والاستقلال",
+                strength: "تصف إجاباتك ارتياحاً نسبياً للقرب والاعتماد المتبادل مع مساحة للاستقلال. قد يساعدك ذلك على طلب الدعم وتقديمه مع الحفاظ على صوتك واحتياجاتك.",
+                reflection: "قد تختلف حاجتك للقرب عن حاجة شخص قريب منك؛ اسأله عن تجربته بدلاً من افتراض أن استقراره يعني أن الأمور سهلة عليه.",
+                practice: "تمرين الجسر التعاطفي: اسأل شخصاً قريباً «ما نوع الدعم الذي يناسبك الآن؟» ثم استمع إلى إجابته دون استعجال الحل."
+            },
+            anxious: {
+                title: "قلق تعلق أعلى مع تجنب أقل",
+                strength: "تصف إجاباتك رغبة واضحة في القرب والاهتمام باستمرار العلاقة. قد تظهر في ذلك قيمة التواصل والحرص على الروابط.",
+                reflection: "عند تأخر التواصل قد يُقرأ الغموض كأنه رفض، فتزداد الحاجة للطمأنة. لاحظ الفرق بين ما تعرفه فعلاً وما تخشاه، وعبّر عن احتياجك بوضوح دون لوم.",
+                practice: "قبل إرسال رسالة بدافع القلق، خذ استراحة قصيرة مناسبة لك، سمِّ ما تشعر به وما تحتاجه، ثم اختر تواصلاً مباشراً ولطيفاً."
+            },
+            dismissive: {
+                title: "تجنب أعلى مع قلق تعلق أقل",
+                strength: "تصف إجاباتك ارتياحاً أكبر للاعتماد على الذات والحفاظ على الخصوصية. قد يخدمك ذلك في اتخاذ قرارات مستقلة.",
+                reflection: "قد يصعب أحياناً على المقربين معرفة أنك تحتاج إليهم إذا بقيت مشاعرك واحتياجاتك غير معلنة. الاستقلال لا يمنع التبادل الآمن.",
+                practice: "اختر شخصاً تثق به وشارك شيئاً صغيراً عن تجربة أو احتياج، ثم لاحظ كيف كان طلب الدعم دون أن تتخلى عن استقلالك."
+            },
+            fearful: {
+                title: "ارتفاع نسبي في القلق والتجنب معاً",
+                strength: "تصف إجاباتك رغبة في القرب يقابلها قدر من الحذر من الانكشاف أو الخيبة. قد يعكس ذلك محاولة حماية نفسك في علاقات لا تشعر فيها بالأمان الكافي.",
+                reflection: "الاقتراب ثم التراجع قد يكون مرهقاً لك وللطرف الآخر؛ خذ وقتك في بناء الثقة، ولا تضغط على نفسك لتشارك أكثر مما ترتاح إليه.",
+                practice: "جرّب خطوة صغيرة قابلة للتراجع: عبّر عن تفضيل أو حدّ بسيط مع شخص موثوق، وراقب ما يجعلك تشعر بالأمان."
+            }
+        };
+        const attachmentContent = attachmentProfile && attachmentProfile.style
+            ? attachmentGuide[attachmentProfile.style]
+            : {title:"لا تتوفر إجابات كافية",strength:"أكمل البنود الاثني عشر لعرض هذا الجزء.",reflection:"",practice:""};
+        const attachmentLabels = {attachment_anxiety:"قلق التعلق",attachment_avoidance:"تجنب القرب العاطفي"};
+        const attachmentChapter = attachmentProfile ? `
+            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">خريطة القرب في علاقاتك</h2>
+                <p class="text-sm leading-relaxed">هذا تلخيص استكشافي مستوحى من بُعدي القلق والتجنب في بحوث العلاقات القريبة. العبارات هنا صياغة مستقلة من 12 بنداً بمقياس خماسي؛ ليست ECR-S أو ECR-R-12 الرسمية ولا ترجمة عربية متحققة. تتعلق الدرجات بما أبلغت عنه إجاباتك، وقد تختلف بين علاقة وأخرى ومع الوقت.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-4 bg-gray-50 border rounded-xl"><strong>قلق التعلق:</strong> ${Number.isFinite(attachmentProfile.anxiety) ? attachmentProfile.anxiety.toFixed(2)+"/5" : "—"}</div>
+                    <div class="p-4 bg-gray-50 border rounded-xl"><strong>تجنب القرب العاطفي:</strong> ${Number.isFinite(attachmentProfile.avoidance) ? attachmentProfile.avoidance.toFixed(2)+"/5" : "—"}</div>
+                </div>
+                <div class="p-5 bg-amber-50 border border-amber-200 rounded-2xl">
+                    <h3 class="font-bold text-lg">${attachmentContent.title}</h3>
+                    <p class="text-sm leading-relaxed mt-3"><strong>ما قد يساعدك:</strong> ${attachmentContent.strength}</p>
+                    <p class="text-sm leading-relaxed mt-3"><strong>للتأمل:</strong> ${attachmentContent.reflection}</p>
+                    <p class="text-sm leading-relaxed mt-3"><strong>خطوة عملية:</strong> ${attachmentContent.practice}</p>
+                </div>
+                <p class="text-xs text-gray-600">الربع المستخدم هنا وصفي: 3/5 هو نقطة المنتصف في هذا النموذج؛ لا يمثل معياراً منشوراً أو تشخيصاً. ${attachmentProfile.nearCutoff ? " إحدى درجتيك قريبة من نقطة المنتصف، لذا قد يتغير اسم الربع بفارق بسيط في الإجابات." : ""} يظل عرض القلق والتجنب كدرجتين مستمرتين أدق من التعامل مع اسم واحد كهوية ثابتة.</p>
+                <p class="text-xs text-gray-600 border-t pt-3">المرجع النظري: Wei, M., Russell, D. W., Mallinckrodt, B., &amp; Vogel, D. L. (2007). The Experiences in Close Relationships Scale (ECR)-short form: Reliability, validity, and factor structure. <em>Journal of Personality Assessment, 88</em>(2), 187–204. <a href="https://doi.org/10.1080/00223890701268041">doi:10.1080/00223890701268041</a>.</p>
+            </section>` : "";
         const allQuestions = window.ASSESSMENT_QUESTIONS || [];
         const allEssayQuestions = window.ESSAY_QUESTIONS_LIST || [];
 
@@ -227,6 +275,8 @@ const BookContentGenerator = {
                     </table>
                     <p class="text-[10px] text-gray-500">يمكن تعبئة الجدول في العرض الرقمي قبل الطباعة؛ تصدير PDF هنا يُنتج ورقة عمل قابلة للطباعة ولا يضيف حقول PDF تفاعلية.</p>
                 </section>
+
+                ${attachmentChapter}
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
                 <div class="min-h-[85vh] flex flex-col justify-center items-center text-center p-8 sm:p-16 border-b-2 border-gray-200 page-break">
