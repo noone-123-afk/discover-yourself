@@ -115,7 +115,7 @@ const I18N_DATA = {
         about: {
             title: 'عن منصة اكتشف ذاتك',
             sub: 'أداة للتأمل والاستكشاف الذاتي والتثقيف النفسي.',
-            p1: 'الأسئلة المعروضة هنا صياغات خاصة بالمنصة للتأمل الذاتي، ولا يثبت توثيق المشروع الحالي أنها نسخة معرّبة أو مقننة أو تطبيق مباشر لمقياس معياري محدد. ترد أسماء الأطر النفسية بوصفها خلفية نظرية عامة، لا دليلاً على صلاحية سيكومترية أو تشخيصية.',
+            p1: 'تشير بعض بيانات الأسئلة في ملفات المشروع إلى أطر أو مقاييس معروفة مثل Big Five وECR-R، لكن المستودع لا يحدد نسخة بعينها، ولا يوثق تكييف البنود أو تعريبها وتقنينها لهذه الأداة. لذلك نذكر هذه الأسماء كسياق نظري فقط، ولا ندّعي أن المنصة تطبق نسخة معيارية منها أو أن نتائجها تتمتع بصدق وثبات مثبتين.',
             card1Title: 'طبيعة الأداة',
             card1Desc: 'أسئلة للتأمل الذاتي؛ ليست مقياساً معيارياً مقنناً.',
             card2Title: 'البيانات والخصوصية',
@@ -254,7 +254,7 @@ const I18N_DATA = {
         about: {
             title: 'About Discover Yourself',
             sub: 'A tool for reflection, self-exploration, and psychoeducation.',
-            p1: 'The questions presented here are original prompts for self-reflection. The project documentation does not establish that they are an adapted or validated translation, or a direct administration of any specific standardized instrument. Psychological frameworks are mentioned as general theoretical background, not as evidence of psychometric or diagnostic validity.',
+            p1: 'Some question metadata in the repository names established frameworks or instruments, including the Big Five and ECR-R. However, the repository does not identify a specific edition or document item adaptation, translation, or validation for this tool. These names are therefore presented as theoretical context only; the platform does not claim to administer a standardized version or to have established reliability or validity.',
             card1Title: 'About this tool',
             card1Desc: 'Prompts for self-reflection; not a standardized validated scale.',
             card2Title: 'Data and privacy',
@@ -393,7 +393,7 @@ const I18N_DATA = {
         about: {
             title: 'À Propos de Découvrez-vous',
             sub: 'Un outil de réflexion, d'exploration de soi et de psychoéducation.',
-            p1: 'Les questions présentées ici sont des formulations originales destinées à la réflexion personnelle. La documentation du projet n'établit pas qu'elles constituent une adaptation validée ou une traduction étalonnée, ni l'administration directe d'un instrument standardisé précis. Les cadres psychologiques sont cités comme contexte théorique général, et non comme preuve de validité psychométrique ou diagnostique.',
+            p1: 'Certaines métadonnées des questions citent des cadres ou instruments connus, notamment le Big Five et l\'ECR-R. Le dépôt ne précise toutefois aucune version et ne documente ni l\'adaptation des items, ni leur traduction ou validation pour cet outil. Ces noms sont donc mentionnés uniquement comme contexte théorique ; la plateforme ne prétend pas administrer une version standardisée ni avoir établi sa fidélité ou sa validité.',
             card1Title: 'À propos de l\'outil',
             card1Desc: 'Des questions de réflexion, pas une échelle standardisée et validée.',
             card2Title: 'Données et confidentialité',
@@ -532,7 +532,7 @@ const I18N_DATA = {
         about: {
             title: 'हमारे बारे में',
             sub: 'आत्म-चिंतन, आत्म-अन्वेषण और मनोशिक्षा का उपकरण।',
-            p1: 'यहाँ दिए गए प्रश्न आत्म-चिंतन के लिए मंच द्वारा तैयार किए गए प्रश्न हैं। परियोजना का दस्तावेज़ यह प्रमाणित नहीं करता कि वे किसी विशिष्ट मानकीकृत उपकरण का अनुकूलित एवं मान्य अनुवाद या प्रत्यक्ष उपयोग हैं। मनोवैज्ञानिक ढाँचों का उल्लेख केवल सामान्य सैद्धांतिक संदर्भ के रूप में है, न कि मनोमितीय या नैदानिक वैधता के प्रमाण के रूप में।',
+            p1: 'परियोजना की कुछ प्रश्न-संबंधी मेटाडेटा में बिग फाइव और ECR-R जैसे जाने-माने ढाँचों या उपकरणों के नाम हैं। हालांकि, रिपॉज़िटरी किसी विशिष्ट संस्करण की पहचान नहीं करती और इस उपकरण के लिए प्रश्नों के अनुकूलन, अनुवाद या सत्यापन का दस्तावेज़ नहीं देती। इसलिए इन नामों का उल्लेख केवल सैद्धांतिक संदर्भ के रूप में है; मंच किसी मानकीकृत संस्करण के उपयोग या प्रमाणित विश्वसनीयता/वैधता का दावा नहीं करता।',
             card1Title: 'इस उपकरण के बारे में',
             card1Desc: 'आत्म-चिंतन के प्रश्न; मानकीकृत सत्यापित पैमाना नहीं।',
             card2Title: 'डेटा और गोपनीयता',
@@ -671,7 +671,7 @@ const I18N_DATA = {
         about: {
             title: 'Über Entdecke Dich Selbst',
             sub: 'Ein Angebot zur Reflexion, Selbsterkundung und Psychoedukation.',
-            p1: 'Die hier gezeigten Fragen sind eigens für die Plattform formulierte Impulse zur Selbstreflexion. Die Projektdokumentation belegt nicht, dass sie eine adaptierte und validierte Übersetzung oder die direkte Anwendung eines bestimmten standardisierten Instruments darstellen. Psychologische Modelle werden als allgemeiner theoretischer Hintergrund genannt, nicht als Nachweis psychometrischer oder diagnostischer Validität.',
+            p1: 'Einige Metadaten der Fragen nennen bekannte Modelle oder Instrumente, darunter Big Five und ECR-R. Das Repository bezeichnet jedoch keine konkrete Version und dokumentiert weder eine Anpassung der Items noch Übersetzung oder Validierung für dieses Angebot. Die Namen dienen daher nur als theoretischer Kontext; die Plattform beansprucht weder die Anwendung einer standardisierten Version noch eine nachgewiesene Reliabilität oder Validität.',
             card1Title: 'Über dieses Angebot',
             card1Desc: 'Impulse zur Selbstreflexion, keine standardisierte validierte Skala.',
             card2Title: 'Daten und Datenschutz',
