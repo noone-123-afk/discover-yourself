@@ -5,7 +5,7 @@
 // ==========================================
 
 const BookContentGenerator = {
-    generateFullBookHTML: function(user, archetype, answers, essayAnswers, lang) {
+    generateFullBookHTML: function(user, archetype, answers, essayAnswers, lang, profileResults) {
         const t = window.I18N_DATA[lang] || window.I18N_DATA.ar;
         const authorName = user && user.name ? user.name : (lang === 'ar' ? 'أحمد' : 'User');
         const bookTitle = archetype.title[lang] || archetype.title.en || archetype.title.ar;
@@ -129,6 +129,8 @@ const BookContentGenerator = {
                 <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-sm leading-relaxed page-break" role="note">
                     <strong>${t.disclaimer.title}:</strong> ${t.disclaimer.body}
                 </div>
+
+                ${profileResults && profileResults.facetScores ? `<section class="p-6 rounded-2xl border border-gray-300 space-y-4 page-break"><h2 class="text-2xl font-bold">ملف الأبعاد الاستكشافي للسمات الخمس</h2><p class="text-sm leading-relaxed">هذه الأسئلة صياغات أصلية مستوحاة من مجالات السمات الخمس، وليست بنود BFI-2 الرسمية ولا نسخة عربية مقننة أو معيارية. الدرجات متوسطات إجاباتك (1–5) للتأمل الذاتي فقط.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${Object.entries(profileResults.facetScores).map(([key, score]) => `<div class="p-3 rounded-xl bg-gray-50 border"><strong>${(window.FACET_NAMES[key][lang] || window.FACET_NAMES[key].en)}:</strong> ${score === null ? "—" : `${score.toFixed(2)} / 5`}</div>`).join("")}</div></section>` : ""}
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
                 <div class="min-h-[85vh] flex flex-col justify-center items-center text-center p-8 sm:p-16 border-b-2 border-gray-200 page-break">
