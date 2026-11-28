@@ -225,6 +225,23 @@ const SCIENTIFIC_REFERENCES = [
             hi: "अहंकार से मुक्ति और ब्रह्मांडीय शांति के चरम अनुभवों का वैज्ञानिक मूल्यांकन।",
             de: "Erfassung transpersonaler Ehrfurcht und kosmischer Verbundenheit als Gipfel der Selbstverwirklichung."
         }
+    },
+    {
+        domain: {
+            ar: "الاستكشاف العاطفي (إطار WLEIS النظري)",
+            en: "Emotional Self-Exploration (WLEIS framework)",
+            fr: "Exploration émotionnelle (cadre WLEIS)",
+            hi: "भावनात्मक आत्म-अन्वेषण (WLEIS ढाँचा)",
+            de: "Emotionale Selbsterkundung (WLEIS-Rahmen)"
+        },
+        citation: "Wong, C. S., & Law, K. S. (2002). The effects of leader and follower emotional intelligence on performance and attitude: An exploratory study. The Leadership Quarterly, 13(3), 243–274. https://doi.org/10.1016/S1048-9843(02)00099-1; Alkhalaileh, M., Ayasreh, I. R., Albalwi, A. A., Alharbi, A. A., Alghamdi, H. A., & Ablao, J. N. (2025). Psychometric Evaluation of the Arabic Version of the Wong and Law Emotional Intelligence Scale (WLEIS) in Medical Sciences Students. International Journal of Body, Mind and Culture, 12(6), 13–21. https://doi.org/10.61838/ijbmc.v12i6.1198",
+        description: {
+            ar: "يقيس WLEIS الأصلي المبلغ عنه ذاتياً أربعة أبعاد عبر 16 بنداً. توجد دراسة تحقق عربية على عينة من طلبة العلوم الطبية؛ ولا تثبت صلاحية كل ترجمة أو صيغة استجابة في جميع المجتمعات. عبارات هذه المنصة صياغة استكشافية مستقلة بخيارات خماسية وبعض البنود المعكوسة، وليست النسخة الأصلية أو النسخة العربية المتحققة.",
+            en: "The original WLEIS is a 16-item self-report instrument with four dimensions. An Arabic validation study examined medical-sciences students; it does not validate every translation or response format for all populations. This platform uses independently worded exploratory prompts, a five-point response scale, and reverse-keyed items—not the official instrument or that validated Arabic version.",
+            fr: "Le WLEIS original comporte 16 items auto-déclarés et quatre dimensions. Une étude arabe a examiné des étudiants en sciences médicales, sans valider toutes les traductions ou formats pour toutes les populations. Les items de la plateforme sont originaux et exploratoires.",
+            hi: "मूल WLEIS में 16 स्व-रिपोर्ट आइटम और चार आयाम हैं। अरबी सत्यापन अध्ययन चिकित्सा विज्ञान के विद्यार्थियों पर था। इस मंच के प्रश्न अलग, खोजपरक रूपांतरण हैं।",
+            de: "Das originale WLEIS umfasst 16 Selbstbericht-Items und vier Dimensionen. Eine arabische Validierungsstudie untersuchte Studierende der Gesundheitswissenschaften. Die Plattform verwendet eigene explorative Formulierungen."
+        }
     }
 ];
 
