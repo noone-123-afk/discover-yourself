@@ -19,11 +19,12 @@ const PsychometricEngine = {
             motivation: [],
         };
 
+        const facetBuckets = {};
+
         // تجميع الإجابات بحسب المحور
         Object.values(answers).forEach(ans => {
-            if (axisBuckets[ans.axis]) {
-                axisBuckets[ans.axis].push(ans.calibrated);
-            }
+            if (axisBuckets[ans.axis]) axisBuckets[ans.axis].push(ans.calibrated);
+            if (ans.facet) (facetBuckets[ans.facet] ||= []).push(ans.calibrated);
         });
 
         // تحويل متوسطات الإجابات إلى درجات وصفية (0 - 100) without population norms
@@ -38,8 +39,15 @@ const PsychometricEngine = {
             }
         });
 
+        const facetScores = {};
+        Object.keys(window.FACET_NAMES || {}).forEach(facet => {
+            const values = facetBuckets[facet] || [];
+            facetScores[facet] = values.length ? Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)) : null;
+        });
+
         return {
             axisScores: percentageScores,
+            facetScores,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
