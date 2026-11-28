@@ -211,6 +211,10 @@
                                 <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lbl-email">البريد الإلكتروني</label>
                                 <input type="email" id="inputEmail" required placeholder="name@example.com" class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
                             </div>
+                            <label class="flex items-start gap-2 text-xs leading-relaxed text-charcoal-800">
+                                <input type="checkbox" id="emailBookConsent" class="mt-1 accent-amber-700">
+                                <span><strong id="emailBookConsentTitle">موافقة اختيارية على إرسال التقرير</strong><br><span id="emailBookConsentText">أوافق على إرسال نتائج إجاباتي وملف الكتاب الشخصي إلى مشرفة المنصة على البريد one497303@gmail.com لغرض إعداد الكتاب. يمكنني إكمال الاختبار دون الموافقة.</span></span>
+                            </label>
                                                         <div class="text-[11px] text-charcoal-800/60 leading-tight" id="auth-agree-text">
                                 بالمواصلة، تقرّ بأن هذه الأداة للاستكشاف والتثقيف فقط وليست للتشخيص أو بديلاً عن الرعاية النفسية المهنية.
                             </div>
@@ -475,7 +479,18 @@
                             </button>
                         </div>
 
-<div class="mt-6 p-5 rounded-2xl border border-beige-300 bg-beige-100 text-sm leading-7" id="bookPreviewNotice">تعرض هذه الصفحة معاينة موجزة فقط ولا تتضمن النسخة الكاملة أو خيار تنزيلها.</div>
+<div class="mt-6 p-5 rounded-2xl border border-beige-300 bg-beige-100 text-sm leading-7" id="bookPreviewNotice">هذه معاينة للكتاب فقط؛ ملف PDF الكامل يُنشأ بعد الاختبار ويُرسل للمشرفة إذا وافقت على الإرسال.</div>
+                        <section class="mt-5 p-5 rounded-2xl border border-beige-300 bg-white space-y-3 text-sm leading-7" aria-labelledby="emailBookPanelTitle">
+                            <h4 id="emailBookPanelTitle" class="font-extrabold text-lg text-charcoal-900">إرسال نسخة الكتاب إلى المشرفة</h4>
+                            <p id="emailBookPanelText">بعد إكمال الاختبار، يمكن إرسال ملف PDF إلى one497303@gmail.com. يتم الإرسال تلقائياً إذا وافقت قبل البدء؛ وإذا لم توافق، يمكنك الموافقة هنا والإرسال يدوياً. لا يُرسل شيء دون موافقتك.</p>
+                            <label class="flex items-start gap-2">
+                                <input type="checkbox" id="emailBookConsentAfter" class="mt-1 accent-amber-700">
+                                <span id="emailBookConsentAfterText">أوافق على إرسال نتائج إجاباتي وملف PDF المخصص إلى بريد مشرفة المنصة.</span>
+                            </label>
+                            <div id="emailTurnstile" class="min-h-1"></div>
+                            <button type="button" id="btnEmailBook" onclick="sendPersonalizedBook()" class="px-5 py-3 rounded-xl bg-charcoal-900 text-white font-bold">إنشاء الكتاب وإرساله بالبريد</button>
+                            <p id="emailBookStatus" role="status" aria-live="polite" class="text-xs"></p>
+                        </section>
                         <section class="mt-5 p-6 rounded-2xl border border-luxury-gold/40 bg-white space-y-3 text-sm leading-7" aria-labelledby="bookOrderTitle">
                             <h4 id="bookOrderTitle" class="text-lg font-extrabold text-charcoal-900">طلب النسخة الكاملة</h4>
                             <p id="bookOrderDescription">سعر النسخة الكاملة من الكتاب الشخصي: <strong>10 دولارات أمريكية</strong>. لترتيب الدفع واختيار الوسيلة المناسبة، تواصل عبر واتساب أو البريد الإلكتروني. تتم مراجعة الدفع والموافقة يدوياً، ثم ترسل المشرفة النسخة الكاملة عبر واتساب أو البريد بعد التأكيد.</p>
@@ -651,6 +666,9 @@
     </footer>
 
     <!-- ==================== استدعاء نصوص الجافاسكريبت والمكتبات ==================== -->
+    <script>window.WORKBOOK_EMAIL_ENDPOINT = "https://discover-yourself-mailer.one497303.workers.dev/send-book"; window.TURNSTILE_SITE_KEY = "TURNSTILE_SITE_KEY_TO_BE_CONFIGURED";</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="data/i18n.js"></script>
     <script src="data/questions.js"></script>
     <script src="data/archetypes.js"></script>
