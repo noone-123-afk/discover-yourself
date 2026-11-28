@@ -61,6 +61,19 @@ const PsychometricEngine = {
         const eiValues = eiFacets.map(meanFor).filter(Number.isFinite);
         const emotionalIntelligenceMean = eiValues.length ? Number((eiValues.reduce((a,b)=>a+b,0)/eiValues.length).toFixed(2)) : null;
 
+        const copingGroupKeys = {
+            potentiallySupportive: ["active_coping","planning","instrumental_support","emotional_support","spiritual_coping","positive_reframing","humor","acceptance"],
+            situationalExpression: ["venting"],
+            potentiallyCostlyWhenOverused: ["denial","behavioral_disengagement","self_distraction","substitute_escape","self_blame"]
+        };
+        const copingGroupScores = {};
+        Object.entries(copingGroupKeys).forEach(([group,keys]) => {
+            const values = keys.map(key => facetScores[key]).filter(Number.isFinite);
+            copingGroupScores[group] = values.length ? Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)) : null;
+        });
+        const copingFlexibilityPotential =
+            Number.isFinite(facetScores.active_coping) && facetScores.active_coping >= 3.5 &&
+            Number.isFinite(facetScores.acceptance) && facetScores.acceptance >= 3.5;
         const attachmentAnxiety = facetScores.attachment_anxiety;
         const attachmentAvoidance = facetScores.attachment_avoidance;
         let attachmentStyle = null;
@@ -83,6 +96,8 @@ const PsychometricEngine = {
             domainScores,
             emotionalIntelligenceMean,
             attachmentProfile,
+            copingGroupScores,
+            copingFlexibilityPotential,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
