@@ -11,6 +11,62 @@ const BookContentGenerator = {
         const bookTitle = archetype.title[lang] || archetype.title.en || archetype.title.ar;
         const archType = archetype.typeLabel[lang] || archetype.typeLabel.en || archetype.typeLabel.ar;
 
+        const emotionalKeys = ["emotional_self_appraisal", "others_emotion_appraisal", "use_of_emotion", "regulation_of_emotion"];
+        const emotionalScores = profileResults ? profileResults.facetScores : {};
+        const emotionalLabels = emotionalKeys.map(key => window.FACET_NAMES[key].ar);
+        const pointFor = (value, index) => {
+            const angle = (-90 + index * 90) * Math.PI / 180;
+            const radius = Math.max(0, Math.min(1, ((value || 1) - 1) / 4)) * 82;
+            return `${150 + Math.cos(angle) * radius},${125 + Math.sin(angle) * radius}`;
+        };
+        const radarPoints = emotionalKeys.map((key,index)=>pointFor(emotionalScores[key],index)).join(" ");
+        const eiMean = profileResults ? profileResults.emotionalIntelligenceMean : null;
+        const bandHigh = value => Number.isFinite(value) && value >= 4;
+        const bandLow = value => Number.isFinite(value) && value <= 2.9;
+        const patterns = [];
+        if (bandHigh(profileResults?.domainScores?.agreeableness) && bandHigh(emotionalScores.others_emotion_appraisal)) {
+            patterns.push(["تقاطع اجتماعي وانفعالي مرتفع", "تتقاطع إجاباتك المرتفعة نسبياً في التوافق الاجتماعي والانتباه لمشاعر الآخرين. قد يساعدك هذا الميل على ملاحظة احتياجات المحيطين والاستجابة لها؛ تذكّر أن توازن المساندة مع احتياجاتك وحدودك."]);
+        }
+        if (bandHigh(profileResults?.domainScores?.neuroticism) && bandLow(emotionalScores.regulation_of_emotion)) {
+            patterns.push(["حساسية انفعالية مع حاجة لأدوات تنظيم", "تُظهر إجاباتك حساسية أعلى للمشاعر السلبية مع تقدير ذاتي أقل لمهارات تنظيم الانفعال. يمكن أن يكون رصد المحفزات وطلب المساندة وتجربة استراتيجيات تهدئة مناسبة خطوات نافعة؛ هذه قراءة وصفية وليست حكماً سريرياً."]);
+        }
+        if (bandHigh(emotionalScores.emotional_self_appraisal) && bandLow(emotionalScores.others_emotion_appraisal)) {
+            patterns.push(["وعي داخلي أعلى من قراءة الإشارات الاجتماعية", "تصف إجاباتك وعياً أكبر بمشاعرك مقارنة بتقديرك لقراءة مشاعر الآخرين. جرّب التحقق بلطف مما فهمته بدلاً من افتراضه، مع فضول واحترام للسياق."]);
+        }
+        if (bandLow(emotionalScores.emotional_self_appraisal) && bandHigh(emotionalScores.others_emotion_appraisal)) {
+            patterns.push(["انتباه للآخرين مع مساحة أكبر للإنصات للذات", "تصف إجاباتك انتباهاً أكبر لمشاعر الآخرين مقارنة بملاحظة مشاعرك. خصص لحظة لتسمية شعورك واحتياجك، وضع حدوداً مريحة عندما يتطلب دعم الآخرين طاقة كبيرة."]);
+        }
+        if (!patterns.length) patterns.push(["قراءة متوازنة أو غير حاسمة", "لا يظهر من هذه المقارنات الوصفية نمط مرتفع أو منخفض بوضوح. استخدم المؤشرات كأسئلة للتأمل، لا كتصنيف ثابت لشخصيتك أو قدراتك."]);
+        const eiGuidance = {
+            emotional_self_appraisal: {
+                high: ["تصف إجاباتك انتباهاً جيداً لمشاعرك وتسميتها. قد يفيدك استخدام هذا الوعي لفهم احتياجاتك قبل اتخاذ القرار.", "انتبه ألا يتحول التحليل المستمر للمشاعر إلى اجترار. سجّل الشعور واحتياجه ثم اختر خطوة عملية."],
+                mid: ["تظهر إجاباتك مساحة متغيرة للانتباه إلى المشاعر؛ لاحظ متى يكون التعرف عليها أسهل أو أصعب.", "تمرين: سمِّ شعوراً واحداً وسببه المحتمل واحتياجك في نهاية يومك."],
+                low: ["تصف إجاباتك صعوبة نسبية في ملاحظة المشاعر أو تسميتها، وهذا وصف لمهارة ذاتية لا حكم ثابت.", "تمرين: توقف مرتين يومياً واسأل نفسك: ماذا أشعر؟ أين يظهر ذلك في جسدي؟ وما الذي أحتاجه؟"]
+            },
+            others_emotion_appraisal: {
+                high: ["تصف إجاباتك انتباهاً ملحوظاً لإشارات الآخرين ومشاعرهم.", "اسأل للتحقق من فهمك بدلاً من اعتبار الإشارات غير اللفظية دليلاً قاطعاً، واحفظ مساحة لحدودك."],
+                mid: ["تختلف قدرتنا على قراءة الإشارات بحسب العلاقة والسياق؛ لاحظ أين تكون قراءتك أوضح.", "تمرين: لخّص ما فهمته من الطرف الآخر ثم اسأله إن كان فهمك صحيحاً."],
+                low: ["تصف إجاباتك مجالاً لتطوير الانتباه لما يعبّر عنه الآخرون؛ الناس يختلفون في طريقة التعبير.", "تمرين: لاحظ نبرة الصوت والسياق ثم تحقّق بسؤال مفتوح ولطيف بدلاً من التخمين."]
+            },
+            use_of_emotion: {
+                high: ["تصف إجاباتك قدرة على الاستفادة من الحالة الإيجابية في التركيز أو توليد الخيارات.", "اسمح للمشاعر الصعبة أن تكون حاضرة أيضاً؛ لا يلزم تحويل كل موقف إلى إيجابية."],
+                mid: ["تظهر إجاباتك استخداماً متغيراً للمزاج في دعم التفكير والعمل.", "قبل مهمة صعبة، اختر خطوة صغيرة ذات معنى وحدد ما قد يساعدك على البدء."],
+                low: ["تصف إجاباتك صعوبة نسبية في توظيف الحالة المزاجية لدعم المهام؛ لا يعني ذلك نقصاً في الذكاء.", "قسّم المهمة إلى خطوة قصيرة، واختر بيئة أو نشاطاً يساعدك على البدء مع قبول مشاعرك الحالية."]
+            },
+            regulation_of_emotion: {
+                high: ["تصف إجاباتك شعوراً بالقدرة على استعادة الهدوء أو التعافي في مواقف كثيرة.", "الهدوء لا يعني كبت المشاعر؛ أتح لنفسك التعبير وطلب المساندة عند الحاجة."],
+                mid: ["تتغير سهولة تنظيم المشاعر بحسب الموقف والضغط؛ لاحظ ما الذي يساعدك فعلياً.", "جرّب وقفة قصيرة وتنفساً مريحاً أو حديثاً مع شخص تثق به بعد موقف ضاغط."],
+                low: ["تصف إجاباتك صعوبة نسبية في إدارة الانفعال تحت الضغط؛ هذا مؤشر للتأمل وليس تشخيصاً.", "جرّب التوقف قبل الرد، وتنفساً بطيئاً مريحاً، ثم اطلب دعماً مناسباً إن استمر الضيق."]
+            }
+        };
+        const eiCards = emotionalKeys.map((key,index) => {
+            const value = emotionalScores[key];
+            const band = !Number.isFinite(value) ? "mid" : value >= 4 ? "high" : value <= 2.9 ? "low" : "mid";
+            const guidance = eiGuidance[key][band];
+            return `<article class="p-4 rounded-xl bg-white border border-gray-300"><h3 class="font-bold">${emotionalLabels[index]} ${Number.isFinite(value) ? "("+value.toFixed(2)+"/5)" : ""}</h3><p class="text-sm mt-2">${guidance[0]}</p><p class="text-sm mt-2"><strong>للتأمل:</strong> ${guidance[1]}</p></article>`;
+        }).join("");
+        const patternCards = patterns.map(([title,body])=>`<article class="p-4 rounded-xl bg-amber-50 border border-amber-200"><h3 class="font-bold mb-2">${title}</h3><p class="text-sm leading-relaxed">${body}</p></article>`).join("");
+
         const allQuestions = window.ASSESSMENT_QUESTIONS || [];
         const allEssayQuestions = window.ESSAY_QUESTIONS_LIST || [];
 
@@ -131,6 +187,46 @@ const BookContentGenerator = {
                 </div>
 
                 ${profileResults && profileResults.facetScores ? `<section class="p-6 rounded-2xl border border-gray-300 space-y-4 page-break"><h2 class="text-2xl font-bold">ملف الأبعاد الاستكشافي للسمات الخمس</h2><p class="text-sm leading-relaxed">هذه الأسئلة صياغات أصلية مستوحاة من مجالات السمات الخمس، وليست بنود BFI-2 الرسمية ولا نسخة عربية مقننة أو معيارية. الدرجات متوسطات إجاباتك (1–5) للتأمل الذاتي فقط.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${Object.entries(profileResults.facetScores).map(([key, score]) => `<div class="p-3 rounded-xl bg-gray-50 border"><strong>${(window.FACET_NAMES[key][lang] || window.FACET_NAMES[key].en)}:</strong> ${score === null ? "—" : `${score.toFixed(2)} / 5`}</div>`).join("")}</div></section>` : ""}
+
+                <section class="space-y-6 p-7 border border-gray-300 rounded-2xl page-break">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">نظامك العاطفي الداخلي</h2>
+                        <p class="text-sm leading-relaxed">يعرض هذا الفصل متوسطات استكشافية لأربع مجموعات من العبارات (1–5). بُنيت العبارات في هذه المنصة بصياغة أصلية من 16 بنداً، مع أربعة بنود معكوسة، واستُلهم تنظيم الأبعاد من WLEIS. لذلك لا تمثل هذه الصياغة النسخة الرسمية أو ترجمة عربية معتمدة للمقياس، ولا تُفسَّر وفق معايير سكانية أو سريرية. تختلف صيغ الاستجابة بين النسخة الأصلية وبعض الدراسات العربية؛ لذلك لا تُنقل خصائص التقنين إلى هذه الصياغة الخماسية. توجد دراسات تحقق عربية على عينات وسياقات محددة؛ ولا يعني ذلك صلاحية كل ترجمة أو صيغة استجابة لكل المستخدمين.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${emotionalKeys.map((key,index)=>`<div class="p-4 bg-white border rounded-xl"><strong>${emotionalLabels[index]}:</strong> ${Number.isFinite(emotionalScores[key]) ? emotionalScores[key].toFixed(2)+" / 5" : "لا توجد إجابة"}</div>`).join("")}</div>
+                    <p class="text-sm font-bold">المتوسط الكلي الوصفي: ${Number.isFinite(eiMean) ? eiMean.toFixed(2)+" / 5" : "لا توجد إجابة"}</p>
+                    <div class="flex justify-center">
+                        <svg viewBox="0 0 300 250" role="img" aria-label="مخطط وصفي رباعي لأبعاد الاستكشاف العاطفي" class="w-full max-w-md">
+                            <polygon points="150,43 232,125 150,207 68,125" fill="none" stroke="#d1d5db"/>
+                            <polygon points="150,63.5 211.5,125 150,186.5 88.5,125" fill="none" stroke="#d1d5db"/>
+                            <polygon points="150,84 191,125 150,166 109,125" fill="none" stroke="#d1d5db"/>
+                            <polygon points="150,104.5 170.5,125 150,145.5 129.5,125" fill="none" stroke="#d1d5db"/>
+                            <polygon points="${radarPoints}" fill="rgba(197,160,89,.28)" stroke="#9a742f" stroke-width="2"/>
+                            <text x="150" y="20" text-anchor="middle" font-size="10">${emotionalLabels[0]}</text>
+                            <text x="290" y="128" text-anchor="end" font-size="10">${emotionalLabels[1]}</text>
+                            <text x="150" y="240" text-anchor="middle" font-size="10">${emotionalLabels[2]}</text>
+                            <text x="10" y="128" text-anchor="start" font-size="10">${emotionalLabels[3]}</text>
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-bold">قراءة الأبعاد الأربعة وتمارين للتأمل</h3><p class="text-xs text-gray-600">نطاقات وصفية داخلية (مرتفع 4–5، متوسط 3–3.99، أقل من ذلك 1–2.9)، وليست حدوداً معيارية أو فواصل تشخيصية.</p>${eiCards}<h3 class="text-lg font-bold mt-6">قراءة التقاطعات</h3>
+                        <p class="text-xs text-gray-600">هذه أوصاف آلية مبسطة لتجاور الدرجات، وليست ارتباطات إحصائية مثبتة أو استنتاجات سببية. استخدمها لطرح أسئلة، لا لإطلاق أحكام.</p>
+                        ${patternCards}
+                    </div>
+                    <p class="text-xs text-gray-600 border-t pt-3">المرجع النظري: Wong, C. S., &amp; Law, K. S. (2002). The effects of leader and follower emotional intelligence on performance and attitude: An exploratory study. <em>The Leadership Quarterly, 13</em>(3), 243–274. <a href="https://doi.org/10.1016/S1048-9843(02)00099-1">doi:10.1016/S1048-9843(02)00099-1</a></p>
+                </section>
+
+                <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">سجل التدقيق العاطفي لسبعة أيام</h2>
+                        <p class="text-sm leading-relaxed">دوّن موقفاً واحداً يومياً بقدر ما يناسبك: ما الذي حدث؟ ما الشعور الذي لاحظته؟ ما شدته من 1 إلى 10؟ وكيف استجبت؟ اكتب لنفسك، ويمكنك ترك أي خانة فارغة. هذا تمرين للتأمل وليس أداة تشخيص.</p>
+                    </div>
+                    <table class="w-full text-xs border-collapse">
+                        <thead><tr class="bg-amber-100"><th class="border p-2">اليوم</th><th class="border p-2">الموقف</th><th class="border p-2">الشعور</th><th class="border p-2">الشدة (1–10)</th><th class="border p-2">استجابتي</th></tr></thead>
+                        <tbody>${Array.from({length:7},(_,i)=>`<tr><td class="border p-3 font-bold">اليوم ${i+1}</td><td class="border p-3 h-16" contenteditable="true">&nbsp;</td><td class="border p-3" contenteditable="true">&nbsp;</td><td class="border p-3" contenteditable="true">&nbsp;</td><td class="border p-3" contenteditable="true">&nbsp;</td></tr>`).join("")}</tbody>
+                    </table>
+                    <p class="text-[10px] text-gray-500">يمكن تعبئة الجدول في العرض الرقمي قبل الطباعة؛ تصدير PDF هنا يُنتج ورقة عمل قابلة للطباعة ولا يضيف حقول PDF تفاعلية.</p>
+                </section>
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
                 <div class="min-h-[85vh] flex flex-col justify-center items-center text-center p-8 sm:p-16 border-b-2 border-gray-200 page-break">
