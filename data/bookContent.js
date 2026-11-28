@@ -1,5 +1,5 @@
 // ==========================================
-// data/bookContent.js - Comprehensive 200+ Page Master Book Engine
+// data/bookContent.js - Personalized Self-Reflection Summary Generator
 // Fully Multilingual, Detailed Chapters, 4-Part Full Test Audit
 // (320 Likert items + 30 Essay items with interpretations & advice)
 // ==========================================
@@ -53,18 +53,18 @@ const BookContentGenerator = {
             return html;
         }
 
-        // توليد جدول الأسئلة الإنشائية الـ 30 مع إجابات الشخص والتحليل العيادي
+        // توليد جدول الأسئلة التأملية مع الإجابات
         let essaySectionHTML = '';
         allEssayQuestions.forEach((eq, index) => {
             const userResp = (essayAnswers && essayAnswers[eq.id]) 
                 ? essayAnswers[eq.id] 
                 : (eq.defaultResponse[lang] || eq.defaultResponse.ar);
             const promptText = eq.prompt[lang] || eq.prompt.en || eq.prompt.ar;
-            const instrumentName = eq.instrument ? (eq.instrument[lang] || eq.instrument.ar) : 'مقياس إكلينيكي معتمد';
-            const theoryText = typeof eq.theory === 'object' ? (eq.theory[lang] || eq.theory.ar) : eq.theory;
-            const constructText = eq.construct ? (eq.construct[lang] || eq.construct.ar) : '';
-            const targetText = eq.diagnosticTarget ? (eq.diagnosticTarget[lang] || eq.diagnosticTarget.ar) : '';
-            const outcomeMetricText = eq.outcomeMetric ? (eq.outcomeMetric[lang] || eq.outcomeMetric.ar) : '';
+            
+            
+            
+            
+            
             const interpText = eq.interpretation ? (eq.interpretation[lang] || eq.interpretation.ar) : 'تكشف استجابتك عن وعي ذاتي متقدم ورغبة صادقة في الاتساق الأخلاقي.';
             const adviceText = eq.advice ? (eq.advice[lang] || eq.advice.ar) : 'واصل كتابة وتدوين يومياتك النفسية لترسيخ هذا الفهم.';
 
@@ -72,50 +72,25 @@ const BookContentGenerator = {
                 <div class="p-6 bg-white rounded-2xl border border-gray-300 space-y-4 shadow-sm mb-8 page-break">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-white bg-amber-900 px-3 py-1 rounded-lg font-mono">بند تشخيصي #${eq.id} (${eq.code})</span>
-                            <span class="text-xs font-bold text-amber-950 bg-amber-100/80 border border-amber-300 px-3 py-1 rounded-lg font-mono">🔬 ${instrumentName}</span>
+                            <span class="text-xs font-bold text-white bg-amber-900 px-3 py-1 rounded-lg font-mono">سؤال تأملي #${eq.id}</span>
                         </div>
-                        ${outcomeMetricText ? `<span class="text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full">📊 ${outcomeMetricText}</span>` : ''}
+                        
                     </div>
 
-                    <div class="bg-gray-50/80 p-3.5 rounded-xl border border-gray-200 text-xs space-y-1">
-                        <p><span class="font-bold text-gray-900">📚 المرجعية والنظرية النفسية:</span> <span class="text-gray-700">${theoryText}</span></p>
-                        ${constructText ? `<p><span class="font-bold text-amber-900">🎯 البعد السيكومتري المقاس:</span> <span class="text-gray-800">${constructText}</span></p>` : ''}
-                        ${targetText ? `<p><span class="font-bold text-gray-700">🔍 الغاية التشخيصية:</span> <span class="text-gray-600">${targetText}</span></p>` : ''}
-                    </div>
+
 
                     <div>
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">نص المثير الاستبصاري المقنن:</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">سؤال للتأمل:</span>
                         <h5 class="text-sm sm:text-base font-bold text-gray-950 leading-relaxed bg-amber-50/50 p-4 rounded-xl border border-amber-200/80">
                             ${promptText}
                         </h5>
                     </div>
 
                     <div class="p-4 bg-white rounded-xl border-2 border-dashed border-amber-300">
-                        <span class="text-xs font-bold text-amber-900 block mb-1">✍️ استجابتك الذاتية الحرة الموثقة:</span>
+                        <span class="text-xs font-bold text-amber-900 block mb-1">✍️ إجابتك:</span>
                         <p class="text-xs sm:text-sm text-gray-900 leading-relaxed italic">"${userResp}"</p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1">
-                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5">
-                            <span class="font-bold text-gray-950 flex items-center gap-1.5 text-xs">
-                                <span>🔍</span>
-                                <span>التحليل السيكومتري والتشخيص الإكلينيكي:</span>
-                            </span>
-                            <p class="text-gray-700 leading-relaxed">
-                                ${interpText}
-                            </p>
-                        </div>
-                        <div class="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1.5">
-                            <span class="font-bold text-emerald-950 flex items-center gap-1.5 text-xs">
-                                <span>💡</span>
-                                <span>التوجيه والتمكين التطبيقي لتطوير الذات:</span>
-                            </span>
-                            <p class="text-emerald-900 leading-relaxed">
-                                ${adviceText}
-                            </p>
-                        </div>
-                    </div>
                 </div>
             `;
         });
@@ -147,8 +122,12 @@ const BookContentGenerator = {
                     <div class="space-y-3 pb-8 border-t-2 border-gray-400/60 w-full pt-8">
                         <p class="text-xl font-bold text-gray-900 uppercase tracking-wide">${archType}</p>
                         <p class="text-xs text-gray-600 font-medium">${t.book.publisher} © 2026</p>
-                        <p class="text-[10px] text-gray-500 tracking-widest font-mono">DOCUMENT REFERENCE: PSY-BOOK-2026-COMPLETE</p>
+                        <p class="text-[10px] text-gray-500 tracking-widest font-mono">SELF-REFLECTION SUMMARY</p>
                     </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-sm leading-relaxed page-break" role="note">
+                    <strong>${t.disclaimer.title}:</strong> ${t.disclaimer.body}
                 </div>
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
@@ -164,7 +143,7 @@ const BookContentGenerator = {
                         <div class="space-y-3 text-xs text-gray-600 leading-relaxed border-t border-gray-300 pt-8 max-w-xl mx-auto">
                             <p class="font-bold text-gray-900">شهادة تكريم واحتفاء بالوعي الذاتي</p>
                             <p>
-                                نرفع لك تحية تقدير على شجاعتك في خوض هذه الرحلة السيكومترية العميقة المكونة من 350 سؤالاً ومحوراً علمياً، ومواجهة أفكارك ومشاعرك بصدق ومسؤولية. هذا العمل وثيقة تاريخية خاصة بروحك ونموك المستمر.
+                                نقدّر تخصيصك الوقت للتأمل في أفكارك ومشاعرك. هذا الملخص أداة شخصية للتفكير، ولا يقيّم صحتك النفسية أو يشخّصها.
                             </p>
                         </div>
                     </div>
@@ -176,7 +155,7 @@ const BookContentGenerator = {
                         <h2 class="text-3xl sm:text-4xl font-extrabold serif-font border-b-4 border-gray-900 pb-4 inline-block">
                             فهرس الأبواب والفصول المرجعية الشاملة
                         </h2>
-                        <p class="text-xs text-gray-500 font-medium">مرجعك الشخصي المتكامل في أكثر من 200 صفحة تشخيصية وعلاجية وتطبيقية</p>
+                        <p class="text-xs text-gray-500 font-medium">ملخص استكشافي لإجاباتك، وليس مرجعاً تشخيصياً أو علاجياً</p>
                     </div>
 
                     <div class="space-y-4 text-sm leading-loose">
@@ -193,10 +172,10 @@ const BookContentGenerator = {
                             <span class="font-bold font-mono text-amber-800">ص 75</span>
                         </div>
                         <div class="pl-6 text-xs text-gray-600 space-y-1.5 border-l-2 border-amber-300 my-2">
-                            <p>• القسم الأول: الأسئلة 1 - 100 مع تحليل درجاتك وتقييمها والنصائح التطويرية.</p>
+                            <p>• القسم الأول: الأسئلة 1 - 100 مع عرض درجات الإجابات.</p>
                             <p>• القسم الثاني: الأسئلة 101 - 200 مع تحليل درجاتك وتقييمها والنصائح التطويرية.</p>
                             <p>• القسم الثالث: الأسئلة 201 - 320 مع تحليل درجاتك وتقييمها والنصائح التطويرية.</p>
-                            <p>• القسم الرابع: الأسئلة الإنشائية الـ 30 مع استجاباتك وتحليلها السيكومتري والعيادي.</p>
+                            <p>• القسم الرابع: الأسئلة الإنشائية الـ 30 مع استجاباتك وعرضها لأغراض التأمل.</p>
                         </div>
                         <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
                             <span class="font-bold text-gray-950">الباب الرابع: ديناميكية العلاقات الإنسانية وفن التعلق العاطفي الآمن</span>
@@ -215,7 +194,7 @@ const BookContentGenerator = {
                             <span class="font-bold font-mono text-amber-800">ص 210</span>
                         </div>
                         <div class="flex justify-between border-b border-dotted border-gray-400 pb-2">
-                            <span class="font-bold text-gray-950">الملاحق الرسمية: التوثيق السيكومتري والمراجع الأكاديمية العالمية</span>
+                            <span class="font-bold text-gray-950">الملاحق الرسمية: مراجع للاطلاع النظري</span>
                             <span class="font-bold font-mono text-amber-800">ص 240</span>
                         </div>
                     </div>
@@ -232,7 +211,7 @@ const BookContentGenerator = {
                     <div class="space-y-6 text-sm leading-relaxed text-gray-800">
                         <h4 class="text-lg font-bold text-gray-950">1.1 هندسة الشخصية الكبرى ومفهوم التوازن الديناميكي</h4>
                         <p>
-                            أظهر تقييمك السيكومتري الشامل أنك تنتمي إلى نمط <strong>«${archType}»</strong>. إن هذا التصنيف ليس قالباً جامداً يحبسك في تصرفات محددة، بل هو خريطة تكشف تفضيلاتك العصبية والسلوكية الفطرية. إن المزيج الفريد لديك بين درجات الانضباط العالية والتعاطف الاجتماعي يجعلك شخصاً يعتمد عليه المحيطون بك في الأوقات الصعبة، حيث تمتلك القدرة على التفكير المنطقي الهادئ دون أن تفقد الدفء الإنساني.
+                            يعرض هذا الملخص عنواناً وصفياً مولّداً من إجاباتك: <strong>«${archType}»</strong>. استخدمه كبداية للتأمل، لا كتصنيف ثابت أو وصف شامل لشخصيتك. قد تختلف قراءتك لنتائجك بحسب السياق والتجربة.
                         </p>
                         
                         <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
@@ -349,7 +328,7 @@ const BookContentGenerator = {
                                         <th class="p-2.5">المحور</th>
                                         <th class="p-2.5">نص السؤال السيكومتري</th>
                                         <th class="p-2.5 text-center">الدرجة</th>
-                                        <th class="p-2.5">التقييم السيكومتري</th>
+                                        <th class="p-2.5">درجة الإجابة</th>
                                         <th class="p-2.5">نصيحة التطوير المباشرة</th>
                                     </tr>
                                 </thead>
@@ -391,11 +370,11 @@ const BookContentGenerator = {
                     <!-- القسم الثالث: الأسئلة 201 إلى 320 -->
                     <div class="space-y-4 pt-6">
                         <div class="bg-amber-100/70 p-4 rounded-xl border border-amber-300 flex justify-between items-center">
-                            <h4 class="text-base font-bold text-amber-950">القسم الثالث: الأسئلة من 201 إلى 320 (القيم العليا، الاستعداد المهني، ومقياس الصدق)</h4>
-                            <span class="text-xs font-bold bg-amber-800 text-white px-3 py-1 rounded-full">120 سؤالاً موثقاً</span>
+                            <h4 class="text-base font-bold text-amber-950">القسم الثالث: الأسئلة من 201 إلى 320 (القيم العليا، الاستعداد المهني، وأسئلة تأملية)</h4>
+                            <span class="text-xs font-bold bg-amber-800 text-white px-3 py-1 rounded-full">120 إجابة</span>
                         </div>
                         <p class="text-xs text-gray-700 leading-relaxed">
-                            <strong>التحليل الإجمالي للقسم الثالث:</strong> برزت قيم الاستقلال والإنجاز كأعلى أولوياتك التوجيهية، مع تسجيل درجات واقعية ومطابقة للصدق في مقياس (Lie Scale)، مما يمنح هذا التقرير موثوقية إحصائية تبلغ 94%.
+                            <strong>ملخص إجابات هذا القسم:</strong> تعرض الدرجات هنا وصفاً حسابياً لإجاباتك فقط، من دون معايير مقارنة أو مؤشر موثوقية معياري.
                         </p>
                         <div class="overflow-x-auto max-h-96 overflow-y-auto border border-gray-300 rounded-2xl custom-scroll">
                             <table class="w-full text-right divide-y divide-gray-200">
@@ -420,7 +399,7 @@ const BookContentGenerator = {
                     <div class="space-y-6 pt-8">
                         <div class="bg-charcoal-900 text-beige-100 p-6 rounded-2xl flex justify-between items-center shadow-lg">
                             <div>
-                                <h4 class="text-lg font-bold text-beige-50">القسم الرابع: الأسئلة الإنشائية الـ 30 والتحليل السيكومتري والعيادي</h4>
+                                <h4 class="text-lg font-bold text-beige-50">القسم الرابع: الأسئلة الإنشائية الـ 30 وأسئلة للتأمل</h4>
                                 <p class="text-xs text-beige-300 mt-1">مدخلاتك السردية الحرة مع تحليل معانيها وتوصيات التمكين النفسي</p>
                             </div>
                             <span class="text-xs font-bold bg-luxury-gold text-charcoal-900 px-3.5 py-1.5 rounded-full font-mono">30 ESSAYS</span>
@@ -444,7 +423,7 @@ const BookContentGenerator = {
                     <div class="space-y-6 text-sm leading-relaxed text-gray-800">
                         <h4 class="text-lg font-bold text-gray-950">4.1 تشريح نمط التعلق: الثنائية بين الرغبة في القرب والخوف من الاختناق</h4>
                         <p>
-                            أثبتت نتائجك السيكومترية أنك تميل إلى <strong>نمط التعلق الآمن مع لمحات من الحذر الاستقلالي</strong>. هذا يعني أنك قادر على تقديم الحب والرعاية والوفاء لشريك حياتك، لكنك تصاب بالتوتر إذا شعرت أن الطرف الآخر يطالبك بالتخلي عن مساحتك الخاصة أو هواياتك واهتماماتك الفردية.
+                            يمكن استخدام أسئلة العلاقات في هذا القسم للتأمل في احتياجاتك وحدودك في العلاقات. لا تكفي هذه الإجابات لتحديد نمط تعلق أو التنبؤ بسلوكك في علاقة بعينها.
                         </p>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

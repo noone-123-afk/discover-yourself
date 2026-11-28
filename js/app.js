@@ -1,7 +1,7 @@
 // ==========================================
 // js/app.js - Main Application Controller
 // Integrated 350 Items (320 Likert + 30 Essay Questions)
-// 200+ Page Master Book Engine & Direct PDF Downloader
+// Self-Exploration Book Engine & Direct PDF Downloader
 // ==========================================
 
 let currentLang = 'ar';
@@ -54,6 +54,10 @@ function applyLanguage(lang) {
     document.getElementById('nav-contact').innerText = t.nav.contact;
 
     // شريط الكوكيز
+    document.getElementById('clinical-disclaimer-title').innerText = t.disclaimer.title;
+    document.getElementById('clinical-disclaimer-body').innerText = t.disclaimer.body;
+    document.getElementById('footer-disclaimer').innerText = t.disclaimer.body;
+
     document.getElementById('t-cookie-title').innerText = t.cookie.title;
     document.getElementById('t-cookie-desc').innerText = t.cookie.desc;
     document.getElementById('t-cookie-accept').innerText = t.cookie.accept;
@@ -67,9 +71,9 @@ function applyLanguage(lang) {
     document.getElementById('btn-start-hero').innerText = t.hero.btnStart;
     document.getElementById('btn-resume-hero').innerText = t.hero.btnResume;
 
-    document.getElementById('stat-1-label').innerText = `${TOTAL_ASSESSMENT_ITEMS} سؤالاً ومحوراً معتمداً`;
+    document.getElementById('stat-1-label').innerText = t.hero.stat1Label;
     document.getElementById('stat-2-label').innerText = t.hero.stat2Label;
-    document.getElementById('stat-3-label').innerText = `12 مرحلة حفظ مرنة`;
+    document.getElementById('stat-3-label').innerText = t.hero.stat3Label;
 
     // بطاقة الدخول السريع
     document.getElementById('auth-title').innerText = t.auth.title;
@@ -104,7 +108,6 @@ function applyLanguage(lang) {
 
     document.getElementById('reportArchetypeBadge').innerText = t.report.archetypeBadge;
     document.getElementById('lblConfidence').innerText = t.report.confidenceLabel;
-    document.getElementById('lblLieScale').innerText = t.report.lieScaleLabel;
     document.getElementById('radarMapTitle').innerText = t.report.radarTitle;
     document.getElementById('swotMapTitle').innerText = t.report.swotTitle;
 
@@ -122,7 +125,7 @@ function applyLanguage(lang) {
     document.getElementById('dedicationHeading').innerText = t.book.dedicationTitle;
     document.getElementById('bookDedicationText').innerText = `"${t.book.dedicationBody}"`;
     document.getElementById('tocHeaderTitle').innerText = t.book.tocTitle;
-    document.getElementById('btnDownloadBook').innerText = `📥 تحميل كتابك الكامل (ملف PDF فوري - 200+ صفحة)`;
+    document.getElementById('btnDownloadBook').innerText = t.book.btnDownload;
     document.getElementById('btnCustomizeBook').innerText = t.book.btnCustomize;
 
     // محرر الكتاب
@@ -260,7 +263,7 @@ function renderQuestion(index) {
         const qInStage = (index % 30) + 1;
 
         document.getElementById('stage-badge').innerText = `${t.assessment.stagePrefix} ${currentStage} من 12 مرحلة`;
-        document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: تقييم الأبعاد السيكومترية (أسئلة الاختيار)`;
+        document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: ${t.assessment.stageDesc}`;
         
         const axisInfo = window.AXIS_NAMES[q.axis];
         const axisName = axisInfo ? (axisInfo[currentLang] || axisInfo.en) : q.axis.toUpperCase();
@@ -308,34 +311,23 @@ function renderQuestion(index) {
         };
 
         const categoryPrefixLabels = {
-            ar: 'الإطار النظري السيكومتري',
-            en: 'Psychometric Theoretical Framework',
-            fr: 'Cadre Théorique Psychométrique',
-            hi: 'मनोवैज्ञानिक सैद्धांतिक ढांचा',
-            de: 'Psychometrischer Theorierahmen'
+            ar: 'موضوع للتأمل',
+            en: 'Topic for reflection',
+            fr: 'Thème de réflexion',
+            hi: 'चिंतन का विषय',
+            de: 'Reflexionsthema'
         };
 
-        const instrumentName = eq.instrument ? (eq.instrument[currentLang] || eq.instrument.ar) : 'أداة قياس مقننة';
-        const constructText = eq.construct ? (eq.construct[currentLang] || eq.construct.ar) : '';
-        const outcomeText = eq.outcomeMetric ? (eq.outcomeMetric[currentLang] || eq.outcomeMetric.ar) : '';
+        // The project does not document these prompts as a standardized instrument.
 
         document.getElementById('stage-badge').innerText = stageBadgeLabels[currentLang] || stageBadgeLabels.ar;
         document.getElementById('stage-title').innerText = stageTitleLabels[currentLang] || stageTitleLabels.ar;
         document.getElementById('questionCategory').innerText = `${categoryPrefixLabels[currentLang] || categoryPrefixLabels.ar}: ${theoryText}`;
 
-        const instBadge = document.getElementById('essayInstrumentBadge');
-        if (instBadge) instBadge.innerText = `🔬 ${instrumentName}`;
-
-        const outBadge = document.getElementById('essayOutcomeBadge');
-        if (outBadge) {
-            outBadge.innerText = outcomeText ? `📊 ${outcomeText}` : `📊 النتيجة السيكومترية المستخرجة`;
-        }
-
-        const thDetail = document.getElementById('essayTheoryDetail');
-        if (thDetail) thDetail.innerHTML = `<span class="font-bold">📚 الإطار النظري:</span> ${theoryText}`;
-
-        const coDetail = document.getElementById('essayConstructDetail');
-        if (coDetail) coDetail.innerHTML = `<span class="font-bold text-amber-900">🎯 البعد السيكومتري المستهدف:</span> ${constructText}`;
+        ['essayInstrumentBadge', 'essayOutcomeBadge', 'essayTheoryDetail', 'essayConstructDetail'].forEach(id => {
+            const detail = document.getElementById(id);
+            if (detail) detail.hidden = true;
+        });
 
         const promptText = eq.prompt[currentLang] || eq.prompt.en || eq.prompt.ar;
         document.getElementById('questionText').innerText = promptText;
@@ -443,7 +435,7 @@ function finishAssessment() {
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
-    const { axisScores, lieAnalysis, matchedArchetype } = activeProfileResult;
+    const { axisScores, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
     const archName = matchedArchetype.typeLabel[currentLang] || matchedArchetype.typeLabel.en || matchedArchetype.typeLabel.ar;
@@ -457,10 +449,7 @@ function renderAssessmentReport() {
     const visualCoverTitle = document.getElementById('coverBookTitleVisual');
     if (visualCoverTitle) visualCoverTitle.innerText = bookTitle;
 
-    document.getElementById('confidenceScore').innerText = `${lieAnalysis.confidence}% (${t.report.confidenceHigh})`;
-    document.getElementById('lieScore').innerText = lieAnalysis.status === 'honest' 
-        ? t.report.lieScaleHonest 
-        : t.report.lieScaleDefensive;
+    document.getElementById('confidenceScore').innerText = t.report.confidenceHigh;
 
     window.PsychometricEngine.renderRadarChart('radarChart', axisScores, currentLang);
 
@@ -568,8 +557,8 @@ function downloadBookDirectPDF() {
     if (statusMsg) {
         statusMsg.classList.remove('hidden');
         statusMsg.innerText = currentLang === 'ar' 
-            ? '⏳ جاري تجميع وتوليد صفحات كتابك المخصص (أكثر من 200 صفحة) كملف PDF عالي الدقة، سيبدأ التنزيل تلقائياً في ثوانٍ...' 
-            : '⏳ Compiling your 200+ page master PDF book, download will start automatically in a few seconds...';
+            ? '⏳ جاري تجهيز ملخصك الشخصي كملف PDF، سيبدأ التنزيل تلقائياً خلال لحظات...' 
+            : '⏳ Preparing your personal summary as a PDF. The download will begin shortly...';
     }
 
     const matchedArchetype = (activeProfileResult && activeProfileResult.matchedArchetype) 
@@ -604,8 +593,8 @@ function downloadBookDirectPDF() {
         window.html2pdf().set(opt).from(stage.firstElementChild).save().then(() => {
             if (statusMsg) {
                 statusMsg.innerText = currentLang === 'ar'
-                    ? '✅ تم تنزيل كتابك الماستر (أكثر من 200 صفحة) بنجاح! تفقد مجلد التنزيلات (Downloads) في جهازك.'
-                    : '✅ Your master book (200+ pages) has been downloaded successfully! Check your Downloads folder.';
+                    ? '✅ تم تنزيل الملخص بنجاح! تفقد مجلد التنزيلات في جهازك.'
+                    : '✅ Your summary has been downloaded successfully! Check your Downloads folder.';
             }
         }).catch(err => {
             console.error('PDF generation error, switching to print fallback:', err);
