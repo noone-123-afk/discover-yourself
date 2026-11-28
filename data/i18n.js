@@ -93,24 +93,32 @@ const I18N_DATA = {
             swotT: 'المخاطر النفسية تحت الضغط (Vulnerabilities)'
         },
         book: {
-            badge: 'ملخصك الشخصي',
-            mainTitle: 'كتابك المخصص:',
+            badge: "معاينة الكتاب الشخصي",
+            mainTitle: "نبذة عن كتابك:",
             defaultTitle: 'ذاتي وأنا',
-            subtitleDesc: 'يُنظّم إجاباتك في عرض تأملي يجمع بين المؤشرات الحسابية والأسئلة المفتوحة.',
-            coverTag: 'SELF-EXPLORATION EDITION',
-            publisher: 'منصة اكتشف ذاتك للعلوم النفسية والسلوكية',
-            dedicationTitle: 'إهداء المنصة إلى روحك الجميلة',
-            dedicationBody: 'إلى الصديق العزيز، هذا الكتاب ليس مجرد أوراق تُقرأ، بل هو مرآة تحتفي بإنسانيتك العظيمة، بصدقك في مواجهة ضعفك، وبشجاعتك في السعي لتزكية نفسك. نهديك هذا العمل تقديراً لنبلك، وتذكيراً بأنك إنسان يستحق الحب والسلام والسكينة.',
-            tocTitle: 'فهرس الكتاب ورؤوس الأقلام (مقتطفات وتشويق)',
+            subtitleDesc: "استكشف موضوعات الكتاب ومقتطفاً قصيراً. النسخة الكاملة تُرسل بعد تأكيد الدفع والموافقة اليدوية.",
+            coverTag: "معاينة كتاب الاستكشاف الذاتي",
+            publisher: "كتاب استكشاف ذاتي",
+            dedicationTitle: "نبذة عن الكتاب",
+            dedicationBody: "رحلة تأملية تجمع إجاباتك في صورة منظمة، مع تمارين وأسئلة تساعدك على التفكير بخطواتك المقبلة.",
+            tocTitle: "موضوعات وفصول الكتاب",
             pagePrefix: 'ص',
-            btnDownload: '📥 تحميل الكتاب الفاخر كاملاً (PDF)',
+            btnDownload: "التواصل عبر واتساب لطلب النسخة الكاملة · 10 دولارات",
             btnCustomize: '✏️ تخصيص تفاصيل الغلاف والإهداء',
             editModalTitle: 'تخصيص غلاف وإهداء كتابك',
             editTitleLabel: 'عنوان الكتاب المفضل',
             editAuthorLabel: 'اسمك على الغلاف',
             editDedicationLabel: 'نص الإهداء المخصص',
             saveEditsBtn: 'حفظ التعديلات',
-            cancelEditsBtn: 'إلغاء'
+            cancelEditsBtn: "إلغاء",
+            previewBtn: "معاينة موضوعات الكتاب",
+            purchaseTitle: "الحصول على النسخة الكاملة",
+            purchaseDetails: "السعر: 10 دولارات أمريكية. للتنسيق عبر واتساب: ‎+962 77 079 5947.",
+            purchaseProcess: "لا تتم معالجة الدفع أو الموافقة عليه آلياً في الموقع. بعد التحقق اليدوي من الدفع، ترسل مشرفة الموقع ملف PDF الكامل عبر واتساب أو البريد الإلكتروني.",
+            whatsappCta: "ترتيب الدفع عبر واتساب",
+            emailCta: "البريد الإلكتروني لاستلام الكتاب",
+            readerTitle: "معاينة الكتاب",
+            readerSubtitle: "نبذة عن المحتوى ومقتطف قصير",
         },
         about: {
             title: 'عن منصة اكتشف ذاتك',
@@ -121,7 +129,12 @@ const I18N_DATA = {
             card2Title: 'البيانات والخصوصية',
             card2Desc: 'راجع سياسة الخصوصية لمعرفة كيفية معالجة البيانات.',
             card3Title: 'مواد للتأمل',
-            card3Desc: 'ملخصات وأسئلة تساعدك على مواصلة التفكير في إجاباتك.'
+            card3Desc: "ملخصات وأسئلة تساعدك على مواصلة التفكير في إجاباتك.",
+            supervisorTitle: "إشراف المنصة",
+            supervisorCredentials: "الدكتورة ناريمان العليمات حاصلة على بكالوريوس الإرشاد النفسي، وماجستير الإرشاد النفسي، ودرجة الدكتوراه في الإرشاد النفسي.",
+            supervisorClarification: "للتوضيح: لقب «دكتورة» هنا يشير إلى درجة الدكتوراه الأكاديمية في الإرشاد النفسي؛ الدكتورة ناريمان ليست طبيبة بشرية.",
+            supervisorContact: "للتواصل المباشر أو حجز موعد مسبق، راسلوا عبر البريد الإلكتروني:",
+            supervisorEmailLabel: "مراسلة الدكتورة ناريمان وحجز موعد",
         },
         privacy: {
             title: 'سياسة الخصوصية واستخدام البيانات',
@@ -137,12 +150,12 @@ const I18N_DATA = {
         },
         contact: {
             title: 'طريقة التواصل معنا',
-            sub: 'فريق الدعم النفسي والتقني متواجد للإجابة على استفساراتك على مدار الساعة.',
+            sub: "للتواصل المباشر مع مشرفة المنصة أو حجز موعد مسبق، استخدم البريد الإلكتروني أدناه.",
             name: 'الاسم الكامل',
             email: 'البريد الإلكتروني',
             msg: 'رسالتك أو استفسارك',
             submit: 'إرسال الرسالة',
-            offlineNotice: 'لا يرسل هذا الموقع رسائل أو يوفّر دعماً نفسياً مباشراً في هذه النسخة. لا تشارك معلومات حساسة عبر هذه الصفحة. عند الحاجة إلى رعاية، تواصل مع مختص مرخص أو جهة صحية موثوقة في منطقتك.'
+            offlineNotice: "للتواصل مع الدكتورة ناريمان العليمات أو حجز موعد، راسلوا one497303@gmail.com. يرجى حجز موعد مسبق. هي حاصلة على دكتوراه في الإرشاد النفسي وليست طبيبة بشرية."
         }
     },
 
@@ -243,24 +256,32 @@ const I18N_DATA = {
             copingGroupingNote: 'These site-created groupings are descriptive, not validated composite scores. There is no single overall coping score here; results are not diagnoses.'
         },
         book: {
-            badge: 'Your personal reflection summary',
-            mainTitle: 'Your Personalized Book:',
+            badge: "Personalized book preview",
+            mainTitle: "A preview of your book:",
             defaultTitle: 'Myself and I',
-            subtitleDesc: 'Your responses are organized into a reflective overview with simple indicators and open questions.',
-            coverTag: 'SELF-REFLECTION WORKBOOK',
-            publisher: 'Discover Yourself · Self-Reflection Workbook',
-            dedicationTitle: 'A note for the reader',
-            dedicationBody: 'May these pages help you notice your patterns with curiosity, make room for change, and recognize what already supports you. Use what is helpful and leave what is not.',
-            tocTitle: 'Table of Contents & Chapter Teasers',
+            subtitleDesc: "Explore the chapter themes and a short sample. The full book is sent after payment is confirmed and approved manually.",
+            coverTag: "SELF-EXPLORATION BOOK PREVIEW",
+            publisher: "Self-Exploration Workbook",
+            dedicationTitle: "About this book",
+            dedicationBody: "A reflective guide that organizes your responses, with exercises and questions to help you consider possible next steps.",
+            tocTitle: "Chapter themes and contents",
             pagePrefix: 'p.',
-            btnDownload: '📥 Download your reflection workbook (PDF)',
+            btnDownload: "Arrange purchase on WhatsApp · $10",
             btnCustomize: '✏️ Customize Cover & Dedication',
             editModalTitle: 'Customize Cover & Dedication',
             editTitleLabel: 'Book Title',
             editAuthorLabel: 'Your Name on Cover',
             editDedicationLabel: 'Dedication Message',
             saveEditsBtn: 'Save Adjustments',
-            cancelEditsBtn: 'Cancel'
+            cancelEditsBtn: "Cancel",
+            previewBtn: "Preview the book",
+            purchaseTitle: "Get the full book",
+            purchaseDetails: "Price: $10 USD. Arrange payment via WhatsApp at +962 77 079 5947.",
+            purchaseProcess: "This site does not process or automatically approve payments. After payment is manually verified, the site supervisor sends the full PDF via WhatsApp or email.",
+            whatsappCta: "Arrange payment on WhatsApp",
+            emailCta: "Email for book delivery",
+            readerTitle: "Book preview",
+            readerSubtitle: "Chapter themes and a short sample",
         },
         about: {
             title: 'About Discover Yourself',
@@ -271,7 +292,12 @@ const I18N_DATA = {
             card2Title: 'Data and privacy',
             card2Desc: 'See the privacy policy for information about data handling.',
             card3Title: 'Reflection materials',
-            card3Desc: 'Summaries and prompts to help you reflect on your responses.'
+            card3Desc: "Summaries and prompts to help you reflect on your responses.",
+            supervisorTitle: "Site supervisor",
+            supervisorCredentials: "Dr. Nariman Al-Olaimat holds a Bachelor’s degree and a Master’s degree in Psychological Counseling, as well as a Doctorate in Psychological Counseling.",
+            supervisorClarification: "For clarity, “Dr.” refers to her academic doctorate in Psychological Counseling. Dr. Nariman Al-Olaimat is not a medical doctor or physician.",
+            supervisorContact: "For direct contact or to schedule an appointment in advance, please email:",
+            supervisorEmailLabel: "Email Dr. Nariman to arrange an appointment",
         },
         privacy: {
             title: 'Privacy Policy & Data Usage',
@@ -287,12 +313,12 @@ const I18N_DATA = {
         },
         contact: {
             title: 'Contact Us',
-            sub: 'This static site does not provide direct support or send contact messages.',
+            sub: "For direct contact with the site supervisor or to book an appointment in advance, use the email below.",
             name: 'Full Name',
             email: 'Email Address',
             msg: 'Your Message or Inquiry',
             submit: 'Send Message',
-            offlineNotice: 'This version does not send messages or provide direct mental health support. Do not share sensitive information here. For care, contact a qualified mental health professional or trusted health service in your area.'
+            offlineNotice: "To contact Dr. Nariman Al-Olaimat or schedule an appointment, email one497303@gmail.com. Please arrange an appointment in advance. She holds a Doctorate in Psychological Counseling and is not a medical doctor or physician."
         }
     },
 
