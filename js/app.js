@@ -6,9 +6,9 @@
 
 let currentLang = 'ar';
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
-let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_attachment_exploration_v3')) || 0;
-let userAnswers = JSON.parse(localStorage.getItem('psy_answers_attachment_exploration_v3')) || {};
-let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_attachment_exploration_v3')) || {};
+let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_coping_exploration_v4')) || 0;
+let userAnswers = JSON.parse(localStorage.getItem('psy_answers_coping_exploration_v4')) || {};
+let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_coping_exploration_v4')) || {};
 let activeProfileResult = null;
 
 const TOTAL_ASSESSMENT_ITEMS = 350; // 320 Likert + 30 Essay
@@ -25,6 +25,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyLanguage(currentLang);
 });
+
+function setLikertScaleForAxis(axis) {
+    const copingLabels = {
+        ar: ['لم أفعل هذا أبداً', 'فعلته نادراً', 'فعلته أحياناً', 'فعلته كثيراً', 'فعلته كثيراً جداً'],
+        en: ['Not at all', 'Rarely', 'Sometimes', 'Often', 'Very often'],
+        fr: ['Jamais', 'Rarement', 'Parfois', 'Souvent', 'Très souvent'],
+        hi: ['बिल्कुल नहीं', 'शायद ही कभी', 'कभी-कभी', 'अक्सर', 'बहुत अक्सर'],
+        de: ['Gar nicht', 'Selten', 'Manchmal', 'Oft', 'Sehr oft']
+    };
+    const labels = axis === 'coping'
+        ? (copingLabels[currentLang] || copingLabels.ar)
+        : (window.I18N_DATA[currentLang]?.assessment?.likert || window.I18N_DATA.ar.assessment.likert).map(item => item.label);
+    labels.forEach((label,index) => {
+        const element = document.getElementById(`likert-${index+1}`);
+        if (element) element.innerText = label;
+    });
+}
 
 // تطبيق اللغة على كافة عناصر الصفحة
 function applyLanguage(lang) {
@@ -92,6 +109,8 @@ function applyLanguage(lang) {
         const el = document.getElementById(`likert-${i}`);
         if (el) el.innerText = item.label;
     }
+    const activeQuestionForScale = window.ASSESSMENT_QUESTIONS[currentQuestionIndex];
+    if (activeQuestionForScale) setLikertScaleForAxis(activeQuestionForScale.axis);
 
     // نافذة الاستئناف
     document.getElementById('resumeModalTitle').innerText = t.assessment.resumeModalTitle;
@@ -247,7 +266,7 @@ function renderQuestion(index) {
     }
 
     currentQuestionIndex = index;
-    localStorage.setItem('psy_current_q_attachment_exploration_v3', index);
+    localStorage.setItem('psy_current_q_coping_exploration_v4', index);
 
     const t = window.I18N_DATA[currentLang];
     const likertContainer = document.getElementById('likertChoicesContainer');
@@ -259,11 +278,22 @@ function renderQuestion(index) {
         essayContainer.classList.add('hidden');
 
         const q = window.ASSESSMENT_QUESTIONS[index];
+        setLikertScaleForAxis(q.axis);
         const currentStage = q.stage;
         const qInStage = (index % 30) + 1;
 
         document.getElementById('stage-badge').innerText = `${t.assessment.stagePrefix} ${currentStage} من 12 مرحلة`;
         document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: ${t.assessment.stageDesc}`;
+        if (q.axis === 'coping') {
+            const copingPrompt = {
+                ar: 'اختر موقفاً ضاغطاً واحداً حديثاً، وأجب عن جميع البنود بحسب ما فعلته للتعامل معه.',
+                en: 'Choose one recent stressful situation and answer all items based on what you did about it.',
+                fr: 'Pensez à une situation stressante récente et répondez selon ce que vous avez réellement fait.',
+                hi: 'हाल की तनावपूर्ण स्थिति को याद करें और आपने वास्तव में क्या किया, उसके आधार पर उत्तर दें।',
+                de: 'Denken Sie an eine kürzliche belastende Situation und antworten Sie danach, was Sie tatsächlich getan haben.'
+            };
+            document.getElementById('stage-title').innerText = copingPrompt[currentLang] || copingPrompt.ar;
+        }
         if (q.axis === 'attachment') {
             const relationPrompt = {
                 ar: 'أجب بحسب ما تلاحظه عادةً في علاقاتك القريبة عموماً، لا عن موقف عابر واحد.',
@@ -383,7 +413,7 @@ function handleAnswer(val) {
         stage: q.stage
     };
 
-    localStorage.setItem('psy_answers_attachment_exploration_v3', JSON.stringify(userAnswers));
+    localStorage.setItem('psy_answers_coping_exploration_v4', JSON.stringify(userAnswers));
     renderQuestion(currentQuestionIndex + 1);
 }
 
@@ -399,7 +429,7 @@ function handleEssaySubmit() {
     }
 
     userEssayAnswers[eq.id] = responseText;
-    localStorage.setItem('psy_essay_answers_attachment_exploration_v3', JSON.stringify(userEssayAnswers));
+    localStorage.setItem('psy_essay_answers_coping_exploration_v4', JSON.stringify(userEssayAnswers));
 
     renderQuestion(currentQuestionIndex + 1);
 }
@@ -446,7 +476,7 @@ function finishAssessment() {
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
-    const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, attachmentProfile, matchedArchetype } = activeProfileResult;
+    const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, attachmentProfile, copingGroupScores, copingFlexibilityPotential, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
     const archName = matchedArchetype.typeLabel[currentLang] || matchedArchetype.typeLabel.en || matchedArchetype.typeLabel.ar;
@@ -466,7 +496,7 @@ function renderAssessmentReport() {
     const facetContainer = document.getElementById('facetScoresList');
     if (facetContainer) {
         const names = window.FACET_NAMES || {};
-        facetContainer.innerHTML = Object.entries(facetScores).filter(([key]) => !key.startsWith('emotional_') && !key.startsWith('attachment_') && key !== 'others_emotion_appraisal' && key !== 'use_of_emotion' && key !== 'regulation_of_emotion').map(([key, score]) => {
+        facetContainer.innerHTML = Object.entries(facetScores).filter(([key]) => !key.startsWith('emotional_') && !key.startsWith('attachment_') && !['active_coping','planning','instrumental_support','emotional_support','venting','denial','behavioral_disengagement','self_distraction','substitute_escape','spiritual_coping','positive_reframing','humor','acceptance','self_blame'].includes(key) && key !== 'others_emotion_appraisal' && key !== 'use_of_emotion' && key !== 'regulation_of_emotion').map(([key, score]) => {
             const label = names[key] ? (names[key][currentLang] || names[key].en) : key;
             const display = score === null ? '—' : `${score.toFixed(2)} / 5`;
             const width = score === null ? 0 : Math.max(0, Math.min(100, ((score - 1) / 4) * 100));
@@ -505,6 +535,30 @@ function renderAssessmentReport() {
         const y = 30 + ((5 - attachmentProfile.anxiety) / 4) * 160;
         attachmentGraphic.innerHTML = `<rect x="30" y="30" width="120" height="80" fill="#faf7f0" stroke="#d8cbb4"/><rect x="150" y="30" width="120" height="80" fill="#f5eadf" stroke="#d8cbb4"/><rect x="30" y="110" width="120" height="80" fill="#f3f1e9" stroke="#d8cbb4"/><rect x="150" y="110" width="120" height="80" fill="#efe7dc" stroke="#d8cbb4"/><text x="90" y="72" text-anchor="middle" font-size="10">قلق أعلى، تجنب أقل</text><text x="210" y="72" text-anchor="middle" font-size="10">قلق وتجنب أعلى</text><text x="90" y="150" text-anchor="middle" font-size="10">أقل في البعدين</text><text x="210" y="150" text-anchor="middle" font-size="10">تجنب أعلى، قلق أقل</text><circle cx="${x}" cy="${y}" r="7" fill="#9a742f" stroke="#fff" stroke-width="2"/><text x="150" y="212" text-anchor="middle" font-size="10">تجنب القرب: منخفض ← → مرتفع</text><text x="10" y="112" text-anchor="middle" font-size="10" transform="rotate(-90 10 112)">قلق التعلق: مرتفع ↑</text>`;
     }
+
+    const copingList = document.getElementById('copingFacetScores');
+    const copingKeys = ['active_coping','planning','instrumental_support','emotional_support','venting','denial','behavioral_disengagement','self_distraction','substitute_escape','spiritual_coping','positive_reframing','humor','acceptance','self_blame'];
+    if (copingList) copingList.innerHTML = copingKeys.map(key => {
+        const score = facetScores[key];
+        const label = window.FACET_NAMES[key][currentLang] || window.FACET_NAMES[key].en;
+        const display = score === null ? '—' : score.toFixed(2) + ' / 5';
+        const width = score === null ? 0 : Math.max(0, Math.min(100, ((score - 1) / 4) * 100));
+        return `<div class="rounded-xl bg-white border border-beige-300 p-4"><div class="flex justify-between gap-3 text-sm"><span class="font-semibold">${label}</span><strong>${display}</strong></div><div class="mt-2 h-2 rounded bg-beige-200"><div class="h-2 rounded bg-luxury-gold" style="width:${width}%"></div></div></div>`;
+    }).join('');
+    const copingGroups = document.getElementById('copingGroupScores');
+    const copingGroupLabels = {
+        potentiallySupportive: 'استراتيجيات قد تكون مساندة',
+        situationalExpression: 'التعبير عن المشاعر',
+        potentiallyCostlyWhenOverused: 'استراتيجيات قد تزيد العبء إذا طغت'
+    };
+    if (copingGroups) copingGroups.innerHTML = Object.entries(copingGroupScores).map(([key,score]) => {
+        const width = score === null ? 0 : Math.max(0, Math.min(100, score * 20));
+        return `<div class="p-4 rounded-xl bg-beige-100"><span class="text-xs">${copingGroupLabels[key]}</span><p class="text-lg font-bold mt-1">${score === null ? '—' : score.toFixed(2) + ' / 5'}</p><div class="mt-2 h-2 rounded bg-white"><div class="h-2 rounded bg-luxury-gold" style="width:${width}%"></div></div></div>`;
+    }).join('');
+    const flexHint = document.getElementById('copingFlexibilityHint');
+    if (flexHint) flexHint.innerText = copingFlexibilityPotential
+        ? 'مؤشر أولي: ارتفع متوسط المواجهة النشطة والقبول معاً. يعرض هذا حضور خيارين في الإجابات، ولا يثبت أن المستخدم يبدّل بينهما بما يلائم السياق.'
+        : 'سيظهر مؤشر أولي إذا ارتفع متوسط المواجهة النشطة والقبول معاً. هذا التقاطع لا يقيس المرونة الكاملة أو ملاءمة الاستراتيجية للموقف.';
 
     const swot = matchedArchetype.swot;
     const strengths = swot.strengths[currentLang] || swot.strengths.en || swot.strengths.ar;
