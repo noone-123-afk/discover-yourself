@@ -20,10 +20,10 @@ const I18N_DATA = {
             contact: 'تواصل معنا'
         },
         cookie: {
-            title: 'إشعار الخصوصية وملفات تعريف الارتباط (GDPR / CCPA)',
-            desc: 'نستخدم ملفات تعريف الارتباط الوظيفية لتأمين حفظ تقدمك في الاختبار وتمكين استئنافه بأمان، وفق أرقى معايير الخصوصية الدولية.',
-            accept: 'قبول الكل',
-            reject: 'الضرورية فقط',
+            title: 'تنبيه بشأن التخزين المحلي',
+            desc: 'تُحفظ الإجابات وحقول الكتاب في متصفح هذا الجهاز لمساعدتك على المتابعة لاحقاً. لا يوجد في هذه النسخة حفظ سحابي أو تشفير مخصص. تجنب الأجهزة المشتركة، ويمكنك حذف بيانات التطبيق من صفحة الخصوصية.',
+            accept: 'فهمت',
+            reject: 'إغلاق',
             details: 'تفاصيل الخصوصية'
         },
         disclaimer: { title: 'تنويه مهني هام', body: 'صُممت هذه الأداة للاستكشاف الذاتي والتثقيف النفسي وتنمية الوعي بالذات فقط. لا تُعد نتائجها تشخيصاً سريرياً أو بديلاً عن التقييم لدى أخصائي أو طبيب نفسي مرخص. إذا كنت تمر بضائقة نفسية أو أزمة حادة، فتوجّه فوراً لطلب المساعدة المهنية المتخصصة.' },
@@ -33,11 +33,11 @@ const I18N_DATA = {
             desc: 'أداة متقدمة للاستكشاف الذاتي والتثقيف النفسي، تضم أسئلة تأملية في مجالات متعددة. تساعدك الإجابات على تنظيم أفكارك، ولا تمثل قياساً معيارياً أو تشخيصاً.',
             btnStart: 'ابدأ رحلة الاكتشاف الآن',
             btnResume: 'استئناف تقييم سابق',
-            stat1Val: '320',
+            stat1Val: '136',
             stat1Label: 'بنداً للتأمل الذاتي',
             stat2Val: '15',
             stat2Label: 'مجالاً للاستكشاف',
-            stat3Val: '11',
+            stat3Val: '5',
             stat3Label: 'مرحلة تفاعلية'
         },
         auth: {
@@ -56,7 +56,7 @@ const I18N_DATA = {
             stageDesc: 'أسئلة للتأمل في أبعاد وسلوكيات متعددة',
             btnSave: '💾 حفظ واستئناف لاحقاً',
             answeredLabel: 'سؤالاً تم الإجابة عليها',
-            totalQuestions: '320 سؤالاً',
+            totalQuestions: '136 سؤالاً',
             btnPrev: 'السابق',
             dimensionPrefix: 'مجال للاستكشاف',
             questionIndicator: (qInStage, totalInStage, overall, totalAll) => 
@@ -70,7 +70,7 @@ const I18N_DATA = {
             ],
             saveModalTitle: 'تم حفظ تقدمك بنجاح!',
             saveModalDesc: 'رمز الاسترجاع الخاص بك هو:',
-            saveModalHint: 'احتفظ بهذا الرمز؛ يمكنك استخدامه من أي جهاز للعودة لنفس النقطة.',
+            saveModalHint: 'احتفظ بهذا الرمز؛ يعمل الاستئناف في المتصفح نفسه ما دامت بياناته المحلية موجودة.',
             resumeModalTitle: 'استئناف تقييمك المحفوظ',
             resumeModalDesc: 'أدخل رمز الاسترجاع المكون من 6 أرقام للعودة لنفس السؤال والمرحلة التي توقفت عندها.',
             resumeBtn: 'استرجاع الآن',
@@ -125,13 +125,15 @@ const I18N_DATA = {
         },
         privacy: {
             title: 'سياسة الخصوصية واستخدام البيانات',
-            sub: 'متوافقة مع النظام الأوروبي العام لحماية البيانات (GDPR) وقانون خصوصية المستهلك في كاليفورنيا (CCPA)',
-            p1Title: '1. سرية نتائج التقييم',
-            p1Desc: 'كافة الإجابات والدرجات السيكومترية تُعالج لغرض حساب النتائج وتوليد الكتاب فقط، ولا يتم بيع أو مشاركة أي بيانات نفسية أو شخصية مع أي جهة إعلانية أو تجارية إطلاقاً.',
-            p2Title: '2. سياسة ملفات تعريف الارتباط (Cookies)',
-            p2Desc: 'نستخدم ملفات تعريف الارتباط الوظيفية لغرض حفظ مراحل تقدمك في الاختبار لتمكينك من استئنافه بأمان في أي وقت.',
-            p3Title: '3. حق الحذف والنسيان (Right to be Forgotten)',
-            p3Desc: 'يحق لأي مستخدم حذف حسابه وكافة إجاباته المخزنة محلياً بضغطة زر في أي وقت يرغب به.'
+            sub: 'توضح هذه الصفحة ما يخزنه هذا الموقع في متصفحك؛ ولا تدّعي اعتماداً قانونياً أو حفظاً سحابياً.',
+            p1Title: '1. أين تُحفظ البيانات؟',
+            p1Desc: 'تُحفظ إجاباتك واسمك وبريدك وحقول الكتاب في مساحة التخزين المحلي للمتصفح على هذا الجهاز. في هذه النسخة الثابتة لا يرسل التطبيق الإجابات إلى خادم لحفظها أو مشاركتها، ولا يوفّر تخزيناً سحابياً أو تشفيراً مخصصاً. لا تدخل معلومات لا ترغب في بقائها على الجهاز.',
+            p2Title: '2. الاستئناف والاحتفاظ',
+            p2Desc: 'يستخدم الموقع localStorage في المتصفح، وليس ملفات تعريف ارتباط لحفظ الإجابات. تبقى البيانات عادة بين الزيارات في المتصفح نفسه إلى أن تُحذف أو يزيلها المتصفح؛ ولا ينتقل التقدم إلى جهاز آخر. رمز الاستئناف يعمل فقط ما دامت بيانات المتصفح المحلية موجودة.',
+            p3Title: '3. حذف بيانات هذا الجهاز',
+            p3Desc: 'استخدم الزر أدناه لمسح بيانات التطبيق المخزنة محلياً في هذا المتصفح، بما فيها الإجابات والاسم والبريد وحقول الكتاب. لا يمسح ذلك ما قد يكون المتصفح أو الجهاز قد نسخه خارج تخزين الموقع.',
+            clearDataBtn: 'مسح بيانات هذا الجهاز',
+            clearConfirm: 'هل تريد مسح كل بيانات هذا الموقع المحفوظة في هذا المتصفح؟ لا يمكن التراجع عن ذلك.'
         },
         contact: {
             title: 'طريقة التواصل معنا',
@@ -140,7 +142,7 @@ const I18N_DATA = {
             email: 'البريد الإلكتروني',
             msg: 'رسالتك أو استفسارك',
             submit: 'إرسال الرسالة',
-            successAlert: 'شكراً لتواصلك معنا! استلمنا رسالتك وسيرد فريق الدعم النفسي والتقني عليك خلال 24 ساعة.'
+            offlineNotice: 'لا يرسل هذا الموقع رسائل أو يوفّر دعماً نفسياً مباشراً في هذه النسخة. لا تشارك معلومات حساسة عبر هذه الصفحة. عند الحاجة إلى رعاية، تواصل مع مختص مرخص أو جهة صحية موثوقة في منطقتك.'
         }
     },
 
@@ -159,10 +161,10 @@ const I18N_DATA = {
             contact: 'Contact Us'
         },
         cookie: {
-            title: 'Privacy & Cookie Notice (GDPR / CCPA)',
-            desc: 'We use functional cookies to securely store your test progress and ensure a smooth experience in accordance with global privacy regulations.',
-            accept: 'Accept All',
-            reject: 'Essential Only',
+            title: 'Local storage notice',
+            desc: 'Responses and workbook entries are stored in this browser on this device so you can continue later. This version has no cloud storage or dedicated encryption. Avoid shared devices; use the privacy page to clear locally stored app data.',
+            accept: 'Understood',
+            reject: 'Close',
             details: 'Privacy Details'
         },
         disclaimer: { title: 'Important professional notice', body: 'This tool is designed for self-exploration, psychoeducation, and self-awareness only. Its results are not a clinical diagnosis or a substitute for assessment by a licensed mental health professional. If you are in acute distress or crisis, seek professional help promptly.' },
@@ -172,11 +174,11 @@ const I18N_DATA = {
             desc: 'An advanced tool for self-exploration and psychoeducation, with reflective questions across several areas. Your responses can help organize your thoughts; they are not a standardized measure or diagnosis.',
             btnStart: 'Start Assessment Now',
             btnResume: 'Resume Saved Test',
-            stat1Val: '320',
+            stat1Val: '136',
             stat1Label: 'items for reflection',
             stat2Val: '15',
             stat2Label: 'areas to explore',
-            stat3Val: '11',
+            stat3Val: '5',
             stat3Label: 'interactive stages'
         },
         auth: {
@@ -191,11 +193,11 @@ const I18N_DATA = {
         },
         assessment: {
             stagePrefix: 'Stage',
-            ofStages: 'of 11 Stages',
+            ofStages: 'of 5 stages',
             stageDesc: 'Reflective prompts about varied traits and behaviors',
             btnSave: '💾 Save & Resume Later',
             answeredLabel: 'Questions Answered',
-            totalQuestions: '320 Items',
+            totalQuestions: '136 items',
             btnPrev: 'Previous',
             dimensionPrefix: 'Area for reflection',
             questionIndicator: (qInStage, totalInStage, overall, totalAll) => 
@@ -209,7 +211,7 @@ const I18N_DATA = {
             ],
             saveModalTitle: 'Progress Saved Successfully!',
             saveModalDesc: 'Your unique 6-digit recovery code is:',
-            saveModalHint: 'Keep this code; you can resume from any browser or device anytime.',
+            saveModalHint: 'Keep this code; it works in the same browser while its local data remains.',
             resumeModalTitle: 'Resume Your Saved Assessment',
             resumeModalDesc: 'Enter your 6-digit recovery code to pick up right where you left off.',
             resumeBtn: 'Resume Now',
@@ -264,13 +266,15 @@ const I18N_DATA = {
         },
         privacy: {
             title: 'Privacy Policy & Data Usage',
-            sub: 'Fully compliant with EU GDPR and California CCPA regulations.',
-            p1Title: '1. Strict Confidentiality',
-            p1Desc: 'All scores and responses are processed solely to compute your profile and generate your custom book. Never sold or shared.',
-            p2Title: '2. Cookie Usage',
-            p2Desc: 'Functional cookies are used solely to store session progress and enable multi-device resumption.',
-            p3Title: '3. Right to be Forgotten',
-            p3Desc: 'Users retain the absolute right to purge all stored local data and profiles with a single click.'
+            sub: 'This page explains what the site stores in your browser; it does not claim legal certification or cloud storage.',
+            p1Title: '1. Where data is stored',
+            p1Desc: 'Your responses, name, email, and workbook entries are stored in this device’s browser local storage. This static version does not send assessment responses to an app server for storage or sharing, and it has no cloud storage or dedicated encryption. Do not enter information you do not want kept on this device.',
+            p2Title: '2. Resuming and retention',
+            p2Desc: 'The site uses browser localStorage, not cookies, to save responses. Data usually persists between visits in the same browser until cleared or removed by the browser; progress does not move to another device. The recovery code works only while this browser data remains.',
+            p3Title: '3. Clear data on this device',
+            p3Desc: 'Use the button below to clear this app’s data stored in this browser, including responses, name, email, and workbook entries. This does not remove copies the browser or device may have made outside the site storage.',
+            clearDataBtn: 'Clear data on this device',
+            clearConfirm: 'Clear all data saved by this site in this browser? This cannot be undone.'
         },
         contact: {
             title: 'Contact Us',
@@ -279,7 +283,7 @@ const I18N_DATA = {
             email: 'Email Address',
             msg: 'Your Message or Inquiry',
             submit: 'Send Message',
-            successAlert: 'Thank you for contacting us! Our team will respond to your message within 24 hours.'
+            offlineNotice: 'This version does not send messages or provide direct mental health support. Do not share sensitive information here. For care, contact a licensed professional or trusted health service in your area.'
         }
     },
 
@@ -288,7 +292,7 @@ const I18N_DATA = {
         pageTitle: 'Découvrez-vous | Exploration de soi',
         brandLetter: 'D',
         appName: 'Découvrez-vous',
-        appSubtitle: 'Outil d'exploration de soi et de psychoéducation',
+        appSubtitle: 'Outil d’exploration de soi et de psychoéducation',
         footerRights: 'Tous droits réservés © 2026',
         nav: {
             home: 'Accueil',
@@ -298,24 +302,24 @@ const I18N_DATA = {
             contact: 'Contact'
         },
         cookie: {
-            title: 'Avis de Confidentialité et Cookies (RGPD / CCPA)',
-            desc: 'Nous utilisons des cookies fonctionnels pour sauvegarder en toute sécurité votre progression conformément aux normes internationales.',
+            title: 'Avis sur le stockage local',
+            desc: 'Les réponses et notes du livre sont enregistrées dans ce navigateur sur cet appareil pour permettre une reprise ultérieure. Cette version ne propose ni stockage cloud ni chiffrement dédié. Évitez les appareils partagés; la page de confidentialité permet d’effacer les données locales.',
             accept: 'Tout Accepter',
             reject: 'Essentiels Uniquement',
             details: 'Détails'
         },
-        disclaimer: { title: 'Avis professionnel important', body: 'Cet outil est destiné uniquement à l'exploration de soi, à la psychoéducation et au développement de la connaissance de soi. Ses résultats ne constituent pas un diagnostic clinique et ne remplacent pas une évaluation par un professionnel de santé mentale agréé. En cas de détresse aiguë ou de crise, demandez rapidement une aide professionnelle.' },
+        disclaimer: { title: 'Avis professionnel important', body: 'Cet outil est destiné uniquement à l’exploration de soi, à la psychoéducation et au développement de la connaissance de soi. Ses résultats ne constituent pas un diagnostic clinique et ne remplacent pas une évaluation par un professionnel de santé mentale agréé. En cas de détresse aiguë ou de crise, demandez rapidement une aide professionnelle.' },
         hero: {
             badge: 'Outil d\'exploration de soi et de psychoéducation',
             title: 'Un Voyage Scientifique Profond vers <span class="text-luxury-gold underline decoration-beige-300 underline-offset-8">Votre Vraie Nature</span>',
-            desc: 'Un outil avancé d'exploration de soi et de psychoéducation, avec des questions de réflexion sur plusieurs domaines. Vos réponses peuvent aider à organiser vos idées ; elles ne constituent ni une mesure standardisée ni un diagnostic.',
+            desc: 'Un outil avancé d’exploration de soi et de psychoéducation, avec des questions de réflexion sur plusieurs domaines. Vos réponses peuvent aider à organiser vos idées ; elles ne constituent ni une mesure standardisée ni un diagnostic.',
             btnStart: 'Commencer le Voyage',
             btnResume: 'Reprendre le Test',
-            stat1Val: '320',
+            stat1Val: '136',
             stat1Label: 'questions de réflexion',
             stat2Val: '15',
             stat2Label: 'domaines à explorer',
-            stat3Val: '11',
+            stat3Val: '5',
             stat3Label: 'étapes interactives'
         },
         auth: {
@@ -326,15 +330,15 @@ const I18N_DATA = {
             emailLabel: 'Adresse E-mail',
             emailPlaceholder: 'nom@exemple.com',
             btnSubmit: 'Commencer l\'exploration de soi',
-            agreeText: 'En continuant, vous reconnaissez que cet outil sert uniquement à l'exploration et à l'information, et ne constitue ni un diagnostic ni un substitut aux soins professionnels.'
+            agreeText: 'En continuant, vous reconnaissez que cet outil sert uniquement à l’exploration et à l’information, et ne constitue ni un diagnostic ni un substitut aux soins professionnels.'
         },
         assessment: {
             stagePrefix: 'Étape',
-            ofStages: 'sur 11 Étapes',
+            ofStages: 'sur 5 étapes',
             stageDesc: 'Questions de réflexion sur divers traits et comportements',
             btnSave: '💾 Sauvegarder & Reprendre',
             answeredLabel: 'Questions Répondues',
-            totalQuestions: '320 Questions',
+            totalQuestions: '136 questions',
             btnPrev: 'Précédent',
             dimensionPrefix: 'Domaine de réflexion',
             questionIndicator: (qInStage, totalInStage, overall, totalAll) => 
@@ -348,7 +352,7 @@ const I18N_DATA = {
             ],
             saveModalTitle: 'Progression Sauvegardée !',
             saveModalDesc: 'Votre code de récupération à 6 chiffres est :',
-            saveModalHint: 'Conservez ce code pour reprendre le test à tout moment.',
+            saveModalHint: 'Conservez ce code; il fonctionne dans le même navigateur tant que les données locales existent.',
             resumeModalTitle: 'Reprendre Votre Test',
             resumeModalDesc: 'Entrez votre code à 6 chiffres pour reprendre là où vous vous êtes arrêté.',
             resumeBtn: 'Reprendre',
@@ -392,7 +396,7 @@ const I18N_DATA = {
         },
         about: {
             title: 'À Propos de Découvrez-vous',
-            sub: 'Un outil de réflexion, d'exploration de soi et de psychoéducation.',
+            sub: 'Un outil de réflexion, d’exploration de soi et de psychoéducation.',
             p1: 'Certaines métadonnées des questions citent des cadres ou instruments connus, notamment le Big Five et l\'ECR-R. Le dépôt ne précise toutefois aucune version et ne documente ni l\'adaptation des items, ni leur traduction ou validation pour cet outil. Ces noms sont donc mentionnés uniquement comme contexte théorique ; la plateforme ne prétend pas administrer une version standardisée ni avoir établi sa fidélité ou sa validité.',
             card1Title: 'À propos de l\'outil',
             card1Desc: 'Des questions de réflexion, pas une échelle standardisée et validée.',
@@ -403,13 +407,15 @@ const I18N_DATA = {
         },
         privacy: {
             title: 'Politique de Confidentialité',
-            sub: 'Conforme au RGPD européen et au CCPA californien.',
-            p1Title: '1. Confidentialité Stricte',
-            p1Desc: 'Les réponses servent uniquement à générer votre bilan et livre.',
-            p2Title: '2. Cookies',
-            p2Desc: 'Utilisés pour la sauvegarde de votre session.',
-            p3Title: '3. Droit à l’Oubli',
-            p3Desc: 'Suppression totale des données locales en un clic.'
+            sub: 'Cette page décrit les données stockées dans le navigateur et ne revendique aucune certification juridique ni sauvegarde cloud.',
+            p1Title: '1. Stockage des données',
+            p1Desc: 'Vos réponses, nom, adresse e-mail et notes du livre sont stockés dans le localStorage du navigateur sur cet appareil. Cette version statique n’envoie pas les réponses à un serveur de l’application et ne propose ni cloud ni chiffrement dédié. N’inscrivez pas d’informations que vous ne souhaitez pas conserver sur cet appareil.',
+            p2Title: '2. Reprise et conservation',
+            p2Desc: 'Le site utilise le localStorage du navigateur, et non des cookies, pour enregistrer les réponses. Les données persistent généralement dans le même navigateur jusqu’à leur suppression; elles ne sont pas transférées vers un autre appareil. Le code de reprise fonctionne tant que les données locales existent.',
+            p3Title: '3. Effacer les données de cet appareil',
+            p3Desc: 'Le bouton ci-dessous efface les données de cette application stockées dans ce navigateur, y compris réponses, nom, e-mail et notes du livre. Il ne supprime pas d’éventuelles copies du navigateur ou de l’appareil hors du stockage du site.',
+            clearDataBtn: 'Effacer les données de cet appareil',
+            clearConfirm: 'Effacer toutes les données de ce site dans ce navigateur ? Cette action est irréversible.'
         },
         contact: {
             title: 'Contactez-nous',
@@ -418,7 +424,7 @@ const I18N_DATA = {
             email: 'Adresse E-mail',
             msg: 'Votre Message',
             submit: 'Envoyer',
-            successAlert: 'Merci de nous avoir contactés ! Notre équipe vous répondra dans les 24 heures.'
+            offlineNotice: 'Cette version ne transmet pas de messages et ne fournit pas de soutien psychologique direct. Ne partagez pas d’informations sensibles ici. Pour un accompagnement, contactez un professionnel agréé ou un service de santé fiable de votre région.'
         }
     },
 
@@ -437,8 +443,8 @@ const I18N_DATA = {
             contact: 'संपर्क करें'
         },
         cookie: {
-            title: 'गोपनीयता और कुकी सूचना (GDPR / CCPA)',
-            desc: 'हम आपकी परीक्षण प्रगति को सुरक्षित रूप से सहेजने और सहज अनुभव के लिए कुकीज़ का उपयोग करते हैं।',
+            title: 'स्थानीय संग्रहण सूचना',
+            desc: 'उत्तर और पुस्तक की प्रविष्टियाँ बाद में जारी रखने के लिए इस डिवाइस के ब्राउज़र में सहेजी जाती हैं। इस संस्करण में क्लाउड संग्रहण या अलग एन्क्रिप्शन नहीं है। साझा डिवाइस से बचें; गोपनीयता पृष्ठ से स्थानीय ऐप डेटा हटाया जा सकता है।',
             accept: 'सभी स्वीकारें',
             reject: 'केवल आवश्यक',
             details: 'विवरण'
@@ -450,11 +456,11 @@ const I18N_DATA = {
             desc: 'आत्म-अन्वेषण और मनोशिक्षा के लिए एक उन्नत उपकरण, जिसमें कई क्षेत्रों पर चिंतनशील प्रश्न हैं। आपके उत्तर विचारों को व्यवस्थित करने में मदद कर सकते हैं; वे मानकीकृत माप या निदान नहीं हैं।',
             btnStart: 'अभी शुरू करें',
             btnResume: 'सहेजा गया परीक्षण जारी रखें',
-            stat1Val: '320',
+            stat1Val: '136',
             stat1Label: 'आत्म-चिंतन प्रश्न',
             stat2Val: '15',
             stat2Label: 'अन्वेषण के क्षेत्र',
-            stat3Val: '11',
+            stat3Val: '5',
             stat3Label: 'इंटरैक्टिव चरण'
         },
         auth: {
@@ -473,7 +479,7 @@ const I18N_DATA = {
             stageDesc: 'विभिन्न गुणों और व्यवहारों पर चिंतनशील प्रश्न',
             btnSave: '💾 सहेजें और बाद में जारी रखें',
             answeredLabel: 'उत्तर दिए गए प्रश्न',
-            totalQuestions: '320 प्रश्न',
+            totalQuestions: '136 प्रश्न',
             btnPrev: 'पिछला',
             dimensionPrefix: 'चिंतन का क्षेत्र',
             questionIndicator: (qInStage, totalInStage, overall, totalAll) => 
@@ -487,7 +493,7 @@ const I18N_DATA = {
             ],
             saveModalTitle: 'प्रगति सफलतापूर्वक सहेजी गई!',
             saveModalDesc: 'आपका 6-अंकीय पुनर्प्राप्ति कोड है:',
-            saveModalHint: 'इस कोड को सुरक्षित रखें; आप कभी भी परीक्षण फिर से शुरू कर सकते हैं।',
+            saveModalHint: 'इस कोड को रखें; यह उसी ब्राउज़र में स्थानीय डेटा रहने तक काम करता है।',
             resumeModalTitle: 'सहेजा गया परीक्षण फिर से शुरू करें',
             resumeModalDesc: 'अपना 6-अंकीय कोड दर्ज करें।',
             resumeBtn: 'पुनः आरंभ करें',
@@ -542,13 +548,15 @@ const I18N_DATA = {
         },
         privacy: {
             title: 'गोपनीयता नीति',
-            sub: 'GDPR और CCPA के अनुरूप।',
-            p1Title: '1. डेटा गोपनीयता',
-            p1Desc: 'प्रतिक्रियाओं का उपयोग केवल विश्लेषण और पुस्तक के लिए किया जाता है।',
-            p2Title: '2. कुकीज़',
-            p2Desc: 'सत्र सहेजने के लिए उपयोग की जाती हैं।',
-            p3Title: '3. डेटा हटाने का अधिकार',
-            p3Desc: 'एक क्लिक में डेटा हटाने की सुविधा।'
+            sub: 'यह पृष्ठ बताता है कि साइट ब्राउज़र में क्या सहेजती है; यह कानूनी प्रमाणन या क्लाउड संग्रहण का दावा नहीं करता।',
+            p1Title: '1. डेटा कहाँ सहेजा जाता है',
+            p1Desc: 'आपके उत्तर, नाम, ईमेल और पुस्तक नोट्स इस डिवाइस के ब्राउज़र localStorage में सहेजे जाते हैं। यह स्थिर संस्करण उत्तरों को ऐप सर्वर पर संग्रहण या साझा करने के लिए नहीं भेजता, और इसमें क्लाउड संग्रहण या अलग एन्क्रिप्शन नहीं है। ऐसी जानकारी दर्ज न करें जिसे आप डिवाइस पर सहेजना नहीं चाहते।',
+            p2Title: '2. पुनः आरंभ और अवधि',
+            p2Desc: 'उत्तर सहेजने के लिए साइट ब्राउज़र localStorage का उपयोग करती है, कुकीज़ का नहीं। डेटा आमतौर पर उसी ब्राउज़र में बना रहता है जब तक उसे हटाया न जाए; यह दूसरे डिवाइस पर नहीं जाता। पुनः आरंभ कोड तभी काम करता है जब स्थानीय डेटा मौजूद हो।',
+            p3Title: '3. इस डिवाइस का डेटा हटाएँ',
+            p3Desc: 'नीचे दिया बटन इस ब्राउज़र में ऐप द्वारा सहेजे गए उत्तर, नाम, ईमेल और पुस्तक नोट्स हटाता है। यह साइट संग्रहण के बाहर ब्राउज़र या डिवाइस की प्रतियों को नहीं हटाता।',
+            clearDataBtn: 'इस डिवाइस का डेटा हटाएँ',
+            clearConfirm: 'इस ब्राउज़र में इस साइट का सारा डेटा हटाएँ? इसे वापस नहीं किया जा सकता।'
         },
         contact: {
             title: 'संपर्क करें',
@@ -557,7 +565,7 @@ const I18N_DATA = {
             email: 'ईमेल पता',
             msg: 'आपका संदेश',
             submit: 'संदेश भेजें',
-            successAlert: 'हमसे संपर्क करने के लिए धन्यवाद! हमारी टीम 24 घंटों के भीतर जवाब देगी।'
+            offlineNotice: 'यह संस्करण संदेश नहीं भेजता और सीधे मानसिक स्वास्थ्य सहायता उपलब्ध नहीं कराता। यहाँ संवेदनशील जानकारी साझा न करें। सहायता के लिए अपने क्षेत्र के लाइसेंस प्राप्त विशेषज्ञ या विश्वसनीय स्वास्थ्य सेवा से संपर्क करें।'
         }
     },
 
@@ -576,8 +584,8 @@ const I18N_DATA = {
             contact: 'Kontakt'
         },
         cookie: {
-            title: 'Datenschutz- & Cookie-Hinweis (DSGVO / CCPA)',
-            desc: 'Wir verwenden funktionale Cookies, um Ihren Testfortschritt sicher zu speichern und ein optimales Erlebnis gemäß den Datenschutzstandards zu gewährleisten.',
+            title: 'Hinweis zur lokalen Speicherung',
+            desc: 'Antworten und Notizen werden in diesem Browser auf diesem Gerät gespeichert, damit Sie später fortfahren können. Diese Version bietet weder Cloud-Speicherung noch eine eigene Verschlüsselung. Vermeiden Sie gemeinsam genutzte Geräte; gespeicherte App-Daten können Sie auf der Datenschutzseite löschen.',
             accept: 'Alle Akzeptieren',
             reject: 'Nur Notwendige',
             details: 'Details'
@@ -589,11 +597,11 @@ const I18N_DATA = {
             desc: 'Ein erweitertes Angebot zur Selbsterkundung und Psychoedukation mit Reflexionsfragen zu verschiedenen Themen. Ihre Antworten können helfen, Gedanken zu ordnen; sie sind weder ein standardisiertes Messverfahren noch eine Diagnose.',
             btnStart: 'Reise Jetzt Beginnen',
             btnResume: 'Test Fortsetzen',
-            stat1Val: '320',
+            stat1Val: '136',
             stat1Label: 'Fragen zur Reflexion',
             stat2Val: '15',
             stat2Label: 'Themen zur Erkundung',
-            stat3Val: '11',
+            stat3Val: '5',
             stat3Label: 'interaktive Abschnitte'
         },
         auth: {
@@ -608,11 +616,11 @@ const I18N_DATA = {
         },
         assessment: {
             stagePrefix: 'Stufe',
-            ofStages: 'von 11 Stufen',
+            ofStages: 'von 5 Stufen',
             stageDesc: 'Reflexionsfragen zu verschiedenen Eigenschaften und Verhaltensweisen',
             btnSave: '💾 Speichern & Später Fortsetzen',
             answeredLabel: 'Beantwortete Fragen',
-            totalQuestions: '320 Fragen',
+            totalQuestions: '136 Fragen',
             btnPrev: 'Zurück',
             dimensionPrefix: 'Thema zur Reflexion',
             questionIndicator: (qInStage, totalInStage, overall, totalAll) => 
@@ -626,7 +634,7 @@ const I18N_DATA = {
             ],
             saveModalTitle: 'Fortschritt Erfolgreich Gespeichert!',
             saveModalDesc: 'Ihr persönlicher 6-stelliger Wiederherstellungscode lautet:',
-            saveModalHint: 'Bewahren Sie diesen Code auf; Sie können jederzeit von jedem Gerät fortfahren.',
+            saveModalHint: 'Bewahren Sie diesen Code auf; er funktioniert im selben Browser, solange die lokalen Daten vorhanden sind.',
             resumeModalTitle: 'Gespeicherten Test Fortsetzen',
             resumeModalDesc: 'Geben Sie Ihren 6-stelligen Wiederherstellungscode ein.',
             resumeBtn: 'Jetzt Fortsetzen',
@@ -681,13 +689,15 @@ const I18N_DATA = {
         },
         privacy: {
             title: 'Datenschutzerklärung',
-            sub: 'Vollständig konform mit DSGVO und CCPA.',
-            p1Title: '1. Strikte Vertraulichkeit',
-            p1Desc: 'Daten dienen ausschließlich der Testerstellung und Buchgenerierung.',
-            p2Title: '2. Cookies',
-            p2Desc: 'Nur für funktionale Sitzungsspeicherung genutzt.',
-            p3Title: '3. Recht auf Vergessenwerden',
-            p3Desc: 'Vollständiges Löschen gespeicherter Daten mit einem Klick.'
+            sub: 'Diese Seite beschreibt die Speicherung im Browser und behauptet weder eine rechtliche Zertifizierung noch Cloud-Speicherung.',
+            p1Title: '1. Speicherort der Daten',
+            p1Desc: 'Antworten, Name, E-Mail-Adresse und Bucheinträge werden im lokalen Browserspeicher dieses Geräts abgelegt. Diese statische Version sendet Antworten nicht zur Speicherung oder Weitergabe an einen App-Server und bietet weder Cloud-Speicherung noch eigene Verschlüsselung. Geben Sie keine Informationen ein, die Sie nicht auf diesem Gerät speichern möchten.',
+            p2Title: '2. Fortsetzen und Aufbewahrung',
+            p2Desc: 'Die Website verwendet localStorage des Browsers, keine Cookies, um Antworten zu speichern. Die Daten bleiben normalerweise im selben Browser erhalten, bis sie gelöscht werden; sie werden nicht auf ein anderes Gerät übertragen. Der Wiederherstellungscode funktioniert nur, solange die lokalen Daten vorhanden sind.',
+            p3Title: '3. Daten auf diesem Gerät löschen',
+            p3Desc: 'Mit der folgenden Schaltfläche löschen Sie die von dieser App im Browser gespeicherten Antworten, Namen, E-Mail-Adressen und Bucheinträge. Außerhalb des Website-Speichers vorhandene Browser- oder Gerätekopien werden dadurch nicht entfernt.',
+            clearDataBtn: 'Daten auf diesem Gerät löschen',
+            clearConfirm: 'Alle von dieser Website in diesem Browser gespeicherten Daten löschen? Dies kann nicht rückgängig gemacht werden.'
         },
         contact: {
             title: 'Kontaktieren Sie Uns',
@@ -696,7 +706,7 @@ const I18N_DATA = {
             email: 'E-Mail-Adresse',
             msg: 'Ihre Nachricht',
             submit: 'Nachricht Senden',
-            successAlert: 'Vielen Dank für Ihre Kontaktaufnahme! Unser Team wird innerhalb von 24 Stunden antworten.'
+            offlineNotice: 'Diese Version versendet keine Nachrichten und bietet keine direkte psychische Unterstützung. Teilen Sie hier keine sensiblen Daten. Wenden Sie sich bei Bedarf an eine zugelassene Fachkraft oder einen vertrauenswürdigen Gesundheitsdienst vor Ort.'
         }
     }
 };
