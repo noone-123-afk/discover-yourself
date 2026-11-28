@@ -8,8 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- html2pdf.js Bundle for direct client-side PDF file downloading -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
     <!-- Google Fonts: Cairo, Amiri, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,10 +408,10 @@
                 </div>
             </div>
 
-            <!-- ==================== استوديو تخصيص وتنزيل الكتاب الفاخر (ذاتي وأنا) ==================== -->
+            <!-- ==================== استوديو معاينة الكتاب وطلب النسخة الكاملة ==================== -->
             <div id="bookStudioSection" class="luxury-card p-8 sm:p-12 rounded-3xl border-2 border-luxury-gold/40 relative">
                 <div class="max-w-3xl mx-auto text-center space-y-4 mb-10">
-                    <span class="text-xs font-bold text-luxury-gold uppercase tracking-widest" id="bookEditionBadge">إصدارك الأدبي والعلمي الخاص (أكثر من 200 صفحة)</span>
+                    <span class="text-xs font-bold text-luxury-gold uppercase tracking-widest" id="bookEditionBadge">معاينة الكتاب الشخصي</span>
                     <h3 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900">
                         <span id="bookMainHeadingPrefix">كتابك المخصص:</span> <span class="serif-font text-luxury-gold" id="coverBookTitle">ذاتي وأنا</span>
                     </h3>
@@ -438,7 +437,7 @@
                         </div>
                     </div>
 
-                    <!-- محتوى الكتاب والفهرس ورؤوس الأقلام المشوقة وأزرار القراءة والتحميل الفوري -->
+                    <!-- معاينة الكتاب ومعلومات الطلب -->
                     <div class="lg:col-span-7 space-y-6">
                         
                         <!-- الإهداء الإنساني الخاص من المنصة -->
@@ -461,16 +460,16 @@
                             </div>
                         </div>
 
-                        <!-- أزرار الإجراء: فتح قارئ الكتاب الفوري + تنزيل ملف PDF الحقيقي المباشر -->
+                        <!-- أزرار المعاينة والتواصل لطلب النسخة الكاملة -->
                         <div class="pt-2 flex flex-wrap gap-3">
-                            <!-- زر تنزيل PDF الفوري المباشر لجهاز المستخدم -->
-                            <button onclick="downloadBookDirectPDF()" class="bg-charcoal-900 text-beige-50 font-bold px-7 py-3.5 rounded-2xl hover:bg-black transition flex items-center gap-2 text-sm shadow-xl" id="btnDownloadBook">
-                                <span>📥 تحميل كتابك الكامل (ملف PDF فوري)</span>
+                            <!-- طلب النسخة الكاملة بعد ترتيب الدفع والموافقة اليدوية -->
+                            <button onclick="requestFullBook()" class="bg-charcoal-900 text-beige-50 font-bold px-7 py-3.5 rounded-2xl hover:bg-black transition flex items-center gap-2 text-sm shadow-xl" id="btnDownloadBook">
+                                <span>💬 التواصل عبر واتساب لطلب النسخة الكاملة · 10 دولارات</span>
                             </button>
 
-                            <!-- زر قراءة واستعراض الكتاب كاملاً داخل المتصفح -->
-                            <button onclick="openBookReader()" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition flex items-center gap-2 text-sm shadow-md">
-                                <span>📖 فتح وتصفح الكتاب كاملاً</span>
+                            <!-- معاينة موضوعات الكتاب ومقتطف قصير -->
+                            <button onclick="openBookReader()" id="btnPreviewBook" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition flex items-center gap-2 text-sm shadow-md">
+                                <span>📖 معاينة موضوعات الكتاب</span>
                             </button>
 
                             <!-- زر التخصيص -->
@@ -479,6 +478,13 @@
                             </button>
                         </div>
 
+<div class="mt-6 p-5 rounded-2xl border-2 border-luxury-gold/50 bg-beige-100 space-y-3" id="bookPurchasePanel">
+                            <h5 class="font-bold text-charcoal-900" id="bookPurchaseTitle">الحصول على النسخة الكاملة</h5>
+                            <p class="text-sm" id="bookPurchaseDetails">السعر: 10 دولارات أمريكية. تواصل عبر واتساب لاختيار طريقة الدفع المناسبة.</p>
+                            <a id="btnBookPurchaseWhatsapp" href="https://wa.me/962770795947" target="_blank" rel="noopener noreferrer" class="inline-block bg-charcoal-900 text-beige-50 font-bold px-5 py-3 rounded-xl text-sm">ترتيب الدفع عبر واتساب</a>
+                            <p class="text-sm"><span id="bookPurchaseProcess">بعد التحقق اليدوي من الدفع، ترسل مشرفة الموقع ملف PDF الكامل.</span></p>
+                            <a id="btnBookPurchaseEmail" href="mailto:one497303@gmail.com" class="text-sm underline">البريد الإلكتروني لاستلام الكتاب: one497303@gmail.com</a>
+                        </div>
                         <p id="downloadStatusMsg" class="text-xs text-emerald-700 font-bold hidden"></p>
                     </div>
                 </div>
@@ -514,6 +520,13 @@
                         <p class="text-[11px] text-charcoal-800/70 mt-1" id="about-c3-d">ملخصات وأسئلة تأملية تساعدك على مواصلة التفكير في إجاباتك.</p>
                     </div>
                 </div>
+                <section class="mt-6 p-6 rounded-2xl bg-beige-100 border border-beige-300 space-y-3" aria-labelledby="supervisorTitle">
+                    <h5 id="supervisorTitle" class="font-bold text-charcoal-900">إشراف المنصة</h5>
+                    <p id="supervisorCredentials" class="text-sm leading-relaxed">الدكتورة ناريمان العليمات حاصلة على بكالوريوس الإرشاد النفسي، وماجستير الإرشاد النفسي، ودرجة الدكتوراه في الإرشاد النفسي.</p>
+                    <p id="supervisorClarification" class="text-sm leading-relaxed font-semibold">لقب دكتورة هنا يشير إلى الدكتوراه الأكاديمية في الإرشاد النفسي، وليست طبيبة بشرية.</p>
+                    <p id="supervisorContact" class="text-sm">للتواصل المباشر أو حجز موعد مسبق، راسلوا عبر البريد الإلكتروني:</p>
+                    <a id="supervisorEmailLink" href="mailto:one497303@gmail.com?subject=Appointment%20request%20for%20Dr.%20Nariman%20Al-Olaimat" class="inline-block font-bold underline text-amber-900">مراسلة الدكتورة ناريمان وحجز موعد</a>
+                </section>
             </div>
         </section>
 
@@ -547,7 +560,10 @@
                 <p class="text-xs text-charcoal-800/70" id="contact-sub">فريق الدعم النفسي والتقني متواجد للإجابة على استفساراتك على مدار الساعة.</p>
             </div>
             <div class="luxury-card p-8 rounded-3xl">
-                <div id="contactOfflineNotice" class="rounded-2xl border border-beige-300 bg-beige-100 p-6 text-sm leading-7">لا يرسل هذا الموقع رسائل في هذه النسخة. لا تشارك معلومات حساسة هنا؛ وعند الحاجة إلى الرعاية تواصل مع مختص مرخص أو جهة صحية موثوقة في منطقتك.</div>
+                <div class="rounded-2xl border border-beige-300 bg-beige-100 p-6 text-sm leading-7 space-y-3">
+                    <p id="contactOfflineNotice">للتواصل مع الدكتورة ناريمان العليمات أو حجز موعد، راسلوا البريد الإلكتروني أدناه. يرجى حجز موعد مسبق. حاصلة على دكتوراه في الإرشاد النفسي وليست طبيبة بشرية.</p>
+                    <a id="contactSupervisorEmailLink" href="mailto:one497303@gmail.com?subject=Appointment%20request%20for%20Dr.%20Nariman%20Al-Olaimat" class="font-bold underline">one497303@gmail.com</a>
+                </div>
             </div>
         </section>
 
@@ -559,13 +575,13 @@
             <div class="flex items-center gap-3">
                 <span class="text-2xl">📖</span>
                 <div>
-                    <h3 class="font-bold text-base text-beige-50" id="readerBookTitle">قارئ كتابك الشخصي المخصص</h3>
-                    <span class="text-[11px] text-luxury-gold" id="readerBookSubtitle">استعراض الأبواب والفصول والتمارين والملحق السيكومتري كاملاً</span>
+                    <h3 class="font-bold text-base text-beige-50" id="readerBookTitle">معاينة الكتاب</h3>
+                    <span class="text-[11px] text-luxury-gold" id="readerBookSubtitle">نبذة عن المحتوى ومقتطف قصير</span>
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="downloadBookDirectPDF()" class="bg-luxury-gold text-charcoal-900 px-4 py-2 rounded-xl text-xs font-bold hover:bg-beige-400 transition flex items-center gap-1.5 shadow">
-                    <span>📥 تحميل كـ PDF</span>
+                <button onclick="requestFullBook()" id="readerPurchaseBtn" class="bg-luxury-gold text-charcoal-900 px-4 py-2 rounded-xl text-xs font-bold hover:bg-beige-400 transition flex items-center gap-1.5 shadow">
+                    <span>💬 طلب النسخة الكاملة · $10</span>
                 </button>
                 <button onclick="closeBookReader()" class="bg-charcoal-800 text-beige-200 px-3 py-2 rounded-xl text-xs font-bold hover:bg-charcoal-700 transition">
                     ✕ إغلاق
@@ -575,13 +591,12 @@
 
         <div class="flex-grow overflow-y-auto p-4 sm:p-8 custom-scroll" id="bookReaderScrollArea">
             <div id="bookReaderContentContainer" class="max-w-4xl mx-auto">
-                <!-- يتم توليد فصول وجداول الكتاب الكاملة هنا عبر JavaScript -->
+                <!-- يتم عرض معاينة موجزة للكتاب هنا عبر JavaScript -->
             </div>
         </div>
     </div>
 
-    <!-- حاوية خفية لتوليد ملف الـ PDF عبر html2pdf -->
-    <div id="pdfRenderStage" style="position: absolute; left: -9999px; top: -9999px; width: 800px;"></div>
+    
 
     <!-- ==================== نوافذ التعديل والاسترجاع المنبثقة ==================== -->
     <div id="bookEditModal" class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
