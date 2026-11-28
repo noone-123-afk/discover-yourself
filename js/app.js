@@ -6,9 +6,9 @@
 
 let currentLang = 'ar';
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
-let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_emotion_exploration_v2')) || 0;
-let userAnswers = JSON.parse(localStorage.getItem('psy_answers_emotion_exploration_v2')) || {};
-let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_emotion_exploration_v2')) || {};
+let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_attachment_exploration_v3')) || 0;
+let userAnswers = JSON.parse(localStorage.getItem('psy_answers_attachment_exploration_v3')) || {};
+let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_attachment_exploration_v3')) || {};
 let activeProfileResult = null;
 
 const TOTAL_ASSESSMENT_ITEMS = 350; // 320 Likert + 30 Essay
@@ -247,7 +247,7 @@ function renderQuestion(index) {
     }
 
     currentQuestionIndex = index;
-    localStorage.setItem('psy_current_q_emotion_exploration_v2', index);
+    localStorage.setItem('psy_current_q_attachment_exploration_v3', index);
 
     const t = window.I18N_DATA[currentLang];
     const likertContainer = document.getElementById('likertChoicesContainer');
@@ -264,6 +264,16 @@ function renderQuestion(index) {
 
         document.getElementById('stage-badge').innerText = `${t.assessment.stagePrefix} ${currentStage} من 12 مرحلة`;
         document.getElementById('stage-title').innerText = `${t.assessment.stagePrefix} ${currentStage}: ${t.assessment.stageDesc}`;
+        if (q.axis === 'attachment') {
+            const relationPrompt = {
+                ar: 'أجب بحسب ما تلاحظه عادةً في علاقاتك القريبة عموماً، لا عن موقف عابر واحد.',
+                en: 'Answer about your usual experience across close relationships, not one isolated event.',
+                fr: 'Répondez selon votre expérience habituelle des relations proches, et non un événement isolé.',
+                hi: 'एक अकेली घटना के बजाय निकट संबंधों के अपने सामान्य अनुभव के आधार पर उत्तर दें।',
+                de: 'Antworten Sie nach Ihren üblichen Erfahrungen in engen Beziehungen, nicht nach einem einzelnen Ereignis.'
+            };
+            document.getElementById('stage-title').innerText = relationPrompt[currentLang] || relationPrompt.ar;
+        }
         
         const axisInfo = window.AXIS_NAMES[q.axis];
         const axisName = axisInfo ? (axisInfo[currentLang] || axisInfo.en) : q.axis.toUpperCase();
@@ -373,7 +383,7 @@ function handleAnswer(val) {
         stage: q.stage
     };
 
-    localStorage.setItem('psy_answers_emotion_exploration_v2', JSON.stringify(userAnswers));
+    localStorage.setItem('psy_answers_attachment_exploration_v3', JSON.stringify(userAnswers));
     renderQuestion(currentQuestionIndex + 1);
 }
 
@@ -389,7 +399,7 @@ function handleEssaySubmit() {
     }
 
     userEssayAnswers[eq.id] = responseText;
-    localStorage.setItem('psy_essay_answers_emotion_exploration_v2', JSON.stringify(userEssayAnswers));
+    localStorage.setItem('psy_essay_answers_attachment_exploration_v3', JSON.stringify(userEssayAnswers));
 
     renderQuestion(currentQuestionIndex + 1);
 }
@@ -436,7 +446,7 @@ function finishAssessment() {
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
-    const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, matchedArchetype } = activeProfileResult;
+    const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, attachmentProfile, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
     const archName = matchedArchetype.typeLabel[currentLang] || matchedArchetype.typeLabel.en || matchedArchetype.typeLabel.ar;
@@ -456,7 +466,7 @@ function renderAssessmentReport() {
     const facetContainer = document.getElementById('facetScoresList');
     if (facetContainer) {
         const names = window.FACET_NAMES || {};
-        facetContainer.innerHTML = Object.entries(facetScores).filter(([key]) => !key.startsWith('emotional_') && key !== 'others_emotion_appraisal' && key !== 'use_of_emotion' && key !== 'regulation_of_emotion').map(([key, score]) => {
+        facetContainer.innerHTML = Object.entries(facetScores).filter(([key]) => !key.startsWith('emotional_') && !key.startsWith('attachment_') && key !== 'others_emotion_appraisal' && key !== 'use_of_emotion' && key !== 'regulation_of_emotion').map(([key, score]) => {
             const label = names[key] ? (names[key][currentLang] || names[key].en) : key;
             const display = score === null ? '—' : `${score.toFixed(2)} / 5`;
             const width = score === null ? 0 : Math.max(0, Math.min(100, ((score - 1) / 4) * 100));
@@ -474,6 +484,27 @@ function renderAssessmentReport() {
     const eqOverall = document.getElementById('eqOverallScore');
     if (eqOverall) eqOverall.innerText = emotionalIntelligenceMean === null ? '' : `المتوسط الكلي للاستكشاف العاطفي: ${emotionalIntelligenceMean.toFixed(2)} / 5`;
     window.PsychometricEngine.renderEmotionalFacetRadar('emotionalFacetRadar', facetScores, currentLang);
+
+    const attachmentResult = document.getElementById('attachmentProfileResult');
+    const attachmentGraphic = document.getElementById('attachmentProfileGraphic');
+    const attachmentLabels = {
+        secure: 'مؤشرات أقرب إلى التوازن بين القرب والاستقلال',
+        anxious: 'قلق تعلق أعلى مع تجنب أقل',
+        dismissive: 'تجنب أعلى مع قلق تعلق أقل',
+        fearful: 'ارتفاع نسبي في القلق والتجنب معاً'
+    };
+    if (attachmentResult) {
+        const style = attachmentProfile.style;
+        const styleLabel = attachmentLabels[style] || 'لا تتوفر إجابات كافية لتقدير التقاطع';
+        const anxietyText = attachmentProfile.anxiety === null ? '—' : attachmentProfile.anxiety.toFixed(2) + ' / 5';
+        const avoidanceText = attachmentProfile.avoidance === null ? '—' : attachmentProfile.avoidance.toFixed(2) + ' / 5';
+        attachmentResult.innerHTML = `<div class="p-4 bg-white border border-beige-300 rounded-xl"><span class="text-xs text-charcoal-800/70">قلق التعلق</span><p class="text-lg font-bold">${anxietyText}</p></div><div class="p-4 bg-white border border-beige-300 rounded-xl"><span class="text-xs text-charcoal-800/70">تجنب القرب العاطفي</span><p class="text-lg font-bold">${avoidanceText}</p></div><div class="md:col-span-2 p-4 rounded-xl bg-beige-100"><span class="text-xs">تقاطع وصفي للتأمل</span><p class="font-bold mt-1">${styleLabel}</p>${attachmentProfile.nearCutoff ? '<p class="text-xs mt-2">إحدى الدرجتين قريبة من نقطة المنتصف؛ تعامل مع اسم الربع بحذر.</p>' : ''}</div>`;
+    }
+    if (attachmentGraphic && attachmentProfile.anxiety !== null && attachmentProfile.avoidance !== null) {
+        const x = 30 + ((attachmentProfile.avoidance - 1) / 4) * 240;
+        const y = 30 + ((5 - attachmentProfile.anxiety) / 4) * 160;
+        attachmentGraphic.innerHTML = `<rect x="30" y="30" width="120" height="80" fill="#faf7f0" stroke="#d8cbb4"/><rect x="150" y="30" width="120" height="80" fill="#f5eadf" stroke="#d8cbb4"/><rect x="30" y="110" width="120" height="80" fill="#f3f1e9" stroke="#d8cbb4"/><rect x="150" y="110" width="120" height="80" fill="#efe7dc" stroke="#d8cbb4"/><text x="90" y="72" text-anchor="middle" font-size="10">قلق أعلى، تجنب أقل</text><text x="210" y="72" text-anchor="middle" font-size="10">قلق وتجنب أعلى</text><text x="90" y="150" text-anchor="middle" font-size="10">أقل في البعدين</text><text x="210" y="150" text-anchor="middle" font-size="10">تجنب أعلى، قلق أقل</text><circle cx="${x}" cy="${y}" r="7" fill="#9a742f" stroke="#fff" stroke-width="2"/><text x="150" y="212" text-anchor="middle" font-size="10">تجنب القرب: منخفض ← → مرتفع</text><text x="10" y="112" text-anchor="middle" font-size="10" transform="rotate(-90 10 112)">قلق التعلق: مرتفع ↑</text>`;
+    }
 
     const swot = matchedArchetype.swot;
     const strengths = swot.strengths[currentLang] || swot.strengths.en || swot.strengths.ar;
