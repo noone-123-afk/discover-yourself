@@ -179,6 +179,12 @@ function applyLanguage(lang) {
         bookWhatsAppLink: t.book.bookWhatsAppLabel,
         bookEmailLink: t.book.bookEmailLabel,
         bookOrderManualNote: t.book.bookOrderManualNote,
+        emailBookConsentTitle: t.book.emailBookConsentTitle,
+        emailBookConsentText: t.book.emailBookConsentText,
+        emailBookPanelTitle: t.book.emailBookPanelTitle,
+        emailBookPanelText: t.book.emailBookPanelText,
+        emailBookConsentAfterText: t.book.emailBookConsentAfterText,
+        btnEmailBook: t.book.emailBookSendButton,
         readerBookTitle: t.book.readerTitle,
         readerBookSubtitle: t.book.readerSubtitle,
         supervisorTitle: t.about.supervisorTitle,
@@ -189,6 +195,8 @@ function applyLanguage(lang) {
         contactSupervisorEmailLink: t.about.supervisorEmailLabel
     };
     Object.entries(bookTextIds).forEach(([id,text])=>{const el=document.getElementById(id);if(el)el.innerText=text;});
+    const afterConsent = document.getElementById('emailBookConsentAfter');
+    if (afterConsent && currentUser?.bookEmailConsent) afterConsent.checked = true;
 
     document.getElementById('btnDownloadBook').innerText = t.book.btnDownload;
     document.getElementById('btnCustomizeBook').innerText = t.book.btnCustomize;
@@ -256,6 +264,7 @@ function navigate(sectionId) {
         renderQuestion(currentQuestionIndex);
     } else if (sectionId === 'report') {
         renderAssessmentReport();
+        window.setTimeout(maybeAutoEmailBook, 250);
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -273,7 +282,8 @@ function handleQuickAuth(e) {
         name: name,
         email: email,
         code: Math.floor(100000 + Math.random() * 900000).toString(),
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        bookEmailConsent: Boolean(document.getElementById('emailBookConsent')?.checked)
     };
 
     localStorage.setItem('psy_user', JSON.stringify(currentUser));
@@ -700,3 +710,161 @@ function dismissCookies() {
 }
 
 
+
+
+let bookEmailSending = false;
+let bookTurnstileWidget = null;
+let bookTurnstileTokenWaiter = null;
+const BOOK_EMAIL_STATUS = {
+    pending: () => window.I18N_DATA[currentLang].book.emailStatusPendingSetup,
+    challenge: () => window.I18N_DATA[currentLang].book.emailStatusChallenge,
+    generating: () => window.I18N_DATA[currentLang].book.emailStatusGenerating,
+    sent: () => window.I18N_DATA[currentLang].book.emailStatusSent,
+    failed: () => window.I18N_DATA[currentLang].book.emailStatusFailed,
+    consent: () => window.I18N_DATA[currentLang].book.emailStatusConsent
+};
+
+function setBookEmailStatus(message, isError = false) {
+    const status = document.getElementById('emailBookStatus');
+    if (!status) return;
+    status.textContent = message;
+    status.className = isError ? "text-xs text-red-700" : "text-xs text-emerald-800";
+}
+
+function consentIsRecorded() {
+    return Boolean(currentUser?.bookEmailConsent || document.getElementById('emailBookConsentAfter')?.checked);
+}
+
+function getTurnstileToken() {
+    return new Promise((resolve, reject) => {
+        const siteKey = window.TURNSTILE_SITE_KEY;
+        if (!siteKey || siteKey.includes("TO_BE_CONFIGURED") || !window.turnstile) {
+            reject(new Error("turnstile_not_ready"));
+            return;
+        }
+        const node = document.getElementById("emailTurnstile");
+        if (!node) { reject(new Error("turnstile_widget_missing")); return; }
+        try {
+            if (bookTurnstileWidget !== null) window.turnstile.remove(bookTurnstileWidget);
+            bookTurnstileTokenWaiter = {resolve, reject};
+            bookTurnstileWidget = window.turnstile.render(node, {
+                sitekey: siteKey,
+                size: "invisible",
+                callback: token => {
+                    const waiter = bookTurnstileTokenWaiter;
+                    bookTurnstileTokenWaiter = null;
+                    if (waiter) waiter.resolve(token);
+                },
+                "error-callback": () => {
+                    const waiter = bookTurnstileTokenWaiter;
+                    bookTurnstileTokenWaiter = null;
+                    if (waiter) waiter.reject(new Error("turnstile_failed"));
+                },
+                "expired-callback": () => {
+                    const waiter = bookTurnstileTokenWaiter;
+                    bookTurnstileTokenWaiter = null;
+                    if (waiter) waiter.reject(new Error("turnstile_expired"));
+                }
+            });
+            window.turnstile.execute(bookTurnstileWidget);
+        } catch (error) { reject(error); }
+    });
+}
+
+async function buildPersonalizedBookPdfBase64() {
+    if (typeof window.html2pdf !== "function") throw new Error("pdf_library_unavailable");
+    if (!activeProfileResult || !currentUser) throw new Error("assessment_data_unavailable");
+    const wrapper = document.createElement("div");
+    wrapper.id = "bookPdfRenderRoot";
+    wrapper.innerHTML = window.BookContentGenerator.generateFullBookHTML(currentUser, activeProfileResult, currentLang, userAnswers);
+    wrapper.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1;";
+    document.body.appendChild(wrapper);
+    try {
+        const uri = await window.html2pdf().set({
+            margin: 0,
+            filename: "discover-yourself.pdf",
+            image: {type:"jpeg",quality:0.92},
+            html2canvas: {scale:1.25,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
+            jsPDF: {unit:"mm",format:"a4",orientation:"portrait",compress:true},
+            pagebreak: {mode:["css","legacy"]}
+        }).from(wrapper.firstElementChild).outputPdf("datauristring");
+        const comma = uri.indexOf(",");
+        if (comma < 0) throw new Error("pdf_encoding_failed");
+        const base64 = uri.slice(comma+1);
+        if (base64.length > 18_000_000) throw new Error("pdf_too_large");
+        return base64;
+    } finally {
+        wrapper.remove();
+    }
+}
+
+async function maybeAutoEmailBook() {
+    const sentKey = currentUser?.code ? `psy_book_email_sent_${currentUser.code}` : "";
+    if (!currentUser?.bookEmailConsent || !sentKey || localStorage.getItem(sentKey) === "yes") return;
+    await sendPersonalizedBook({automatic:true});
+}
+
+async function sendPersonalizedBook(options = {}) {
+    if (bookEmailSending) return;
+    const automatic = options.automatic === true;
+    if (!consentIsRecorded()) {
+        setBookEmailStatus(BOOK_EMAIL_STATUS.consent(), true);
+        return;
+    }
+    if (!window.WORKBOOK_EMAIL_ENDPOINT) {
+        setBookEmailStatus(BOOK_EMAIL_STATUS.pending(), true);
+        return;
+    }
+    if (!window.TURNSTILE_SITE_KEY || window.TURNSTILE_SITE_KEY.includes("TO_BE_CONFIGURED")) {
+        setBookEmailStatus(BOOK_EMAIL_STATUS.pending(), true);
+        return;
+    }
+    if (!automatic) {
+        currentUser.bookEmailConsent = true;
+        localStorage.setItem("psy_user", JSON.stringify(currentUser));
+    }
+    bookEmailSending = true;
+    const button = document.getElementById("btnEmailBook");
+    if (button) button.disabled = true;
+    setBookEmailStatus(BOOK_EMAIL_STATUS.generating());
+    try {
+        const pdfBase64 = await buildPersonalizedBookPdfBase64();
+        const token = await getTurnstileToken();
+        const requestKey = currentUser.code ? `psy_book_request_${currentUser.code}` : "psy_book_request_guest";
+        let requestId = localStorage.getItem(requestKey);
+        if (!requestId) {
+            requestId = crypto.randomUUID();
+            localStorage.setItem(requestKey, requestId);
+        }
+        const response = await fetch(window.WORKBOOK_EMAIL_ENDPOINT, {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({
+                consent: true,
+                turnstileToken: token,
+                pdfBase64,
+                name: currentUser.name || "Participant",
+                language: currentLang,
+                requestId
+            })
+        });
+        const result = await response.json().catch(()=>({}));
+        if (!response.ok || result.ok !== true) throw new Error(result.error || "email_send_failed");
+        if (currentUser.code) localStorage.setItem(`psy_book_email_sent_${currentUser.code}`,"yes");
+        setBookEmailStatus(BOOK_EMAIL_STATUS.sent());
+    } catch (error) {
+        const status = error?.message === "turnstile_not_ready" || error?.message === "turnstile_widget_missing"
+            ? BOOK_EMAIL_STATUS.pending()
+            : error?.message === "turnstile_failed" || error?.message === "turnstile_expired"
+                ? BOOK_EMAIL_STATUS.challenge()
+                : BOOK_EMAIL_STATUS.failed();
+        setBookEmailStatus(status, true);
+    } finally {
+        bookEmailSending = false;
+        if (button) button.disabled = false;
+        if (window.turnstile && bookTurnstileWidget !== null) {
+            try { window.turnstile.remove(bookTurnstileWidget); } catch (_) {}
+            bookTurnstileWidget = null;
+        }
+    }
+}
