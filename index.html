@@ -87,13 +87,13 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-luxury-gold selection:text-white">
 
-    <!-- ==================== شريط ملفات تعريف الارتباط (GDPR / CCPA) ==================== -->
+    <!-- ==================== إشعار التخزين المحلي (حفظ محلي في المتصفح) ==================== -->
     <div id="cookieBanner" class="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-4 md:max-w-md bg-charcoal-900 text-beige-100 p-5 rounded-2xl shadow-2xl z-50 border border-beige-400/20 transform transition-all duration-300 no-print">
         <div class="flex items-start gap-3">
-            <span class="text-2xl">🍪</span>
+            <span class="text-2xl">💾</span>
             <div class="text-xs leading-relaxed">
-                <p class="font-bold text-sm mb-1 text-beige-50" id="t-cookie-title">إشعار الخصوصية وملفات تعريف الارتباط (GDPR / CCPA)</p>
-                <p class="text-beige-300/80 mb-3" id="t-cookie-desc">نستخدم ملفات تعريف الارتباط الوظيفية لتأمين حفظ تقدمك في الاختبار وتمكين استئنافه بأمان وفق المعايير الدولية.</p>
+                <p class="font-bold text-sm mb-1 text-beige-50" id="t-cookie-title">إشعار التخزين المحلي والخصوصية</p>
+                <p class="text-beige-300/80 mb-3" id="t-cookie-desc">تُحفظ إجاباتك محلياً في هذا المتصفح فقط. لا يتوفر حفظ سحابي أو نقل التقدم بين الأجهزة. اقرأ سياسة الخصوصية لمعرفة التفاصيل.</p>
                 <div class="flex items-center gap-2">
                     <button onclick="acceptCookies()" class="bg-luxury-gold text-charcoal-900 font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-beige-400 transition" id="t-cookie-accept">قبول الكل</button>
                     <button onclick="dismissCookies()" class="bg-charcoal-800 text-beige-200 px-3 py-1.5 rounded-lg text-xs hover:bg-charcoal-700 transition" id="t-cookie-reject">الضرورية فقط</button>
@@ -179,7 +179,7 @@
                     <!-- إحصائيات المنظومة -->
                     <div class="grid grid-cols-3 gap-6 pt-6 border-t border-beige-300/60 max-w-lg">
                         <div>
-                            <p class="text-3xl font-extrabold text-charcoal-900">320</p>
+                            <p class="text-3xl font-extrabold text-charcoal-900">136</p>
                             <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-1-label">بنداً للتأمل الذاتي</p>
                         </div>
                         <div>
@@ -187,7 +187,7 @@
                             <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-2-label">مجالاً للاستكشاف</p>
                         </div>
                         <div>
-                            <p class="text-3xl font-extrabold text-charcoal-900">11</p>
+                            <p class="text-3xl font-extrabold text-charcoal-900">5</p>
                             <p class="text-xs text-charcoal-800/70 font-semibold" id="stat-3-label">مرحلة تفاعلية مرنة</p>
                         </div>
                     </div>
@@ -224,10 +224,11 @@
                         </form>
                     </div>
                 </div>
+                    </div>
+                </div>
             </div>
         </section>
-
-        <!-- 2. شاشة مراحل الاختبار (Assessment - 11 Stages, 320 items) -->
+        <!-- 2. شاشة مراحل الاختبار (Assessment - 5 Stages, 136 items) -->
         <section id="assessmentSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-10">
             
             <!-- لوحة التحكم بالمرحلة والتقدم -->
@@ -308,7 +309,7 @@
                     <span class="text-luxury-gold text-xs font-bold tracking-widest uppercase" id="reportBannerBadge">اكتمال التقييم السيكومتري بنجاح</span>
                     <h2 class="text-3xl font-extrabold text-beige-50 mt-1"><span id="reportBannerTitlePrefix">مرحباً بك في مرآة ذاتك،</span> <span id="reportHeaderName"></span></h2>
                     <p class="text-sm text-beige-300 mt-2 max-w-xl" id="reportBannerDesc">
-                        أظهرت إجاباتك عبر الـ 320 بنداً نمطاً نفسياً متزناً وثرياً. يمكنك استعراض مصفوفة التحليل وتنزيل كتابك الفاخر المخصص.
+                        أظهرت إجاباتك عبر الـ 136 بنداً نمطاً نفسياً متزناً وثرياً. يمكنك استعراض مصفوفة التحليل وتنزيل كتابك الفاخر المخصص.
                     </p>
                 </div>
                 <button onclick="scrollToBookStudio()" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition text-sm whitespace-nowrap shadow-md" id="btnScrollBook">
@@ -523,21 +524,22 @@
         <section id="privacySection" class="hidden max-w-4xl mx-auto px-4 py-16 space-y-8">
             <div class="text-center space-y-2">
                 <h3 class="text-3xl font-extrabold text-charcoal-900" id="privacy-title">سياسة الخصوصية واستخدام البيانات</h3>
-                <p class="text-xs text-charcoal-800/70" id="privacy-sub">متوافقة مع النظام الأوروبي العام لحماية البيانات (GDPR) وقانون خصوصية المستهلك في كاليفورنيا (CCPA)</p>
+                <p class="text-xs text-charcoal-800/70" id="privacy-sub">توضح هذه الصفحة ما يحفظه الموقع محلياً في متصفحك؛ لا يوجد حفظ سحابي أو تشفير مخصص.</p>
             </div>
             <div class="luxury-card p-8 rounded-3xl space-y-6 text-xs text-charcoal-800 leading-relaxed">
                 <div>
-                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p1-t">1. سرية نتائج التقييم</h5>
-                    <p id="privacy-p1-d">كافة الإجابات والدرجات السيكومترية تُعالج لغرض حساب النتائج وتوليد الكتاب فقط، ولا يتم بيع أو مشاركة أي بيانات نفسية أو شخصية مع أي جهة إعلانية أو تجارية إطلاقاً.</p>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p1-t">1. أين تحفظ البيانات؟</h5>
+                    <p id="privacy-p1-d">تُحفظ الإجابات والاسم والبريد وملاحظات الكتاب محلياً في هذا المتصفح. لا يتوفر في هذه النسخة حفظ سحابي أو تشفير مخصص.</p>
                 </div>
                 <div>
-                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p2-t">2. سياسة ملفات تعريف الارتباط (Cookies)</h5>
-                    <p id="privacy-p2-d">نستخدم ملفات تعريف الارتباط الوظيفية لغرض حفظ مراحل تقدمك في الاختبار لتمكينك من استئنافه بأمان في أي وقت.</p>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p2-t">2. الاستئناف والاحتفاظ</h5>
+                    <p id="privacy-p2-d">يعمل رمز الاستئناف في المتصفح نفسه ما دامت بيانات الموقع المحلية موجودة، ولا ينقل التقدم بين الأجهزة.</p>
                 </div>
                 <div>
-                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p3-t">3. حق الحذف والنسيان (Right to be Forgotten)</h5>
-                    <p id="privacy-p3-d">يحق لأي مستخدم حذف حسابه وكافة إجاباته المخزنة محلياً بضغطة زر في أي وقت يرغب به.</p>
+                    <h5 class="font-bold text-charcoal-900 text-sm mb-1" id="privacy-p3-t">3. حذف بيانات هذا الجهاز</h5>
+                    <p id="privacy-p3-d">يمكنك حذف بيانات التطبيق المحلية من هذا المتصفح باستخدام الزر أدناه.</p>
                 </div>
+                <button id="clearLocalDataButton" type="button" onclick="clearLocalData()" class="rounded-xl border border-red-300 px-4 py-2 text-xs font-bold text-red-800">حذف البيانات المخزنة على هذا الجهاز</button>
             </div>
         </section>
 
@@ -548,23 +550,7 @@
                 <p class="text-xs text-charcoal-800/70" id="contact-sub">فريق الدعم النفسي والتقني متواجد للإجابة على استفساراتك على مدار الساعة.</p>
             </div>
             <div class="luxury-card p-8 rounded-3xl">
-                <form onsubmit="handleContactSubmit(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactName">الاسم الكامل</label>
-                        <input type="text" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactEmail">البريد الإلكتروني</label>
-                        <input type="email" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal-900 mb-1" id="lblContactMsg">رسالتك أو استفسارك</label>
-                        <textarea rows="4" required class="w-full bg-beige-100 border border-beige-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-luxury-gold"></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-charcoal-900 text-beige-50 font-bold py-3.5 rounded-xl hover:bg-black transition text-sm shadow-md" id="btnContactSubmit">
-                        إرسال الرسالة
-                    </button>
-                </form>
+                <div id="contactOfflineNotice" class="rounded-2xl border border-beige-300 bg-beige-100 p-6 text-sm leading-7">لا يرسل هذا الموقع رسائل في هذه النسخة. لا تشارك معلومات حساسة هنا؛ وعند الحاجة إلى الرعاية تواصل مع مختص مرخص أو جهة صحية موثوقة في منطقتك.</div>
             </div>
         </section>
 
@@ -646,7 +632,7 @@
                 <span class="font-bold text-charcoal-900" id="footerRightsText">اكتشف ذاتك - جميع الحقوق محفوظة © 2026</span>
             </div>
             <div class="flex gap-4">
-                <button onclick="navigate('privacy')" class="hover:text-charcoal-900" id="footerPrivacy">الخصوصية و GDPR</button>
+                <button onclick="navigate('privacy')" class="hover:text-charcoal-900" id="footerPrivacy">الخصوصية</button>
                 <button onclick="navigate('about')" class="hover:text-charcoal-900" id="footerAbout">عن المنصة</button>
                 <button onclick="navigate('contact')" class="hover:text-charcoal-900" id="footerContact">تواصل معنا</button>
             </div>
