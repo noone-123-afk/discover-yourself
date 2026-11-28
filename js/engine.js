@@ -61,11 +61,28 @@ const PsychometricEngine = {
         const eiValues = eiFacets.map(meanFor).filter(Number.isFinite);
         const emotionalIntelligenceMean = eiValues.length ? Number((eiValues.reduce((a,b)=>a+b,0)/eiValues.length).toFixed(2)) : null;
 
+        const attachmentAnxiety = facetScores.attachment_anxiety;
+        const attachmentAvoidance = facetScores.attachment_avoidance;
+        let attachmentStyle = null;
+        if (Number.isFinite(attachmentAnxiety) && Number.isFinite(attachmentAvoidance)) {
+            const anxious = attachmentAnxiety > 3;
+            const avoidant = attachmentAvoidance > 3;
+            attachmentStyle = anxious ? (avoidant ? "fearful" : "anxious") : (avoidant ? "dismissive" : "secure");
+        }
+        const attachmentProfile = {
+            anxiety: attachmentAnxiety,
+            avoidance: attachmentAvoidance,
+            style: attachmentStyle,
+            nearCutoff: Number.isFinite(attachmentAnxiety) && Number.isFinite(attachmentAvoidance) &&
+                (Math.abs(attachmentAnxiety-3) <= 0.25 || Math.abs(attachmentAvoidance-3) <= 0.25)
+        };
+
         return {
             axisScores: percentageScores,
             facetScores,
             domainScores,
             emotionalIntelligenceMean,
+            attachmentProfile,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
