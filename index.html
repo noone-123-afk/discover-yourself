@@ -463,14 +463,11 @@
                         <!-- أزرار المعاينة والتواصل لطلب النسخة الكاملة -->
                         <div class="pt-2 flex flex-wrap gap-3">
                             <!-- طلب النسخة الكاملة بعد ترتيب الدفع والموافقة اليدوية -->
-                            <button onclick="requestFullBook()" class="bg-charcoal-900 text-beige-50 font-bold px-7 py-3.5 rounded-2xl hover:bg-black transition flex items-center gap-2 text-sm shadow-xl" id="btnDownloadBook">
-                                <span>💬 التواصل عبر واتساب لطلب النسخة الكاملة · 10 دولارات</span>
+                            <button onclick="openBookReader()" class="bg-charcoal-900 text-beige-50 font-bold px-7 py-3.5 rounded-2xl hover:bg-black transition flex items-center gap-2 text-sm shadow-xl" id="btnDownloadBook">
+                                <span>📖 معاينة الكتاب</span>
                             </button>
 
                             <!-- معاينة موضوعات الكتاب ومقتطف قصير -->
-                            <button onclick="openBookReader()" id="btnPreviewBook" class="bg-luxury-gold text-charcoal-900 font-bold px-6 py-3.5 rounded-2xl hover:bg-beige-400 transition flex items-center gap-2 text-sm shadow-md">
-                                <span>📖 معاينة موضوعات الكتاب</span>
-                            </button>
 
                             <!-- زر التخصيص -->
                             <button onclick="openEditBookModal()" class="bg-beige-200 text-charcoal-900 border border-beige-300 font-bold px-4 py-3.5 rounded-2xl hover:bg-beige-300 transition text-xs shadow-sm" id="btnCustomizeBook">
@@ -478,13 +475,7 @@
                             </button>
                         </div>
 
-<div class="mt-6 p-5 rounded-2xl border-2 border-luxury-gold/50 bg-beige-100 space-y-3" id="bookPurchasePanel">
-                            <h5 class="font-bold text-charcoal-900" id="bookPurchaseTitle">الحصول على النسخة الكاملة</h5>
-                            <p class="text-sm" id="bookPurchaseDetails">السعر: 10 دولارات أمريكية. تواصل عبر واتساب لاختيار طريقة الدفع المناسبة.</p>
-                            <a id="btnBookPurchaseWhatsapp" href="https://wa.me/962770795947" target="_blank" rel="noopener noreferrer" class="inline-block bg-charcoal-900 text-beige-50 font-bold px-5 py-3 rounded-xl text-sm">ترتيب الدفع عبر واتساب</a>
-                            <p class="text-sm"><span id="bookPurchaseProcess">بعد التحقق اليدوي من الدفع، ترسل مشرفة الموقع ملف PDF الكامل.</span></p>
-                            <a id="btnBookPurchaseEmail" href="mailto:one497303@gmail.com" class="text-sm underline">البريد الإلكتروني لاستلام الكتاب: one497303@gmail.com</a>
-                        </div>
+<div class="mt-6 p-5 rounded-2xl border border-beige-300 bg-beige-100 text-sm leading-7" id="bookPreviewNotice">تعرض هذه الصفحة معاينة موجزة فقط ولا تتضمن النسخة الكاملة أو خيار تنزيلها.</div>
                         <p id="downloadStatusMsg" class="text-xs text-emerald-700 font-bold hidden"></p>
                     </div>
                 </div>
@@ -580,9 +571,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="requestFullBook()" id="readerPurchaseBtn" class="bg-luxury-gold text-charcoal-900 px-4 py-2 rounded-xl text-xs font-bold hover:bg-beige-400 transition flex items-center gap-1.5 shadow">
-                    <span>💬 طلب النسخة الكاملة · $10</span>
-                </button>
+                
                 <button onclick="closeBookReader()" class="bg-charcoal-800 text-beige-200 px-3 py-2 rounded-xl text-xs font-bold hover:bg-charcoal-700 transition">
                     ✕ إغلاق
                 </button>
