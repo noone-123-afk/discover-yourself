@@ -242,6 +242,23 @@ const SCIENTIFIC_REFERENCES = [
             hi: "मूल WLEIS में 16 स्व-रिपोर्ट आइटम और चार आयाम हैं। अरबी सत्यापन अध्ययन चिकित्सा विज्ञान के विद्यार्थियों पर था। इस मंच के प्रश्न अलग, खोजपरक रूपांतरण हैं।",
             de: "Das originale WLEIS umfasst 16 Selbstbericht-Items und vier Dimensionen. Eine arabische Validierungsstudie untersuchte Studierende der Gesundheitswissenschaften. Die Plattform verwendet eigene explorative Formulierungen."
         }
+    },
+    {
+        domain: {
+            ar: "استكشاف القرب والتعلق في العلاقات (إطار ECR-S)",
+            en: "Close-Relationship Exploration (ECR-S framework)",
+            fr: "Exploration des relations proches (cadre ECR-S)",
+            hi: "निकट संबंधों की खोज (ECR-S ढाँचा)",
+            de: "Erkundung enger Beziehungen (ECR-S-Rahmen)"
+        },
+        citation: "Wei, M., Russell, D. W., Mallinckrodt, B., & Vogel, D. L. (2007). The Experiences in Close Relationships Scale (ECR)-short form: Reliability, validity, and factor structure. Journal of Personality Assessment, 88(2), 187–204. https://doi.org/10.1080/00223890701268041",
+        description: {
+            ar: "طوّر الباحثون صيغة قصيرة من 12 بنداً تقيس بُعدي قلق التعلق والتجنب بستة بنود لكل بُعد. عبارات المنصة صياغة أصلية بمقياس خماسي وموجهة إلى العلاقات القريبة عموماً؛ ليست بنود ECR-S الرسمية أو نسخة عربية متحققة، ولا تستخدم معايير المقياس الأصلي.",
+            en: "Wei et al. developed a 12-item short form measuring attachment anxiety and avoidance with six items per dimension. This platform uses independently worded five-point exploratory prompts about close relationships; it is not the official ECR-S item set or a validated Arabic version.",
+            fr: "Wei et al. ont développé une forme brève de 12 items évaluant l'anxiété et l'évitement de l'attachement. Les formulations de cette plateforme sont originales et exploratoires, et ne constituent pas une version arabe validée.",
+            hi: "Wei और सहयोगियों ने लगाव की चिंता और परिहार के दो आयामों वाला 12-मद वाला संक्षिप्त रूप विकसित किया। इस मंच के प्रश्न स्वतंत्र खोजपरक रूपांतरण हैं, आधिकारिक या सत्यापित अरबी संस्करण नहीं।",
+            de: "Wei und Kollegen entwickelten eine Kurzform mit 12 Items zu Bindungsangst und Vermeidung. Die Plattform nutzt eigene explorative Formulierungen und keine validierte arabische Fassung."
+        }
     }
 ];
 
