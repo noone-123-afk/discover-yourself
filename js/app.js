@@ -6,9 +6,9 @@
 
 let currentLang = 'ar';
 let currentUser = JSON.parse(localStorage.getItem('psy_user')) || null;
-let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_bigfive_exploration_v1')) || 0;
-let userAnswers = JSON.parse(localStorage.getItem('psy_answers_bigfive_exploration_v1')) || {};
-let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_bigfive_exploration_v1')) || {};
+let currentQuestionIndex = parseInt(localStorage.getItem('psy_current_q_emotion_exploration_v2')) || 0;
+let userAnswers = JSON.parse(localStorage.getItem('psy_answers_emotion_exploration_v2')) || {};
+let userEssayAnswers = JSON.parse(localStorage.getItem('psy_essay_answers_emotion_exploration_v2')) || {};
 let activeProfileResult = null;
 
 const TOTAL_ASSESSMENT_ITEMS = 350; // 320 Likert + 30 Essay
@@ -247,7 +247,7 @@ function renderQuestion(index) {
     }
 
     currentQuestionIndex = index;
-    localStorage.setItem('psy_current_q_bigfive_exploration_v1', index);
+    localStorage.setItem('psy_current_q_emotion_exploration_v2', index);
 
     const t = window.I18N_DATA[currentLang];
     const likertContainer = document.getElementById('likertChoicesContainer');
@@ -373,7 +373,7 @@ function handleAnswer(val) {
         stage: q.stage
     };
 
-    localStorage.setItem('psy_answers_bigfive_exploration_v1', JSON.stringify(userAnswers));
+    localStorage.setItem('psy_answers_emotion_exploration_v2', JSON.stringify(userAnswers));
     renderQuestion(currentQuestionIndex + 1);
 }
 
@@ -389,7 +389,7 @@ function handleEssaySubmit() {
     }
 
     userEssayAnswers[eq.id] = responseText;
-    localStorage.setItem('psy_essay_answers_bigfive_exploration_v1', JSON.stringify(userEssayAnswers));
+    localStorage.setItem('psy_essay_answers_emotion_exploration_v2', JSON.stringify(userEssayAnswers));
 
     renderQuestion(currentQuestionIndex + 1);
 }
@@ -436,7 +436,7 @@ function finishAssessment() {
 // بناء وتحديث التقرير الشامل واستوديو الكتاب
 function renderAssessmentReport() {
     activeProfileResult = window.PsychometricEngine.computeProfileScores(userAnswers);
-    const { axisScores, facetScores, matchedArchetype } = activeProfileResult;
+    const { axisScores, facetScores, domainScores, emotionalIntelligenceMean, matchedArchetype } = activeProfileResult;
     const t = window.I18N_DATA[currentLang];
 
     const archName = matchedArchetype.typeLabel[currentLang] || matchedArchetype.typeLabel.en || matchedArchetype.typeLabel.ar;
@@ -456,13 +456,24 @@ function renderAssessmentReport() {
     const facetContainer = document.getElementById('facetScoresList');
     if (facetContainer) {
         const names = window.FACET_NAMES || {};
-        facetContainer.innerHTML = Object.entries(facetScores).map(([key, score]) => {
+        facetContainer.innerHTML = Object.entries(facetScores).filter(([key]) => !key.startsWith('emotional_') && key !== 'others_emotion_appraisal' && key !== 'use_of_emotion' && key !== 'regulation_of_emotion').map(([key, score]) => {
             const label = names[key] ? (names[key][currentLang] || names[key].en) : key;
             const display = score === null ? '—' : `${score.toFixed(2)} / 5`;
             const width = score === null ? 0 : Math.max(0, Math.min(100, ((score - 1) / 4) * 100));
             return `<div class="rounded-xl bg-white border border-beige-300 p-4"><div class="flex justify-between gap-3 text-sm"><span class="font-semibold">${label}</span><strong>${display}</strong></div><div class="mt-2 h-2 rounded bg-beige-200"><div class="h-2 rounded bg-luxury-gold" style="width:${width}%"></div></div></div>`;
         }).join('');
     }
+    const eqKeys = ['emotional_self_appraisal','others_emotion_appraisal','use_of_emotion','regulation_of_emotion'];
+    const eqList = document.getElementById('eqFacetScoresList');
+    if (eqList) eqList.innerHTML = eqKeys.map(key => {
+        const label = window.FACET_NAMES[key][currentLang] || window.FACET_NAMES[key].en;
+        const score = facetScores[key];
+        const value = score === null ? '—' : `${score.toFixed(2)} / 5`;
+        return `<div class="rounded-xl bg-white border border-beige-300 p-4 text-sm flex justify-between gap-2"><span>${label}</span><strong>${value}</strong></div>`;
+    }).join('');
+    const eqOverall = document.getElementById('eqOverallScore');
+    if (eqOverall) eqOverall.innerText = emotionalIntelligenceMean === null ? '' : `المتوسط الكلي للاستكشاف العاطفي: ${emotionalIntelligenceMean.toFixed(2)} / 5`;
+    window.PsychometricEngine.renderEmotionalFacetRadar('emotionalFacetRadar', facetScores, currentLang);
 
     const swot = matchedArchetype.swot;
     const strengths = swot.strengths[currentLang] || swot.strengths.en || swot.strengths.ar;
