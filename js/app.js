@@ -488,10 +488,10 @@ function renderAssessmentReport() {
     const attachmentResult = document.getElementById('attachmentProfileResult');
     const attachmentGraphic = document.getElementById('attachmentProfileGraphic');
     const attachmentLabels = {
-        secure: 'مؤشرات أقرب إلى التوازن بين القرب والاستقلال',
-        anxious: 'قلق تعلق أعلى مع تجنب أقل',
-        dismissive: 'تجنب أعلى مع قلق تعلق أقل',
-        fearful: 'ارتفاع نسبي في القلق والتجنب معاً'
+        secure: 'تعلق آمن: قلق وتجنب أقل في هذه الإجابات',
+        anxious: 'تعلق قلق/منشغل: قلق أعلى مع تجنب أقل',
+        dismissive: 'تعلق رافض/متجنب: تجنب أعلى مع قلق أقل',
+        fearful: 'تعلق خائف/متجنب: ارتفاع نسبي في القلق والتجنب معاً'
     };
     if (attachmentResult) {
         const style = attachmentProfile.style;
