@@ -1,5 +1,5 @@
 // ==========================================
-// js/engine.js - Core Psychometric Engine & Book Compiler
+// js/engine.js - Response Scoring & Book Compiler
 // ==========================================
 
 const PsychometricEngine = {
@@ -17,7 +17,6 @@ const PsychometricEngine = {
             attachment: [],
             thinking_style: [],
             motivation: [],
-            lie_scale: []
         };
 
         // تجميع الإجابات بحسب المحور
@@ -27,7 +26,7 @@ const PsychometricEngine = {
             }
         });
 
-        // تحويل المتوسطات إلى نسب مئوية معيارية (0 - 100%)
+        // تحويل متوسطات الإجابات إلى درجات وصفية (0 - 100) without population norms
         const percentageScores = {};
         Object.keys(axisBuckets).forEach(axis => {
             const list = axisBuckets[axis];
@@ -39,26 +38,8 @@ const PsychometricEngine = {
             }
         });
 
-        // تقييم مقياس الصدق وتجنب المثالية (Lie Scale)
-        const liePercentage = percentageScores.lie_scale;
-        let lieAnalysis = {
-            score: liePercentage,
-            status: 'honest',
-            labelAr: 'واقعي وصادق (إجابات طبيعية متزنة)',
-            labelEn: 'Realistic & Honest (Balanced reporting)',
-            confidence: 94
-        };
-
-        if (liePercentage > 85) {
-            lieAnalysis.status = 'defensive';
-            lieAnalysis.labelAr = 'ميل خفيف نحو المثالية (إجابات دفاعية بعض الشيء)';
-            lieAnalysis.labelEn = 'Slight socially desirable bias';
-            lieAnalysis.confidence = 82;
-        }
-
         return {
             axisScores: percentageScores,
-            lieAnalysis: lieAnalysis,
             matchedArchetype: window.matchPsychologicalArchetype(percentageScores)
         };
     },
@@ -85,7 +66,7 @@ const PsychometricEngine = {
             data: {
                 labels: currentLabels,
                 datasets: [{
-                    label: lang === 'ar' ? 'بصمتك النفسية (%)' : 'Psychometric Profile (%)',
+                    label: lang === 'ar' ? 'درجة إجاباتك (%)' : 'Response score (%)',
                     data: [
                         scores.extraversion || 75,
                         scores.agreeableness || 82,
