@@ -190,6 +190,40 @@ const BookContentGenerator = {
             anchor:"أستطيع تجربة أداة مختلفة وملاحظة أثرها، دون لوم نفسي على استجابتي الأولى."
         };
         const topCostlyLabel = topCostly ? window.FACET_NAMES[topCostly.key].ar : "لا تتوفر درجة كافية";
+        const topAllStrategies = copingKeys.map(key=>({key,score:copingScores[key]})).filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score);
+        const highestAll = topAllStrategies[0];
+        const highestAllKeys = highestAll ? topAllStrategies.filter(row=>row.score===highestAll.score).map(row=>row.key) : [];
+        const highestAllLabel = highestAllKeys.map(key=>window.FACET_NAMES[key].ar).join("، ");
+        let selfSupport;
+        if (highestAllKeys.some(key=>["behavioral_disengagement","substitute_escape"].includes(key))) {
+            selfSupport = {
+                cue:"عندما يزداد العبء، قد تميل إلى الابتعاد أو استخدام الشاشة طلباً للراحة. هذا وصف لاحتمال في إجاباتك، وليس ضعفاً أو حكماً عليك.",
+                practice:"إن رغبت، جرّب تغيير مكان جلوسك لخمس دقائق، أو أمسك كوباً بارداً ولاحظ إحساسه في يدك. اختر ما يلائمك وتوقف إن زاد انزعاجك؛ إنها تجربة انتباه للحاضر وليست علاجاً أو إعادة ضبط مضمونة للجهاز العصبي.",
+                ifThen:"إذا لاحظت أن الاستراحة عبر الشاشة لم تعد تمنحني الراحة التي أحتاجها، فسأجرب تغيير المكان أو أخذ استراحة مقصودة، ثم أختار ما أحتاجه تالياً.",
+                anchor:"أبحث عن الراحة بطريقتي، ويمكنني تجربة خيار آخر بلطف."
+            };
+        } else if (highestAllKeys.includes("self_blame")) {
+            selfSupport = {
+                cue:"قد يظهر النقد الداخلي بعد موقف ضاغط. وجوده لا يعرّف قيمتك أو شخصيتك.",
+                practice:"جرّب سؤالاً لطيفاً: لو مرّ صديق مقرّب بالموقف نفسه، ماذا كنت ستقول له؟ اكتب جملة واحدة ووجّهها لنفسك إن بدت مناسبة.",
+                ifThen:"إذا لاحظت أنني أكرر لوم نفسي، فسأتوقف لحظة وأسأل ما الذي سأقوله لصديق عزيز في الموقف نفسه.",
+                anchor:"يمكنني مراجعة ما حدث والتعلم منه من دون اختزال نفسي في خطأ."
+            };
+        } else if (highestAll && highestAll.score >= 4 && highestAllKeys.some(key=>["positive_reframing","active_coping"].includes(key))) {
+            selfSupport = {
+                cue:"تُظهر إجاباتك تواتراً مرتفعاً نسبياً في المبادرة أو البحث عن معنى آخر. وفي بعض المواقف قد يكون أخذ مساحة للراحة مفيداً أيضاً.",
+                practice:"إن رغبت، خصص عشر دقائق لا تحاول خلالها حل الموقف أو إعادة صياغته بإيجابية؛ لاحظ فقط ما تشعر به وما تحتاجه الآن.",
+                ifThen:"إذا وجدت نفسي أحاول إصلاح كل شيء فوراً، فسأمنح نفسي عشر دقائق للتوقف قبل اختيار خطوتي التالية.",
+                anchor:"يحق لي أن أرتاح وأشعر كما أنا الآن؛ يمكنني العودة إلى الخطوة التالية لاحقاً."
+            };
+        } else {
+            selfSupport = {
+                cue:"لاحظ بنفسك ما الذي يخبرك بأن الضغط بدأ يزداد: إحساس في الجسد، فكرة متكررة، أو تغير في سلوكك.",
+                practice:"خذ وقفة قصيرة، وسمِّ شعوراً أو حاجة حاضرة، ثم اختر بين خطوة عملية صغيرة أو طلب دعم أو استراحة.",
+                ifThen:"إذا لاحظت أن أسلوبي الحالي لا يلائمني في هذا الموقف، فسأتوقف وأسأل نفسي: هل أحتاج إلى حل، أو قبول، أو دعم، أو راحة؟",
+                anchor:"أستطيع ملاحظة ما أحتاجه واختيار خطوة مناسبة دون لوم."
+            };
+        }
         const microInterventions = {
             substitute_escape:"ضع الهاتف جانباً لمدة دقيقة، وانظر حولك وسمِّ حاجتك الحالية قبل أن تقرر هل ستعود إليه الآن أم بعد استراحة.",
             self_blame:"اكتب حقيقة واحدة قابلة للملاحظة عمّا حدث، ثم اكتب معلومة واحدة كانت متاحة لك وقت اتخاذ القرار.",
@@ -255,33 +289,31 @@ const BookContentGenerator = {
             </section>
             <section class="space-y-5 p-7 border-2 border-amber-300 rounded-2xl page-break">
                 <div>
-                    <span class="text-xs uppercase tracking-wider text-amber-800">بطاقة تفاعلية قابلة للتخصيص</span>
-                    <h2 class="text-2xl font-bold mt-2">خطة صغيرة عندما يشتد الضغط</h2>
-                    <p class="text-sm leading-relaxed mt-2">بطاقة دعم ذاتي ثابتة ومخصصة من إجاباتك للتأمل؛ ليست نظام تدخل آني (JITAI) أو خدمة أزمات أو تشخيصاً. تعتمد على أعلى متوسط ضمن مجموعة الاستراتيجيات التي قد تُبقي العبء: <strong>${topCostlyLabel}</strong> (${topCostly ? topCostly.score.toFixed(2)+"/5" : "—"}). إذا كان المتوسط دون 3.5 فهذا يعني «الأعلى نسبياً ضمن هذه المجموعة» فقط، لا استخداماً مرتفعاً مطلقاً.</p>
+                    <span class="text-xs uppercase tracking-wider text-amber-800">صفحة اختيارية للتخصيص والتأمل</span>
+                    <h2 class="text-2xl font-bold mt-2">أدواتك الشخصية للتوازن والدعم الذاتي</h2>
+                    <p class="text-sm leading-relaxed mt-2">هذه الصفحة اختيارية، وتعرض أفكاراً عامة للتوازن اليومي مستندة إلى إجاباتك الاستكشافية. لا تمثل تدخلاً علاجياً أو بديلاً عن الاستشارة المهنية. أعلى متوسط مُبلّغ عنه هنا هو: <strong>${highestAllLabel || "لا تتوفر درجة كافية"}</strong> (${highestAll ? highestAll.score.toFixed(2)+"/5" : "—"}). هذا ترتيب نسبي بين الأبعاد، ولا يعني وحده أن استخدام الاستراتيجية مرتفع أو أنه يسبب مشكلة؛ عتبة 4/5 وصفية لهذا النموذج وليست معياراً سريرياً.</p>
                 </div>
                 <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
-                    <h3 class="font-bold">1. إشاراتك المبكرة</h3>
-                    <p class="text-sm">${selectedPlan.cues}</p>
-                    <p class="text-xs">لا توجد علامة جسدية واحدة تكشف استراتيجية بعينها. اختر بنفسك ما تلاحظه أولاً في الجسد أو الأفكار أو السلوك:</p>
+                    <h3 class="font-bold">1. إشاراتك الشخصية المبكرة</h3>
+                    <p class="text-sm">لا يمكن استنتاج إشارة جسدية محددة من درجة الاستراتيجية. دوّن ما تلاحظه أنت أولاً عند ازدياد الضغط، في الجسد أو الأفكار أو السلوك:</p>
                     <p class="h-12 border-b border-dashed" contenteditable="true">&nbsp;</p>
                 </div>
                 <div class="p-4 rounded-xl bg-white border border-gray-300 space-y-3">
-                    <h3 class="font-bold">2. وقفة دقيقة للاختيار</h3>
-                    <p class="text-sm leading-relaxed">${microIntervention}</p>
-                    <p class="text-xs text-gray-600">إذا كان التنفس الهادئ مريحاً لك، جرّب زفيراً أطول قليلاً من الشهيق من دون إجبار أو حبس للنفس، وتوقف إذا زاد انزعاجك. دراسة التنهد الدوري اختبرت خمس دقائق يومياً لمدة شهر؛ لا تثبت أن ثلاث مرات توقف القلق فوراً.</p>
+                    <h3 class="font-bold">2. خيار دعم ذاتي يمكنك تجربته</h3>
+                    <p class="text-sm leading-relaxed">${selfSupport.cue}</p>
+                    <p class="text-sm leading-relaxed">${selfSupport.practice}</p>
                 </div>
                 <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
                     <h3 class="font-bold">3. خطتي «إذا… فسأ…» وعبارتي المساندة</h3>
-                    <p class="text-sm"><strong>إذا:</strong> ${selectedPlan.cues} <strong>فسأ:</strong> ${selectedPlan.step}</p>
-                    <p class="text-sm"><strong>عبارتي:</strong> ${selectedPlan.anchor}</p>
+                    <p class="text-sm"><strong>إذا:</strong> ${selfSupport.cue} <strong>فسأ:</strong> ${selfSupport.ifThen}</p>
+                    <p class="text-sm"><strong>عبارتي:</strong> ${selfSupport.anchor}</p>
                     <p class="text-xs">عدّل الخطة لتناسب ظروفك، واكتب متى ستجربها:</p>
                     <p class="h-12 border-b border-dashed" contenteditable="true">&nbsp;</p>
-                    <p class="text-[10px] text-gray-500">اكتب في هذه الحقول في العرض الرقمي قبل الطباعة؛ نسخة PDF ثابتة وليست نموذجاً بحقوق PDF تفاعلية.</p>
+                    <p class="text-[10px] text-gray-500">يمكن الكتابة في هذه الحقول في العرض الرقمي قبل الطباعة؛ نسخة PDF ثابتة وليست نموذج PDF تفاعلياً.</p>
                 </div>
-                <div class="text-xs text-gray-600 border-t pt-3 space-y-1">
-                    <p>الإطار العملي لخطط «إذا… فسأ…»: Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493">doi:10.1037/0003-066X.54.7.493</a>.</p>
-                    <p>التنهد الدوري: Balban et al. (2023) درسوا ممارسة تنفسية يومية من خمس دقائق على مدى شهر؛ لا تُسند الدراسة ادعاء تأثير فوري لثلاث تكرارات. <a href="https://doi.org/10.1016/j.xcrm.2022.100895">doi:10.1016/j.xcrm.2022.100895</a>.</p>
-                    <p>هذه البطاقة ليست بديلاً عن التواصل مع مختص أو خدمات الطوارئ المحلية إذا كنت في خطر مباشر أو غير قادر على الحفاظ على سلامتك.</p>
+                <div class="text-xs text-gray-700 border-t pt-3 space-y-2">
+                    <p><strong>تنويه:</strong> هذه اقتراحات عامة للتوازن اليومي، وليست تدخلاً علاجياً أو بديلاً عن الاستشارة المهنية. إذا استمر الضيق أو تجاوز قدرتك على التحمل، يمكنك التواصل مع أخصائي نفسي مرخص في منطقتك. إذا كنت في خطر مباشر أو لا تستطيع الحفاظ على سلامتك، تواصل الآن مع خدمات الطوارئ المحلية أو شخص موثوق.</p>
+                    <p>خطة «إذا… فسأ…» مستندة إلى إطار نوايا التنفيذ: Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493">doi:10.1037/0003-066X.54.7.493</a>.</p>
                 </div>
             </section>` : "";
         const allQuestions = window.ASSESSMENT_QUESTIONS || [];
