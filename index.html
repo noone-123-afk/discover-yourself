@@ -129,10 +129,7 @@
                 <!-- مبدل اللغات الخمس (AR, EN, FR, HI, DE) -->
                 <select id="langSelect" onchange="applyLanguage(this.value)" class="bg-beige-200 text-charcoal-900 text-xs font-semibold px-3 py-2 rounded-xl border border-beige-300 focus:outline-none focus:ring-1 focus:ring-luxury-gold shadow-sm">
                     <option value="ar">🇸🇦 العربية</option>
-                    <option value="en">🇬🇧 English</option>
-                    <option value="fr">🇫🇷 Français</option>
-                    <option value="hi">🇮🇳 हिन्दी</option>
-                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="en">🇬🇧 English · International</option>
                 </select>
 
                 <!-- بطاقة المستخدم السريع -->
@@ -346,13 +343,13 @@
 
             <section class="luxury-card p-8 rounded-3xl space-y-5" aria-labelledby="facetScoresTitle">
                 <h4 class="text-xl font-bold text-charcoal-900" id="facetScoresTitle">ملف السمات والمهارات العاطفية</h4>
-                <p class="text-sm text-charcoal-800/80 leading-relaxed">هذه صياغات أصلية مستوحاة من مجالات نموذج السمات الخمس، وليست نسخة BFI-2 الرسمية ولا مقياساً عربياً مقنناً. الدرجات وصفية لإجاباتك ولا تقارن بمعايير سكانية أو تشخّص حالة.</p>
-                <h5 class="font-bold text-charcoal-900 pt-2">أبعاد السمات الخمس</h5>
+                <p id="facetScoresIntro" class="text-sm text-charcoal-800/80 leading-relaxed">These original prompts are informed by broad Big Five theory; they are not a standardized assessment.</p>
+                <h5 id="facetDomainsSubhead" class="font-bold text-charcoal-900 pt-2">Fifteen exploratory facets</h5>
                 <div id="facetScoresList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 <div class="border-t border-beige-300 pt-5 space-y-4">
                     <div>
-                        <h5 class="font-bold text-charcoal-900">الاستكشاف العاطفي: أربعة أبعاد</h5>
-                        <p class="text-xs text-charcoal-800/80 mt-1">محور أصلي من 16 عبارة مستوحاة من بنية WLEIS، بمقياس خماسي وصياغات معكوسة خاصة بهذه المنصة؛ ليس تطبيقاً معيارياً أو ترجمة معتمدة للمقياس.</p>
+                        <h5 id="eqPanelTitle" class="font-bold text-charcoal-900">Emotional self-reflection: four areas</h5>
+                        <p id="eqPanelDesc" class="text-xs text-charcoal-800/80 mt-1">Original prompts informed by emotional self-appraisal research; not a validated scale.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="eqFacetScoresList"></div>
                     <p class="text-sm font-bold" id="eqOverallScore"></p>
@@ -363,22 +360,22 @@
             <section class="luxury-card p-8 rounded-3xl space-y-5" aria-labelledby="attachmentProfileTitle">
                 <div>
                     <h4 class="text-xl font-bold text-charcoal-900" id="attachmentProfileTitle">استكشاف القرب والأمان في العلاقات</h4>
-                    <p class="text-sm text-charcoal-800/80 mt-2">عبارات أصلية من 12 بنداً مستوحاة من بُعدي القلق والتجنب في أبحاث العلاقات القريبة. ليست نسخة ECR-S/ECR-R-12 الرسمية ولا ترجمة عربية متحققة. يُقرأ المتوسطان وصفياً، ويتغير الشعور بالقرب باختلاف العلاقة والسياق.</p>
+                    <p id="attachmentIntro" class="text-sm text-charcoal-800/80 mt-2">Original prompts informed by research on anxiety and avoidance in close relationships. Responses may vary by relationship and context.</p>
                 </div>
                 <div id="attachmentProfileResult" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 <div class="max-w-xl mx-auto w-full"><svg id="attachmentProfileGraphic" viewBox="0 0 300 220" class="w-full" role="img" aria-label="مخطط وصفي لبعدي القلق والتجنب"></svg></div>
-                <p class="text-xs text-charcoal-800/70">تستخدم الأرباع نقطة المنتصف (3 من 5) كقاعدة وصفية داخل الموقع، لا كحد معياري. إذا كانت الدرجة قريبة من المنتصف فقد يتغير اسم الربع بفارق صغير في الإجابات.</p>
+                <p id="attachmentCutoffNote" class="text-xs text-charcoal-800/70">Quadrants use the midpoint descriptively; this is not a validated cutoff.</p>
             </section>
 
             <section class="luxury-card p-8 rounded-3xl space-y-5" aria-labelledby="copingProfileTitle">
                 <div>
                     <h4 class="text-xl font-bold text-charcoal-900" id="copingProfileTitle">استراتيجياتك في مواجهة الضغط</h4>
-                    <p class="text-sm text-charcoal-800/80 mt-2">28 عبارة أصلية مستوحاة من مجالات Brief COPE، مع إضافة إلهاء رقمي/سلوكي بدلاً من أسئلة تعاطي المواد. ليست بنود المقياس الرسمي ولا تستخدم معاييره. تُعرض متوسطات الاستراتيجيات كلٌّ على حدة، فطريقة المواجهة قد تفيد أو تعيق بحسب الظرف والجرعة والسياق.</p>
+                    <p id="copingIntro" class="text-sm text-charcoal-800/80 mt-2">Original prompts informed by coping research. Strategies are shown separately because usefulness depends on context.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="copingGroupScores"></div>
                 <p id="copingFlexibilityHint" class="text-sm p-4 rounded-xl bg-sky-50 border border-sky-200"></p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="copingFacetScores"></div>
-                <p class="text-xs text-charcoal-800/70">المجموعات الثلاث منظور وصفي من إعداد المنصة، وليست درجات كلية معيارية. لا توجد هنا درجة كلية واحدة للمواجهة، ولا تُفسر النتائج كتشخيص.</p>
+                <p id="copingGroupingNote" class="text-xs text-charcoal-800/70">Site-created descriptive groupings, not validated composite scores or diagnoses.</p>
             </section>
 
             <!-- مصفوفة SWOT الشخصية -->
