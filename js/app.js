@@ -1,7 +1,7 @@
 // ==========================================
 // js/app.js - Main Application Controller
 // Five core exploratory axes (136 Likert items)
-// Self-exploration results and manual book-purchase requests
+// Self-exploration results and a public book preview
 // ==========================================
 
 let currentLang = 'ar';
@@ -173,15 +173,9 @@ function applyLanguage(lang) {
     document.getElementById('bookDedicationText').innerText = `"${t.book.dedicationBody}"`;
     document.getElementById('tocHeaderTitle').innerText = t.book.tocTitle;
     const bookTextIds = {
-        btnPreviewBook: t.book.previewBtn,
-        bookPurchaseTitle: t.book.purchaseTitle,
-        bookPurchaseDetails: t.book.purchaseDetails,
-        bookPurchaseProcess: t.book.purchaseProcess,
-        btnBookPurchaseWhatsapp: t.book.whatsappCta,
-        btnBookPurchaseEmail: t.book.emailCta,
+        bookPreviewNotice: t.book.fullBookNote,
         readerBookTitle: t.book.readerTitle,
         readerBookSubtitle: t.book.readerSubtitle,
-        readerPurchaseBtn: t.book.btnDownload,
         supervisorTitle: t.about.supervisorTitle,
         supervisorCredentials: t.about.supervisorCredentials,
         supervisorClarification: t.about.supervisorClarification,
@@ -690,20 +684,6 @@ function closeBookReader() {
 }
 
 // ==================== طلب النسخة الكاملة بعد ترتيب الدفع ====================
-function requestFullBook() {
-    const message = currentLang === 'ar'
-        ? 'مرحباً، أرغب بشراء كتاب الاستكشاف الذاتي المخصص بسعر 10 دولارات. يرجى إبلاغي بطرق الدفع المتاحة. أعلم أن النسخة الكاملة تُرسل بعد التحقق اليدوي من الدفع.'
-        : 'Hello, I would like to purchase the personalized self-reflection book for $10. Please let me know the available payment methods. I understand the full PDF is sent after payment is manually verified.';
-    const status = document.getElementById('downloadStatusMsg');
-    if (status) {
-        status.classList.remove('hidden');
-        status.innerText = currentLang === 'ar'
-            ? 'سيُفتح واتساب لترتيب الدفع. لا يعالج الموقع الدفع أو يتحقق منه تلقائياً.'
-            : 'WhatsApp will open to arrange payment. This site does not process or verify payments automatically.';
-    }
-    window.open('https://wa.me/962770795947?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-}
-
 // ملفات تعريف الارتباط
 function acceptCookies() {
     localStorage.setItem('psy_cookies_accepted', 'all');
