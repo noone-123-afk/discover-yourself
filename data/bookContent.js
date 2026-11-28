@@ -115,6 +115,175 @@ const BookContentGenerator = {
                 <p class="text-xs text-gray-600">الربع المستخدم هنا وصفي: 3/5 هو نقطة المنتصف في هذا النموذج؛ لا يمثل معياراً منشوراً أو تشخيصاً. ${attachmentProfile.nearCutoff ? " إحدى درجتيك قريبة من نقطة المنتصف، لذا قد يتغير اسم الربع بفارق بسيط في الإجابات." : ""} يظل عرض القلق والتجنب كدرجتين مستمرتين أدق من التعامل مع اسم واحد كهوية ثابتة.</p>
                 <p class="text-xs text-gray-600 border-t pt-3">المرجع النظري: Wei, M., Russell, D. W., Mallinckrodt, B., &amp; Vogel, D. L. (2007). The Experiences in Close Relationships Scale (ECR)-short form: Reliability, validity, and factor structure. <em>Journal of Personality Assessment, 88</em>(2), 187–204. <a href="https://doi.org/10.1080/00223890701268041">doi:10.1080/00223890701268041</a>.</p>
             </section>` : "";
+        const copingKeys = ["active_coping","planning","instrumental_support","emotional_support","venting","denial","behavioral_disengagement","self_distraction","substitute_escape","spiritual_coping","positive_reframing","humor","acceptance","self_blame"];
+        const copingLabels = copingKeys.map(key => window.FACET_NAMES[key].ar);
+        const copingScores = profileResults ? profileResults.facetScores : {};
+        const copingGroups = profileResults ? profileResults.copingGroupScores : {};
+        const copingDescriptions = {
+            active_coping:"مبادرة عملية للتعامل مع جزء من الموقف.",
+            planning:"تنظيم الخيارات والخطوات الممكنة.",
+            instrumental_support:"طلب نصيحة أو موارد عملية.",
+            emotional_support:"طلب التفهم والمساندة الوجدانية.",
+            venting:"التعبير عن الانفعال؛ قد يساعد إذا تم بأمان واحترام، وقد لا يناسب كل سياق.",
+            denial:"إبعاد حقيقة المشكلة عن الوعي؛ قد يحدث مؤقتاً، لكن استمرار تجنب الواقع قد يؤخر الاستجابة.",
+            behavioral_disengagement:"تقليل المحاولة أو الانسحاب؛ راقب أثر ذلك في أهدافك واحتياجاتك.",
+            self_distraction:"إلهاء الذهن للراحة؛ قد يفيد استراحة قصيرة، وقد يطيل التجنب إذا صار الخيار الوحيد.",
+            substitute_escape:"اللجوء المفرط للهاتف أو سلوكيات أخرى لتخدير الضيق؛ لاحظ التوقيت والنتائج دون لوم.",
+            spiritual_coping:"الاستفادة من ممارسة أو معنى روحي بحسب ما يناسب معتقداتك.",
+            positive_reframing:"البحث عن منظور آخر دون إنكار صعوبة التجربة.",
+            humor:"استخدام الدعابة عندما تكون ملائمة للموقف وللأشخاص.",
+            acceptance:"الإقرار بما لا يمكن تغييره، من دون أن يعني الاستسلام لما يمكن تغييره.",
+            self_blame:"مراجعة المسؤولية دون تحويل الخطأ إلى حكم قاسٍ على الذات."
+        };
+        const copingRows = copingKeys.map((key,index)=>`<div class="p-4 border rounded-xl bg-white"><div class="flex justify-between gap-3"><strong>${copingLabels[index]}</strong><strong>${Number.isFinite(copingScores[key]) ? copingScores[key].toFixed(2)+"/5" : "—"}</strong></div><p class="text-xs mt-2">${copingDescriptions[key]}</p></div>`).join("");
+        const supportiveMean = copingGroups.potentiallySupportive;
+        const costlyMean = copingGroups.potentiallyCostlyWhenOverused;
+        const ventingMean = copingGroups.situationalExpression;
+        const actionMean = copingScores.active_coping;
+        const acceptanceMean = copingScores.acceptance;
+        const flexibilityPotential = Number.isFinite(actionMean) && actionMean >= 3.5 && Number.isFinite(acceptanceMean) && acceptanceMean >= 3.5;
+        const topPotentialTools = ["active_coping","planning","instrumental_support","emotional_support","spiritual_coping","positive_reframing","humor","acceptance"]
+            .map(key=>({key,score:copingScores[key]})).filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score).slice(0,2);
+        const topToolsHTML = topPotentialTools.length ? topPotentialTools.map(({key,score})=>`<li><strong>${window.FACET_NAMES[key].ar}</strong> — ${score.toFixed(2)}/5 (تواتر الإبلاغ)</li>`).join("") : "<li>لا تتوفر درجات كافية.</li>";
+        const tensionNotes = [];
+        if (copingScores.positive_reframing > 4 && copingScores.self_blame > 4) {
+            tensionNotes.push("تجاور مرتفع في إعادة التقييم الإيجابي واللوم الذاتي. قد تحاول البحث عن معنى للموقف بينما يستمر نقدك لنفسك؛ لاحظ إن كان ذلك يحدث في الموقف نفسه أم في مواقف مختلفة. اسمح لنفسك بالشعور دون تحويله إلى لوم.");
+        }
+        if (copingScores.emotional_support >= 4 && attachmentProfile && attachmentProfile.avoidance >= 4) {
+            tensionNotes.push("تجاور بين استخدام الدعم العاطفي وعدم الارتياح للقرب في بعض إجاباتك. قد يتعلق كل منهما بعلاقات أو ظروف مختلفة؛ لا يثبت ذلك تناقضاً داخلياً. إذا رغبت، جرّب طلب دعم محدد وواضح من شخص تثق به.");
+        }
+        const tensionHTML = tensionNotes.length
+            ? tensionNotes.map(text=>`<p class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm leading-relaxed">${text}</p>`).join("")
+            : '<p class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm">لا يظهر في هذه الأزواج تقاطع مرتفع وفق عتبات العرض؛ وقد تظل الاستجابات مختلفة باختلاف الموقف والعلاقة.</p>';
+        const costKeys = ["denial","behavioral_disengagement","self_distraction","substitute_escape","self_blame"];
+        const topCostly = costKeys.map(key=>({key,score:copingScores[key]})).filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score)[0];
+        const copingPlanByKey = {
+            substitute_escape: {
+                cues:"عندما ألاحظ رغبة ملحّة في فتح الهاتف أو الانشغال بسلوك للهروب من ضغط ما.",
+                step:"أضع الهاتف جانباً لدقيقة، ألاحظ ما أحتاجه الآن (راحة، تواصل، أو خطوة عملية)، ثم أقرر بوعي ما أفعله تالياً.",
+                anchor:"يمكنني أخذ استراحة مقصودة، ثم اختيار خطوتي التالية بدلاً من أن أندفع تلقائياً."
+            },
+            self_blame: {
+                cues:"عندما ألاحظ تكرار عبارات اللوم مثل «كان يجب أن أفعل…».",
+                step:"أكتب ثلاث وقائع يمكن ملاحظتها، وما المعلومات التي كانت متاحة لي وقتها، ثم أضيف جملة أقولها لصديق في الموقف نفسه.",
+                anchor:"أستطيع أن أتعلم من قراري دون أن أحوّل الخطأ إلى حكم على قيمتي."
+            },
+            denial: {
+                cues:"عندما ألاحظ أنني أتصرف وكأن أمراً ضاغطاً لم يحدث أو أؤجل النظر إليه باستمرار.",
+                step:"أسمّي حقيقة واحدة أستطيع التعامل معها الآن، وأختار أصغر خطوة آمنة أو شخصاً أطلب منه المساندة.",
+                anchor:"يمكنني الاعتراف بما حدث بالتدريج؛ لست مطالباً بحل كل شيء دفعة واحدة."
+            },
+            behavioral_disengagement: {
+                cues:"عندما ألاحظ رغبة في التخلي عن كل المحاولات أو الانسحاب من نشاط مهم.",
+                step:"أختار خطوة لا تتجاوز دقيقتين، أو أطلب من شخص موثوق أن يساعدني على البدء.",
+                anchor:"تكفي خطوة صغيرة الآن؛ ويمكنني إعادة تقييم خطتي بعدها."
+            },
+            self_distraction: {
+                cues:"عندما ألاحظ أنني أتنقل بين أنشطة كثيرة فقط لأبعد تفكيري عن الأمر.",
+                step:"أختار استراحة قصيرة بوقت محدد، ثم أكتب متى سأعود للمشكلة أو ما الدعم الذي أحتاجه.",
+                anchor:"من حقي أن أرتاح، ويمكنني تحديد وقت للعودة بدلاً من أن أضغط على نفسي."
+            }
+        };
+        const selectedPlan = topCostly && topCostly.score >= 3.5 ? copingPlanByKey[topCostly.key] : {
+            cues:"عندما ألاحظ أن أسلوباً أستخدمه لا يخفف العبء أو لا يناسب هذا الموقف.",
+            step:"أتوقف لحظة وأسأل: هل أحتاج فعلاً إلى حل، أم قبول ما لا أتحكم به، أم دعماً، أم استراحة محددة؟",
+            anchor:"أستطيع تجربة أداة مختلفة وملاحظة أثرها، دون لوم نفسي على استجابتي الأولى."
+        };
+        const topCostlyLabel = topCostly ? window.FACET_NAMES[topCostly.key].ar : "لا تتوفر درجة كافية";
+        const microInterventions = {
+            substitute_escape:"ضع الهاتف جانباً لمدة دقيقة، وانظر حولك وسمِّ حاجتك الحالية قبل أن تقرر هل ستعود إليه الآن أم بعد استراحة.",
+            self_blame:"اكتب حقيقة واحدة قابلة للملاحظة عمّا حدث، ثم اكتب معلومة واحدة كانت متاحة لك وقت اتخاذ القرار.",
+            denial:"اذكر حقيقة واحدة عن الموقف بصياغة محايدة، ثم اختر سؤالاً عملياً صغيراً يمكنك الإجابة عنه.",
+            behavioral_disengagement:"اختر فعلاً يستغرق أقل من دقيقة ويقربك من طلب الدعم أو بدء خطوة أولى.",
+            self_distraction:"توقف دقيقة وحدد إن كانت هذه استراحة مؤقتة، ثم اختر وقتاً مناسباً للعودة أو لطلب المساندة."
+        };
+        const microIntervention = topCostly && topCostly.score >= 3.5
+            ? microInterventions[topCostly.key]
+            : "ثبّت قدميك، لاحظ ما حولك، سمِّ شعورك أو حاجتك، ثم اختر خطوة صغيرة أو استراحة محددة.";
+        const flexibilityCard = flexibilityPotential
+            ? '<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200"><strong>تقاطع استكشافي:</strong> ارتفع كل من المواجهة النشطة والقبول في إجاباتك. قد يشير هذا إلى توافر خيارين، لكنه لا يقيس وحده قدرتك على تبديلهما وفق السياق ومراجعة أثرهما. وتشمل المرونة التنظيمية قراءة السياق وتنوع الاستراتيجيات ومراجعة أثرها (Bonanno &amp; Burton, 2013; doi:10.1177/1745691613504116).</div>'
+            : '<div class="p-4 rounded-xl bg-gray-50 border"><strong>مؤشر المرونة:</strong> لا تكفي درجات هذا المحور وحدها لإثبات المرونة أو غيابها؛ فذلك يتطلب معرفة السياق وملاءمة الاستجابة ومراجعة نتيجتها، كما يشرح إطار المرونة التنظيمية (Bonanno &amp; Burton, 2013; doi:10.1177/1745691613504116).</div>';
+        const dashboardBars = [
+            ["خيارات قد تكون مساندة",supportiveMean,"#4f8f68"],
+            ["التعبير عن المشاعر",ventingMean,"#b38b3d"],
+            ["قد تزيد العبء إذا طغت",costlyMean,"#b96b64"]
+        ].map(([label,value,color])=>`<div class="space-y-1"><div class="flex justify-between text-xs"><span>${label}</span><strong>${Number.isFinite(value)?value.toFixed(2)+"/5":"—"}</strong></div><div class="h-3 bg-gray-100 rounded"><div style="width:${Number.isFinite(value)?Math.max(0,Math.min(100,value*20)):0}%;height:100%;background:${color};border-radius:999px"></div></div></div>`).join("");
+        let copingNarrative;
+        if (Number.isFinite(supportiveMean) && supportiveMean >= 3.5 && Number.isFinite(costlyMean) && costlyMean >= 3.5) {
+            copingNarrative = ["ترسانة متنوعة تحت الضغط","تظهر إجاباتك استخداماً متكرراً لخيارات عملية أو اجتماعية، وكذلك لاستراتيجيات قد تُبعدك عن المشكلة مؤقتاً. فكّر في اختيار الأداة بحسب ما يمكن تغييره وما يحتاج إلى احتمال أو دعم.","قبل التصرف، اسأل: هل أحتاج إلى خطوة عملية، أو مساندة، أو استراحة محددة؟ حدّد وقتاً تعود فيه إلى الأمر إذا اخترت تأجيله."];
+        } else if (Number.isFinite(supportiveMean) && supportiveMean >= 3.5 && Number.isFinite(costlyMean) && costlyMean <= 2.5) {
+            copingNarrative = ["موارد مواجهة حاضرة في إجاباتك","تصف إجاباتك لجوءاً متكرراً لعدد من الخيارات العملية والاجتماعية والوجدانية، مع تكرار أقل نسبياً لاستراتيجيات التجنب ضمن هذا النموذج.","امنح نفسك أيضاً مساحة للراحة أو للحزن دون أن تجعل كل شعور مهمةً ينبغي إصلاحها فوراً."];
+        } else if (Number.isFinite(costlyMean) && costlyMean >= 3.5) {
+            copingNarrative = ["طرق تخفف الضغط فوراً وتستحق الملاحظة","تظهر إجاباتك استخداماً متكرراً لاستراتيجيات قد تريحك مؤقتاً أو تبعدك عن الموقف. هذه ملاحظة عن إجاباتك وليست وصفاً ثابتاً لك.","اختر أصغر خطوة ممكنة في خمس دقائق، أو شارك ما تحتاجه مع شخص تثق به. لا تحاول حل المشكلة كلها دفعة واحدة."];
+        } else {
+            copingNarrative = ["استراتيجيات تتغير بحسب الموقف","لا يبرز في هذا الملخص اعتماد مرتفع بوضوح على مجموعة واحدة وفق نطاقات العرض الداخلية. قد تتغير استجاباتك باختلاف نوع الضغوط والموارد المتاحة.","دوّن ما جربته في موقف حديث: ماذا ساعد؟ ماذا زاد العبء؟ وما الخيار الذي تود تجربته المرة القادمة؟"];
+        }
+        const copingChapter = profileResults ? `
+            <section class="space-y-5 p-7 border border-gray-300 rounded-2xl page-break">
+                <h2 class="text-2xl font-bold">ترسانتك في مواجهة الحياة</h2>
+                <p class="text-sm leading-relaxed">هذا محور استكشافي من 28 عبارة أصلية مستوحاة من أبعاد Brief COPE، بخيارات إجابة خماسية ومن دون عكس للدرجات. أُضيف الإلهاء الرقمي/السلوكي كبديل عصري، ولا يساوي بُعد تعاطي المواد في النسخة الأصلية. كما نفصل الإلهاء الذهني عن الانسحاب السلوكي. لذلك لا تمثل هذه البنود نسخة Brief COPE الرسمية ولا تستخدم معاييرها.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${copingRows}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 bg-emerald-50 border rounded-xl"><strong>خيارات قد تكون مساندة:</strong> ${Number.isFinite(supportiveMean)?supportiveMean.toFixed(2)+"/5":"—"}</div>
+                    <div class="p-4 bg-amber-50 border rounded-xl"><strong>التعبير عن المشاعر:</strong> ${Number.isFinite(ventingMean)?ventingMean.toFixed(2)+"/5":"—"}</div>
+                    <div class="p-4 bg-rose-50 border rounded-xl"><strong>استراتيجيات قد تُبقي العبء إذا طغت:</strong> ${Number.isFinite(costlyMean)?costlyMean.toFixed(2)+"/5":"—"}</div>
+                </div>
+                <div class="p-5 bg-white border border-gray-300 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-lg">لوحة استراتيجيات المواجهة</h3>
+                    <p class="text-xs text-gray-600">الأشرطة تعرض متوسط تواتر الإجابة من 1 إلى 5، وليست نسب نجاح أو حصصاً من مئة. ترتيب المجموعات تحريري للتأمل، ولا يعني أن استراتيجية نافعة دائماً وأخرى ضارة دائماً.</p>
+                    <div class="space-y-3">${dashboardBars}</div>
+                    <div class="border-t pt-3">
+                        <h4 class="font-bold">أكثر خيارين مساندةً أبلغت عن استخدامهما</h4>
+                        <ul class="list-disc list-inside text-sm mt-2 space-y-1">${topToolsHTML}</ul>
+                        <p class="text-xs text-gray-600 mt-2">ارتفاع التواتر لا يثبت أن الاستراتيجية نجحت؛ اكتب أيهما نفعك فعلاً، وفي أي موقف:</p>
+                        <p class="border-b border-dashed h-10" contenteditable="true">&nbsp;</p>
+                    </div>
+                    ${flexibilityCard}
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-lg font-bold">تجاورات قد تستحق التأمل</h3>
+                    <p class="text-xs text-gray-600">هذه أنماط درجات متزامنة لا تثبت صراعاً أو سبباً نفسياً. قد تعكس سياقات أو علاقات مختلفة.</p>
+                    ${tensionHTML}
+                </div>
+                <div class="p-5 bg-amber-50 border border-amber-200 rounded-2xl">
+                    <h3 class="font-bold text-lg">${copingNarrative[0]}</h3>
+                    <p class="text-sm leading-relaxed mt-3">${copingNarrative[1]}</p>
+                    <p class="text-sm leading-relaxed mt-3"><strong>اقتراح عملي:</strong> ${copingNarrative[2]}</p>
+                </div>
+                <p class="text-xs text-gray-600">تُستخدم عتبة 3.5/5 هنا فقط لوصف تكرار أعلى نسبياً ضمن هذا النموذج، وليست معياراً أو حداً سريرياً. لا توجد درجة كلية موحدة للمحور. تقسيم الاستراتيجيات إلى مجموعات هو تنظيم تحريري للمنصة؛ أثرها يعتمد على السياق والتكرار والنتيجة التي تهم الشخص.</p>
+                <p class="text-xs text-gray-600 border-t pt-3">الإطار النظري: Carver, C. S. (1997). You want to measure coping but your protocol's too long: Consider the Brief COPE. <em>International Journal of Behavioral Medicine, 4</em>(1), 92–100. <a href="https://doi.org/10.1207/s15327558ijbm0401_6">doi:10.1207/s15327558ijbm0401_6</a>.</p>
+            </section>
+            <section class="space-y-5 p-7 border-2 border-amber-300 rounded-2xl page-break">
+                <div>
+                    <span class="text-xs uppercase tracking-wider text-amber-800">بطاقة تفاعلية قابلة للتخصيص</span>
+                    <h2 class="text-2xl font-bold mt-2">خطة صغيرة عندما يشتد الضغط</h2>
+                    <p class="text-sm leading-relaxed mt-2">بطاقة دعم ذاتي ثابتة ومخصصة من إجاباتك للتأمل؛ ليست نظام تدخل آني (JITAI) أو خدمة أزمات أو تشخيصاً. تعتمد على أعلى متوسط ضمن مجموعة الاستراتيجيات التي قد تُبقي العبء: <strong>${topCostlyLabel}</strong> (${topCostly ? topCostly.score.toFixed(2)+"/5" : "—"}). إذا كان المتوسط دون 3.5 فهذا يعني «الأعلى نسبياً ضمن هذه المجموعة» فقط، لا استخداماً مرتفعاً مطلقاً.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+                    <h3 class="font-bold">1. إشاراتك المبكرة</h3>
+                    <p class="text-sm">${selectedPlan.cues}</p>
+                    <p class="text-xs">لا توجد علامة جسدية واحدة تكشف استراتيجية بعينها. اختر بنفسك ما تلاحظه أولاً في الجسد أو الأفكار أو السلوك:</p>
+                    <p class="h-12 border-b border-dashed" contenteditable="true">&nbsp;</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-gray-300 space-y-3">
+                    <h3 class="font-bold">2. وقفة دقيقة للاختيار</h3>
+                    <p class="text-sm leading-relaxed">${microIntervention}</p>
+                    <p class="text-xs text-gray-600">إذا كان التنفس الهادئ مريحاً لك، جرّب زفيراً أطول قليلاً من الشهيق من دون إجبار أو حبس للنفس، وتوقف إذا زاد انزعاجك. دراسة التنهد الدوري اختبرت خمس دقائق يومياً لمدة شهر؛ لا تثبت أن ثلاث مرات توقف القلق فوراً.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+                    <h3 class="font-bold">3. خطتي «إذا… فسأ…» وعبارتي المساندة</h3>
+                    <p class="text-sm"><strong>إذا:</strong> ${selectedPlan.cues} <strong>فسأ:</strong> ${selectedPlan.step}</p>
+                    <p class="text-sm"><strong>عبارتي:</strong> ${selectedPlan.anchor}</p>
+                    <p class="text-xs">عدّل الخطة لتناسب ظروفك، واكتب متى ستجربها:</p>
+                    <p class="h-12 border-b border-dashed" contenteditable="true">&nbsp;</p>
+                    <p class="text-[10px] text-gray-500">اكتب في هذه الحقول في العرض الرقمي قبل الطباعة؛ نسخة PDF ثابتة وليست نموذجاً بحقوق PDF تفاعلية.</p>
+                </div>
+                <div class="text-xs text-gray-600 border-t pt-3 space-y-1">
+                    <p>الإطار العملي لخطط «إذا… فسأ…»: Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493">doi:10.1037/0003-066X.54.7.493</a>.</p>
+                    <p>التنهد الدوري: Balban et al. (2023) درسوا ممارسة تنفسية يومية من خمس دقائق على مدى شهر؛ لا تُسند الدراسة ادعاء تأثير فوري لثلاث تكرارات. <a href="https://doi.org/10.1016/j.xcrm.2022.100895">doi:10.1016/j.xcrm.2022.100895</a>.</p>
+                    <p>هذه البطاقة ليست بديلاً عن التواصل مع مختص أو خدمات الطوارئ المحلية إذا كنت في خطر مباشر أو غير قادر على الحفاظ على سلامتك.</p>
+                </div>
+            </section>` : "";
         const allQuestions = window.ASSESSMENT_QUESTIONS || [];
         const allEssayQuestions = window.ESSAY_QUESTIONS_LIST || [];
 
@@ -276,7 +445,8 @@ const BookContentGenerator = {
                     <p class="text-[10px] text-gray-500">يمكن تعبئة الجدول في العرض الرقمي قبل الطباعة؛ تصدير PDF هنا يُنتج ورقة عمل قابلة للطباعة ولا يضيف حقول PDF تفاعلية.</p>
                 </section>
 
-                ${attachmentChapter}
+${attachmentChapter}
+                ${copingChapter}
 
                 <!-- ================= 2. صفحة الإهداء الإنساني الخاص من المنصة ================= -->
                 <div class="min-h-[85vh] flex flex-col justify-center items-center text-center p-8 sm:p-16 border-b-2 border-gray-200 page-break">
