@@ -1,4 +1,4 @@
-// Public preview only. The paid full book is delivered manually after payment is verified.
+// Public preview only; the complete book is not part of this site.
 const BookContentGenerator = {
     getChapterTeasers(lang = "ar") {
         const chapters = [
@@ -32,9 +32,6 @@ const BookContentGenerator = {
         const name = safe(user?.name || (isEn ? "Reader" : "القارئ"));
         const date = new Intl.DateTimeFormat(isEn ? "en" : "ar", {year:"numeric",month:"long",day:"numeric"}).format(new Date());
         const chapterCards = chapters.map((c,i)=>`<article class="p-4 border border-stone-200 bg-white rounded-xl"><h3 class="font-bold">${i+1}. ${safe(c.title)}</h3><p class="text-sm mt-2">${safe(c.teaser)}</p></article>`).join("");
-        const whatsappText = encodeURIComponent(isEn
-            ? "Hello, I would like to purchase the personalized self-reflection book for $10. Please let me know the available payment methods. I understand the full PDF is sent after payment is manually verified."
-            : "مرحباً، أرغب بشراء كتاب الاستكشاف الذاتي المخصص بسعر 10 دولارات. يرجى إبلاغي بطرق الدفع المتاحة. أعلم أن النسخة الكاملة تُرسل بعد التحقق اليدوي من الدفع.");
         return `<article class="space-y-8 text-stone-900 leading-relaxed">
             <header class="p-8 sm:p-12 border-4 border-amber-700 rounded-3xl text-center page-break">
                 <p class="uppercase tracking-[.2em] text-xs">${isEn ? "A preview of your personalized workbook" : "معاينة من كتابك الاستكشافي المخصص"}</p>
@@ -47,8 +44,8 @@ const BookContentGenerator = {
                     ? "The full workbook brings together five self-exploration areas: personality, emotional self-reflection, relationships, coping, and values. It includes descriptive charts, reflection exercises, a flexible 90-day plan, references, and journaling pages."
                     : "يجمع الكتاب الكامل خمسة مجالات للاستكشاف الذاتي: الشخصية، والتأمل العاطفي، والعلاقات، والمواجهة، والقيم. ويتضمن مؤشرات وصفية وتمارين للتأمل وخطة مرنة لـ90 يوماً ومراجع وصفحات تدوين."}</p>
                 <p class="text-sm">${isEn
-                    ? "This preview shows the chapter themes and a short sample. The full personalized PDF is not displayed or downloadable here. It is sent by the site supervisor after payment is manually confirmed."
-                    : "تعرض هذه المعاينة موضوعات الفصول ونبذة قصيرة فقط. لا تظهر النسخة الشخصية الكاملة هنا ولا تتاح للتنزيل؛ ترسلها مشرفة الموقع بعد التحقق اليدوي من الدفع."}</p>
+                    ? "This preview shows the chapter themes and a short sample. This preview does not display the full personalized book or provide a download."
+                    : "تعرض هذه المعاينة موضوعات الفصول ونبذة قصيرة فقط. لا تعرض هذه المعاينة الكتاب الشخصي الكامل ولا تتيح تنزيله."}</p>
             </section>
             <section class="space-y-3 p-6 border rounded-2xl">
                 <h2 class="text-2xl font-bold">${isEn ? "Inside the full workbook" : "ماذا يتضمن الكتاب الكامل؟"}</h2>
@@ -61,14 +58,11 @@ const BookContentGenerator = {
                     : "«الدرجة لقطة لإجاباتك في هذا التمرين، وليست تعريفاً كاملاً بك. استخدمها لتطرح سؤالاً أفضل عمّا يساعدك على الازدهار في مواقف مختلفة»."}</blockquote>
                 <p class="text-xs">${isEn ? "Illustrative sample text; not a clinical interpretation." : "صياغة توضيحية للتأمل، وليست تفسيراً سريرياً."}</p>
             </section>
-            <section class="p-6 border-2 border-amber-700 rounded-2xl space-y-3">
-                <h2 class="text-xl font-bold">${isEn ? "Full book · $10 USD" : "الكتاب الكامل · 10 دولارات أمريكية"}</h2>
+            <section class="p-6 border border-stone-300 rounded-2xl space-y-3">
+                <h2 class="text-xl font-bold">${isEn ? "Preview only" : "معاينة فقط"}</h2>
                 <p>${isEn
-                    ? "Contact the site supervisor on WhatsApp to choose a payment method. After payment is received and manually approved, the full PDF will be sent to you via WhatsApp or email."
-                    : "تواصل مع مشرفة الموقع عبر واتساب لاختيار طريقة الدفع. بعد استلام المبلغ والموافقة عليه يدوياً، تُرسل إليك نسخة PDF كاملة عبر واتساب أو البريد الإلكتروني."}</p>
-                <a class="inline-block px-5 py-3 rounded-xl bg-stone-900 text-white font-bold" target="_blank" rel="noopener noreferrer" href="https://wa.me/962770795947?text=${whatsappText}">${isEn ? "WhatsApp: +962 77 079 5947" : "واتساب: ‎+962 77 079 5947"}</a>
-                <p class="text-sm">${isEn ? "Email for book delivery: " : "البريد الإلكتروني لإرسال الكتاب: "}<a class="underline" href="mailto:one497303@gmail.com">one497303@gmail.com</a></p>
-                <p class="text-xs text-stone-600">${isEn ? "This site does not process payments or automatically verify them. Delivery is handled manually by the site supervisor." : "لا يعالج الموقع المدفوعات ولا يتحقق منها تلقائياً؛ تتولى مشرفة الموقع الإرسال يدوياً."}</p>
+                    ? "This preview does not include the full personalized book or a download. The full book is not available through this GitHub Pages site."
+                    : "هذه المعاينة لا تتضمن الكتاب الشخصي الكامل ولا تتيح تنزيله. النسخة الكاملة غير متاحة عبر موقع GitHub Pages هذا."}</p>
             </section>
         </article>`;
     }
