@@ -9,8 +9,8 @@ const AXIS_NAMES = {
     extraversion: { ar: "الانبساط الاجتماعي", en: "Extraversion", fr: "Extraversion", hi: "बहिर्मुखता", de: "Extraversion" },
     agreeableness: { ar: "التوافق الاجتماعي", en: "Agreeableness", fr: "Agréabilité", hi: "सहमति", de: "Verträglichkeit" },
     conscientiousness: { ar: "الانضباط والضمير الحي", en: "Conscientiousness", fr: "Conscience", hi: "कर्तव्यनिष्ठा", de: "Gewissenhaftigkeit" },
-    neuroticism: { ar: "الاستقرار الانفعالي", en: "Emotional Stability", fr: "Stabilité Émotionnelle", hi: "भावनात्मक स्थिरता", de: "Emotionale Stabilität" },
-    openness: { ar: "الانفتاح على الخبرة", en: "Openness to Experience", fr: "Ouverture d'Esprit", hi: "अनुभव के प्रति खुलापन", de: "Offenheit für Erfahrungen" },
+    neuroticism: { ar: "الانفعالية السلبية", en: "Negative Emotionality", fr: "Stabilité Émotionnelle", hi: "भावनात्मक स्थिरता", de: "Emotionale Stabilität" },
+    openness: { ar: "الانفتاح على الخبرة", en: "Open-Mindedness", fr: "Ouverture d'Esprit", hi: "अनुभव के प्रति खुलापन", de: "Offenheit für Erfahrungen" },
     eq: { ar: "الذكاء العاطفي", en: "Emotional Intelligence", fr: "Intelligence Émotionnelle", hi: "भावनात्मक बुद्धिमत्ता", de: "Emotionale Intelligenz" },
     self_esteem: { ar: "تقدير الذات والكفاءة", en: "Self-Esteem & Efficacy", fr: "Estime de Soi", hi: "आत्मसम्मान", de: "Selbstwertgefühl" },
     resilience: { ar: "المرونة النفسية", en: "Psychological Resilience", fr: "Résilience Psychologique", hi: "मानसिक लचीलापन", de: "Psychologische Resilienz" },
@@ -20,43 +20,672 @@ const AXIS_NAMES = {
     lie_scale: { ar: "مقياس الصدق والاتساق", en: "Truth & Validity Scale", fr: "Échelle de Validité", hi: "सत्यता पैमाना", de: "Aufrichtigkeitsskala" }
 };
 
+// صياغات أصلية للاستكشاف مستوحاة من مجالات Big Five؛ ليست بنود BFI-2 الرسمية ولا نسخة عربية مقننة.
+const BIG_FIVE_EXPLORATION_ITEMS = [
+    {
+        "ar": "أنا شخص اجتماعي وأستمتع بالتفاعل مع الآخرين.",
+        "en": "أنا شخص اجتماعي وأستمتع بالتفاعل مع الآخرين.",
+        "axis": "extraversion",
+        "facet": "sociability",
+        "facetName": {
+            "ar": "الاجتماعية",
+            "en": "Sociability"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أنا أميل إلى التحفظ وأفضّل قضاء وقتي وحدي.",
+        "en": "أنا أميل إلى التحفظ وأفضّل قضاء وقتي وحدي.",
+        "axis": "extraversion",
+        "facet": "sociability",
+        "facetName": {
+            "ar": "الاجتماعية",
+            "en": "Sociability"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أستمد الحيوية من وجودي مع الناس.",
+        "en": "أستمد الحيوية من وجودي مع الناس.",
+        "axis": "extraversion",
+        "facet": "sociability",
+        "facetName": {
+            "ar": "الاجتماعية",
+            "en": "Sociability"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفضل الهدوء على التجمعات الصاخبة.",
+        "en": "أفضل الهدوء على التجمعات الصاخبة.",
+        "axis": "extraversion",
+        "facet": "sociability",
+        "facetName": {
+            "ar": "الاجتماعية",
+            "en": "Sociability"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أعبّر عن رأيي عندما يكون لدي ما أقوله.",
+        "en": "أعبّر عن رأيي عندما يكون لدي ما أقوله.",
+        "axis": "extraversion",
+        "facet": "assertiveness",
+        "facetName": {
+            "ar": "الحزم",
+            "en": "Assertiveness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أتردد في تولي زمام المبادرة.",
+        "en": "أتردد في تولي زمام المبادرة.",
+        "axis": "extraversion",
+        "facet": "assertiveness",
+        "facetName": {
+            "ar": "الحزم",
+            "en": "Assertiveness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أرتاح عند قيادة نقاش أو نشاط جماعي.",
+        "en": "أرتاح عند قيادة نقاش أو نشاط جماعي.",
+        "axis": "extraversion",
+        "facet": "assertiveness",
+        "facetName": {
+            "ar": "الحزم",
+            "en": "Assertiveness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفضل ترك القيادة لشخص آخر.",
+        "en": "أفضل ترك القيادة لشخص آخر.",
+        "axis": "extraversion",
+        "facet": "assertiveness",
+        "facetName": {
+            "ar": "الحزم",
+            "en": "Assertiveness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أحافظ على نشاطي خلال يومي.",
+        "en": "أحافظ على نشاطي خلال يومي.",
+        "axis": "extraversion",
+        "facet": "energy",
+        "facetName": {
+            "ar": "مستوى النشاط",
+            "en": "Energy Level"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفضل إيقاعاً هادئاً وقليل الأنشطة.",
+        "en": "أفضل إيقاعاً هادئاً وقليل الأنشطة.",
+        "axis": "extraversion",
+        "facet": "energy",
+        "facetName": {
+            "ar": "مستوى النشاط",
+            "en": "Energy Level"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أحب البقاء منشغلاً بأنشطة متنوعة.",
+        "en": "أحب البقاء منشغلاً بأنشطة متنوعة.",
+        "axis": "extraversion",
+        "facet": "energy",
+        "facetName": {
+            "ar": "مستوى النشاط",
+            "en": "Energy Level"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أحتاج فترات طويلة من السكون.",
+        "en": "أحتاج فترات طويلة من السكون.",
+        "axis": "extraversion",
+        "facet": "energy",
+        "facetName": {
+            "ar": "مستوى النشاط",
+            "en": "Energy Level"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أنتبه لمشاعر الآخرين وأحاول فهمهم.",
+        "en": "أنتبه لمشاعر الآخرين وأحاول فهمهم.",
+        "axis": "agreeableness",
+        "facet": "compassion",
+        "facetName": {
+            "ar": "التعاطف",
+            "en": "Compassion"
+        },
+        "rev": false
+    },
+    {
+        "ar": "قد أتجاهل مشاعر الآخرين عند التركيز على هدفي.",
+        "en": "قد أتجاهل مشاعر الآخرين عند التركيز على هدفي.",
+        "axis": "agreeableness",
+        "facet": "compassion",
+        "facetName": {
+            "ar": "التعاطف",
+            "en": "Compassion"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أتعاطف مع من يمر بوقت صعب.",
+        "en": "أتعاطف مع من يمر بوقت صعب.",
+        "axis": "agreeableness",
+        "facet": "compassion",
+        "facetName": {
+            "ar": "التعاطف",
+            "en": "Compassion"
+        },
+        "rev": false
+    },
+    {
+        "ar": "نادراً ما أتأثر بمشاعر الآخرين.",
+        "en": "نادراً ما أتأثر بمشاعر الآخرين.",
+        "axis": "agreeableness",
+        "facet": "compassion",
+        "facetName": {
+            "ar": "التعاطف",
+            "en": "Compassion"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أتعامل باحترام حتى عند الاختلاف.",
+        "en": "أتعامل باحترام حتى عند الاختلاف.",
+        "axis": "agreeableness",
+        "facet": "respect",
+        "facetName": {
+            "ar": "الاحترام",
+            "en": "Respectfulness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "قد أنتقد الآخرين بحدة.",
+        "en": "قد أنتقد الآخرين بحدة.",
+        "axis": "agreeableness",
+        "facet": "respect",
+        "facetName": {
+            "ar": "الاحترام",
+            "en": "Respectfulness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أختار كلماتي كي لا أقلل من شأن أحد.",
+        "en": "أختار كلماتي كي لا أقلل من شأن أحد.",
+        "axis": "agreeableness",
+        "facet": "respect",
+        "facetName": {
+            "ar": "الاحترام",
+            "en": "Respectfulness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "لا أراعي مشاعر الآخرين أثناء النقاش.",
+        "en": "لا أراعي مشاعر الآخرين أثناء النقاش.",
+        "axis": "agreeableness",
+        "facet": "respect",
+        "facetName": {
+            "ar": "الاحترام",
+            "en": "Respectfulness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أحسن الظن بالآخرين ما لم يظهر سبب للحذر.",
+        "en": "أحسن الظن بالآخرين ما لم يظهر سبب للحذر.",
+        "axis": "agreeableness",
+        "facet": "trust",
+        "facetName": {
+            "ar": "الثقة",
+            "en": "Trust"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفترض أن وراء تصرفات الناس مصلحة خفية.",
+        "en": "أفترض أن وراء تصرفات الناس مصلحة خفية.",
+        "axis": "agreeableness",
+        "facet": "trust",
+        "facetName": {
+            "ar": "الثقة",
+            "en": "Trust"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أثق غالباً بنوايا الناس الحسنة.",
+        "en": "أثق غالباً بنوايا الناس الحسنة.",
+        "axis": "agreeableness",
+        "facet": "trust",
+        "facetName": {
+            "ar": "الثقة",
+            "en": "Trust"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أجد صعوبة في تصديق النوايا الطيبة.",
+        "en": "أجد صعوبة في تصديق النوايا الطيبة.",
+        "axis": "agreeableness",
+        "facet": "trust",
+        "facetName": {
+            "ar": "الثقة",
+            "en": "Trust"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أحافظ على ترتيب أغراضي ومساحة عملي.",
+        "en": "أحافظ على ترتيب أغراضي ومساحة عملي.",
+        "axis": "conscientiousness",
+        "facet": "organization",
+        "facetName": {
+            "ar": "التنظيم",
+            "en": "Organization"
+        },
+        "rev": false
+    },
+    {
+        "ar": "يصعب عليّ إبقاء أغراضي مرتبة.",
+        "en": "يصعب عليّ إبقاء أغراضي مرتبة.",
+        "axis": "conscientiousness",
+        "facet": "organization",
+        "facetName": {
+            "ar": "التنظيم",
+            "en": "Organization"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أنظم مهامي ومستلزماتها بوضوح.",
+        "en": "أنظم مهامي ومستلزماتها بوضوح.",
+        "axis": "conscientiousness",
+        "facet": "organization",
+        "facetName": {
+            "ar": "التنظيم",
+            "en": "Organization"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أترك الفوضى تتراكم حولي.",
+        "en": "أترك الفوضى تتراكم حولي.",
+        "axis": "conscientiousness",
+        "facet": "organization",
+        "facetName": {
+            "ar": "التنظيم",
+            "en": "Organization"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أواصل المهمة حتى إنجازها.",
+        "en": "أواصل المهمة حتى إنجازها.",
+        "axis": "conscientiousness",
+        "facet": "productiveness",
+        "facetName": {
+            "ar": "الإنتاجية",
+            "en": "Productiveness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أؤجل المهام التي تتطلب جهداً مستمراً.",
+        "en": "أؤجل المهام التي تتطلب جهداً مستمراً.",
+        "axis": "conscientiousness",
+        "facet": "productiveness",
+        "facetName": {
+            "ar": "الإنتاجية",
+            "en": "Productiveness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أخصص وقتاً كافياً لإنهاء ما أبدأه.",
+        "en": "أخصص وقتاً كافياً لإنهاء ما أبدأه.",
+        "axis": "conscientiousness",
+        "facet": "productiveness",
+        "facetName": {
+            "ar": "الإنتاجية",
+            "en": "Productiveness"
+        },
+        "rev": false
+    },
+    {
+        "ar": "يصعب عليّ مواصلة الجهد حتى الإتمام.",
+        "en": "يصعب عليّ مواصلة الجهد حتى الإتمام.",
+        "axis": "conscientiousness",
+        "facet": "productiveness",
+        "facetName": {
+            "ar": "الإنتاجية",
+            "en": "Productiveness"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أفي بالتزاماتي وأحترم المواعيد.",
+        "en": "أفي بالتزاماتي وأحترم المواعيد.",
+        "axis": "conscientiousness",
+        "facet": "responsibility",
+        "facetName": {
+            "ar": "المسؤولية",
+            "en": "Responsibility"
+        },
+        "rev": false
+    },
+    {
+        "ar": "قد أنسى مواعيدي أو التزاماتي.",
+        "en": "قد أنسى مواعيدي أو التزاماتي.",
+        "axis": "conscientiousness",
+        "facet": "responsibility",
+        "facetName": {
+            "ar": "المسؤولية",
+            "en": "Responsibility"
+        },
+        "rev": true
+    },
+    {
+        "ar": "يمكن الاعتماد عليّ في الوفاء بوعودي.",
+        "en": "يمكن الاعتماد عليّ في الوفاء بوعودي.",
+        "axis": "conscientiousness",
+        "facet": "responsibility",
+        "facetName": {
+            "ar": "المسؤولية",
+            "en": "Responsibility"
+        },
+        "rev": false
+    },
+    {
+        "ar": "لا ألتزم دائماً بما أتعهد به.",
+        "en": "لا ألتزم دائماً بما أتعهد به.",
+        "axis": "conscientiousness",
+        "facet": "responsibility",
+        "facetName": {
+            "ar": "المسؤولية",
+            "en": "Responsibility"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أقلق عندما أواجه أمراً غير مؤكد.",
+        "en": "أقلق عندما أواجه أمراً غير مؤكد.",
+        "axis": "neuroticism",
+        "facet": "anxiety",
+        "facetName": {
+            "ar": "القلق",
+            "en": "Anxiety"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أبقى هادئاً غالباً في المواقف غير الواضحة.",
+        "en": "أبقى هادئاً غالباً في المواقف غير الواضحة.",
+        "axis": "neuroticism",
+        "facet": "anxiety",
+        "facetName": {
+            "ar": "القلق",
+            "en": "Anxiety"
+        },
+        "rev": true
+    },
+    {
+        "ar": "تراودني المخاوف عند التفكير في المستقبل.",
+        "en": "تراودني المخاوف عند التفكير في المستقبل.",
+        "axis": "neuroticism",
+        "facet": "anxiety",
+        "facetName": {
+            "ar": "القلق",
+            "en": "Anxiety"
+        },
+        "rev": false
+    },
+    {
+        "ar": "نادراً ما أتوتر بسبب أمور قد تحدث.",
+        "en": "نادراً ما أتوتر بسبب أمور قد تحدث.",
+        "axis": "neuroticism",
+        "facet": "anxiety",
+        "facetName": {
+            "ar": "القلق",
+            "en": "Anxiety"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أمر بفترات من الحزن أو انخفاض المزاج.",
+        "en": "أمر بفترات من الحزن أو انخفاض المزاج.",
+        "axis": "neuroticism",
+        "facet": "depression",
+        "facetName": {
+            "ar": "الميل إلى الحزن",
+            "en": "Depressive Affect"
+        },
+        "rev": false
+    },
+    {
+        "ar": "نادراً ما أشعر بالحزن لفترة ملحوظة.",
+        "en": "نادراً ما أشعر بالحزن لفترة ملحوظة.",
+        "axis": "neuroticism",
+        "facet": "depression",
+        "facetName": {
+            "ar": "الميل إلى الحزن",
+            "en": "Depressive Affect"
+        },
+        "rev": true
+    },
+    {
+        "ar": "قد يستمر إحباطي بعد خيبة أمل.",
+        "en": "قد يستمر إحباطي بعد خيبة أمل.",
+        "axis": "neuroticism",
+        "facet": "depression",
+        "facetName": {
+            "ar": "الميل إلى الحزن",
+            "en": "Depressive Affect"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أتعافى سريعاً من مشاعر الإحباط.",
+        "en": "أتعافى سريعاً من مشاعر الإحباط.",
+        "axis": "neuroticism",
+        "facet": "depression",
+        "facetName": {
+            "ar": "الميل إلى الحزن",
+            "en": "Depressive Affect"
+        },
+        "rev": true
+    },
+    {
+        "ar": "تتغير مشاعري بسرعة في بعض المواقف.",
+        "en": "تتغير مشاعري بسرعة في بعض المواقف.",
+        "axis": "neuroticism",
+        "facet": "volatility",
+        "facetName": {
+            "ar": "التقلب الانفعالي",
+            "en": "Emotional Volatility"
+        },
+        "rev": false
+    },
+    {
+        "ar": "يبقى مزاجي مستقراً غالباً.",
+        "en": "يبقى مزاجي مستقراً غالباً.",
+        "axis": "neuroticism",
+        "facet": "volatility",
+        "facetName": {
+            "ar": "التقلب الانفعالي",
+            "en": "Emotional Volatility"
+        },
+        "rev": true
+    },
+    {
+        "ar": "قد أنتقل سريعاً من الهدوء إلى الانفعال.",
+        "en": "قد أنتقل سريعاً من الهدوء إلى الانفعال.",
+        "axis": "neuroticism",
+        "facet": "volatility",
+        "facetName": {
+            "ar": "التقلب الانفعالي",
+            "en": "Emotional Volatility"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أحافظ عادة على استقرار مشاعري.",
+        "en": "أحافظ عادة على استقرار مشاعري.",
+        "axis": "neuroticism",
+        "facet": "volatility",
+        "facetName": {
+            "ar": "التقلب الانفعالي",
+            "en": "Emotional Volatility"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أستمتع بتعلم موضوعات جديدة والتعمق فيها.",
+        "en": "أستمتع بتعلم موضوعات جديدة والتعمق فيها.",
+        "axis": "openness",
+        "facet": "curiosity",
+        "facetName": {
+            "ar": "الفضول الفكري",
+            "en": "Intellectual Curiosity"
+        },
+        "rev": false
+    },
+    {
+        "ar": "لا تجذبني الأفكار أو الموضوعات الفكرية.",
+        "en": "لا تجذبني الأفكار أو الموضوعات الفكرية.",
+        "axis": "openness",
+        "facet": "curiosity",
+        "facetName": {
+            "ar": "الفضول الفكري",
+            "en": "Intellectual Curiosity"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أبحث عن معلومات توسع فهمي.",
+        "en": "أبحث عن معلومات توسع فهمي.",
+        "axis": "openness",
+        "facet": "curiosity",
+        "facetName": {
+            "ar": "الفضول الفكري",
+            "en": "Intellectual Curiosity"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفضل تجنب النقاشات المجردة.",
+        "en": "أفضل تجنب النقاشات المجردة.",
+        "axis": "openness",
+        "facet": "curiosity",
+        "facetName": {
+            "ar": "الفضول الفكري",
+            "en": "Intellectual Curiosity"
+        },
+        "rev": true
+    },
+    {
+        "ar": "ألاحظ الجمال في الفن أو الموسيقى أو الطبيعة.",
+        "en": "ألاحظ الجمال في الفن أو الموسيقى أو الطبيعة.",
+        "axis": "openness",
+        "facet": "aesthetics",
+        "facetName": {
+            "ar": "الحساسية الجمالية",
+            "en": "Aesthetic Sensitivity"
+        },
+        "rev": false
+    },
+    {
+        "ar": "نادراً ما يلفتني الجانب الجمالي.",
+        "en": "نادراً ما يلفتني الجانب الجمالي.",
+        "axis": "openness",
+        "facet": "aesthetics",
+        "facetName": {
+            "ar": "الحساسية الجمالية",
+            "en": "Aesthetic Sensitivity"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أتأثر أحياناً بتجربة فنية أو منظر جميل.",
+        "en": "أتأثر أحياناً بتجربة فنية أو منظر جميل.",
+        "axis": "openness",
+        "facet": "aesthetics",
+        "facetName": {
+            "ar": "الحساسية الجمالية",
+            "en": "Aesthetic Sensitivity"
+        },
+        "rev": false
+    },
+    {
+        "ar": "لا أهتم كثيراً بالفن أو الجمال.",
+        "en": "لا أهتم كثيراً بالفن أو الجمال.",
+        "axis": "openness",
+        "facet": "aesthetics",
+        "facetName": {
+            "ar": "الحساسية الجمالية",
+            "en": "Aesthetic Sensitivity"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أستخدم خيالي لتصور احتمالات وأفكار جديدة.",
+        "en": "أستخدم خيالي لتصور احتمالات وأفكار جديدة.",
+        "axis": "openness",
+        "facet": "imagination",
+        "facetName": {
+            "ar": "الخيال الإبداعي",
+            "en": "Creative Imagination"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أفضل الوقائع الملموسة دون تخيل احتمالات.",
+        "en": "أفضل الوقائع الملموسة دون تخيل احتمالات.",
+        "axis": "openness",
+        "facet": "imagination",
+        "facetName": {
+            "ar": "الخيال الإبداعي",
+            "en": "Creative Imagination"
+        },
+        "rev": true
+    },
+    {
+        "ar": "أستمتع بابتكار طرق غير مألوفة للتعبير.",
+        "en": "أستمتع بابتكار طرق غير مألوفة للتعبير.",
+        "axis": "openness",
+        "facet": "imagination",
+        "facetName": {
+            "ar": "الخيال الإبداعي",
+            "en": "Creative Imagination"
+        },
+        "rev": false
+    },
+    {
+        "ar": "أميل إلى الحلول المألوفة وأتحفظ على التجريب.",
+        "en": "أميل إلى الحلول المألوفة وأتحفظ على التجريب.",
+        "axis": "openness",
+        "facet": "imagination",
+        "facetName": {
+            "ar": "الخيال الإبداعي",
+            "en": "Creative Imagination"
+        },
+        "rev": true
+    }
+];
+
 const RAW_ITEMS_BLUEPRINT = [
-    // --- 1. Big Five: Extraversion (الانبساط) ---
-    { ar: "أستمتع بالتجمعات الاجتماعية وأشعر بالحيوية وسط الناس.", en: "I enjoy social gatherings and feel energized around people.", fr: "J'apprécie les rassemblements sociaux et me sens plein d'énergie entouré.", hi: "मैं सामाजिक समारोहों का आनंद लेता हूँ और लोगों के बीच ऊर्जावान महसूस करता हूँ।", de: "Ich genieße gesellige Zusammenkünfte und fühle mich unter Menschen energiegeladen.", axis: "extraversion", rev: false },
-    { ar: "أفضل قضاء أوقاتي بمفردي في الهدوء بدلاً من الأماكن الصاخبة.", en: "I prefer spending quiet time alone rather than in crowded places.", fr: "Je préfère passer du temps seul au calme plutôt que dans des endroits bruyants.", hi: "मैं भीड़-भाड़ वाली जगहों की तुलना में अकेले शांति से समय बिताना पसंद करता हूँ।", de: "Ich verbringe ruhige Zeit lieber allein als an belebten Orten.", axis: "extraversion", rev: true },
-    { ar: "أبادر ببدء الحديث مع الغرباء دون تردد أو قلق.", en: "I initiate conversations with strangers easily.", fr: "J'engage facilement la conversation avec des inconnus.", hi: "मैं अजनबियों से आसानी से बातचीत शुरू करता हूँ।", de: "Ich beginne mühelos Gespräche mit Fremden.", axis: "extraversion", rev: false },
-    { ar: "أشعر بالإنهاك بعد حضور مناسبة اجتماعية طويلة.", en: "I feel exhausted after attending a long social event.", fr: "Je me sens épuisé après un long événement social.", hi: "किसी लंबे सामाजिक कार्यक्रम के बाद मैं थका हुआ महसूस करता हूँ।", de: "Nach einer langen gesellschaftlichen Veranstaltung fühle ich mich erschöpft.", axis: "extraversion", rev: true },
-    { ar: "أحب أن أكون في قلب النشاط والفعاليات الجماعية.", en: "I like to be at the center of group activities.", fr: "J'aime être au centre des activités de groupe.", hi: "मुझे समूह की गतिविधियों के केंद्र में रहना पसंद है।", de: "Ich stehe gerne im Mittelpunkt von Gruppenaktivitäten.", axis: "extraversion", rev: false },
-    { ar: "أجد صعوبة في التعبير عن رأيي في المجموعات الكبيرة.", en: "I find it difficult to voice my opinions in large groups.", fr: "J'ai du mal à exprimer mon opinion dans de grands groupes.", hi: "मुझे बड़े समूहों में अपनी राय व्यक्त करने में कठिनाई होती है।", de: "Es fällt mir schwer, meine Meinung in großen Gruppen zu äußern.", axis: "extraversion", rev: true },
-
-    // --- 2. Big Five: Agreeableness (التوافق والتعاطف الاجتماعي) ---
-    { ar: "أهتم بمشاعر الآخرين بصدق وأبادر بمساعدتهم دون انتظار مقابل.", en: "I genuinely care about others' feelings and help without expecting returns.", fr: "Je me soucie sincèrement des sentiments des autres et j'aide sans rien attendre.", hi: "मैं दूसरों की भावनाओं की परवाह करता हूँ और बिना किसी स्वार्थ के मदद करता हूँ।", de: "Ich kümmere mich aufrichtig um die Gefühle anderer und helfe ohne Gegenleistung.", axis: "agreeableness", rev: false },
-    { ar: "أشكك أحياناً في نوايا الآخرين وأتساءل عن دوافعهم الخفية.", en: "I sometimes doubt others' motives and suspect hidden intentions.", fr: "Je doute parfois des intentions des autres.", hi: "मुझे कभी-कभी दूसरों के इरादों पर संदेह होता है।", de: "Manchmal zweifle ich an den Motiven anderer.", axis: "agreeableness", rev: true },
-    { ar: "أفضل التسامح والصفح على الاحتفاظ بالضغائن.", en: "I prioritize forgiveness over holding grudges.", fr: "Je préfère le pardon à la rancœur.", hi: "मैं मनमुटाव रखने के बजाय माफ करना पसंद करता हूँ।", de: "Ich vergebe lieber, als Groll zu hegen.", axis: "agreeableness", rev: false },
-    { ar: "أجد نفسي أحياناً قاسياً أو غير مبالٍ بمشاعر الآخرين.", en: "I occasionally find myself harsh or indifferent to others' feelings.", fr: "Je me surprends parfois à être dur ou indifférent.", hi: "मैं कभी-कभी दूसरों की भावनाओं के प्रति कठोर या उदासीन हो जाता हूँ।", de: "Gelegentlich ertappe ich mich dabei, hart oder gleichgültig zu sein.", axis: "agreeableness", rev: true },
-    { ar: "أحرص دائماً على خلق بيئة يسودها الانسجام وتجنب النزاع العقيم.", en: "I always strive for harmony and avoid unnecessary conflict.", fr: "Je recherche toujours l'harmonie et évite les conflits inutiles.", hi: "मैं हमेशा सद्भाव बनाए रखने और अनावश्यक विवाद से बचने का प्रयास करता हूँ।", de: "Ich bemühe mich stets um Harmonie und meide unnötigen Streit.", axis: "agreeableness", rev: false },
-
-    // --- 3. Big Five: Conscientiousness (الضمير الحي والانضباط) ---
-    { ar: "ألتزم بالمواعيد المحددة بدقة وأنظم يومي مسبقاً.", en: "I adhere strictly to deadlines and organize my day in advance.", fr: "Je respecte scrupuleusement les délais et organise ma journée.", hi: "मैं समय-सीमा का कड़ाई से पालन करता हूँ और अपने दिन की पूर्व योजना बनाता हूँ।", de: "Ich halte Fristen strikt ein und plane meinen Tag im Voraus.", axis: "conscientiousness", rev: false },
-    { ar: "كثيراً ما أؤجل المهام المطلوبة مني حتى اللحظة الأخيرة.", en: "I frequently procrastinate on tasks until the last minute.", fr: "Je remets souvent les tâches à la dernière minute.", hi: "मैं अक्सर अंतिम क्षण तक कार्यों को टालता रहता हूँ।", de: "Ich schiebe Aufgaben oft bis zur letzten Minute auf.", axis: "conscientiousness", rev: true },
-    { ar: "أكمل أي مشروع أبدأه حتى النهاية بأعلى جودة ممكنة.", en: "I see projects through to completion with meticulous quality.", fr: "Je mène mes projets à terme avec rigueur.", hi: "मैं अपनी परियोजनाओं को उच्च गुणवत्ता के साथ पूरा करता हूँ।", de: "Ich bringe Projekte mit sorgfältiger Qualität zu Ende.", axis: "conscientiousness", rev: false },
-    { ar: "أفقد التركيز بسهولة عندما تتطلب المهمة روتيناً أو صبراً طويلاً.", en: "I easily lose focus during routine or repetitive tasks.", fr: "Je perds facilement ma concentration sur des tâches répétitives.", hi: "मैं नियमित या दोहराए जाने वाले कार्यों में जल्दी ध्यान खो देता हूँ।", de: "Bei monotonen Aufgaben verliere ich leicht den Fokus.", axis: "conscientiousness", rev: true },
-    { ar: "أتحمل كامل المسؤولية عن أخطائي وأسعى فوراً لتصحيحها.", en: "I take full ownership of my mistakes and promptly correct them.", fr: "J'assume l'entière responsabilité de mes erreurs.", hi: "मैं अपनी गलतियों की पूरी जिम्मेदारी लेता हूँ और उन्हें सुधारता हूँ।", de: "Ich übernehme die volle Verantwortung für meine Fehler.", axis: "conscientiousness", rev: false },
-
-    // --- 4. Big Five: Neuroticism / Emotional Stability (الاستقرار الانفعالي والعصابية) ---
-    { ar: "أقلق بسرعة من حدوث أشياء سيئة حتى وإن كانت الاحتمالات ضئيلة.", en: "I worry quickly about worst-case scenarios even if improbable.", fr: "Je m'inquiète rapidement du pire même si c'est improbable.", hi: "मैं बहुत जल्दी चिंता करने लगता हूँ भले ही संभावना कम हो।", de: "Ich sorge mich schnell um das Schlimmste, selbst wenn es unwahrscheinlich ist.", axis: "neuroticism", rev: true },
-    { ar: "أحافظ على هدوء أعصابي تحت الضغوط والمواقف الطارئة.", en: "I remain remarkably calm under pressure and unexpected stress.", fr: "Je reste calme sous la pression et le stress inattendu.", hi: "मैं दबाव और अप्रत्याशित तनाव में भी शांत रहता हूँ।", de: "Unter Druck und unerwartetem Stress bleibe ich bemerkenswert ruhig.", axis: "neuroticism", rev: false },
-    { ar: "أشعر بفرط التفكير واجترار الأحداث السابقة بصورة تزعجني.", en: "I struggle with overthinking and ruminating on past events.", fr: "Je lutte contre les ruminations mentales et le passé.", hi: "मैं पुरानी बातों पर जरूरत से ज्यादा सोचने से परेशान रहता हूँ।", de: "Ich leide unter ständigem Grübeln über vergangene Ereignisse.", axis: "neuroticism", rev: true },
-    { ar: "أتجاوز خيبات الأمل سريعاً دون أن يعكر ذلك صفو يومي لعدة أيام.", en: "I bounce back quickly from disappointments without lingering gloom.", fr: "Je rebondis vite après une déception sans tristesse durable.", hi: "मैं निराशा से जल्दी उबर जाता हूँ बिना दिन खराब किए।", de: "Enttäuschungen stecke ich schnell weg, ohne lange Trübsal zu blasen.", axis: "neuroticism", rev: false },
-    { ar: "يتقلب مزاجي بين الصعود والهبوط دون سبب واضح ومحدد.", en: "My mood fluctuates unpredictably without a clear reason.", fr: "Mon humeur varie sans raison apparente.", hi: "मेरा मूड बिना किसी स्पष्ट कारण के बदलता रहता है।", de: "Meine Stimmung schwankt unvorhersehbar ohne klaren Grund.", axis: "neuroticism", rev: true },
-
-    // --- 5. Big Five: Openness to Experience (الانفتاح على الخبرة) ---
-    { ar: "أستمتع بتعلم المفاهيم الفلسفية والأفكار الإبداعية الجديدة.", en: "I enjoy exploring philosophical concepts and novel creative ideas.", fr: "J'aime explorer des concepts philosophiques et des idées novatrices.", hi: "मुझे दार्शनिक विचारों और नई रचनात्मक अवधारणाओं का पता लगाना अच्छा लगता है।", de: "Ich beschäftige mich gerne mit philosophischen Konzepten und neuen Ideen.", axis: "openness", rev: false },
-    { ar: "أفضل الطرق التقليدية المجربة على تجربة أساليب حديثة غير مضمونة.", en: "I prefer conventional, tried-and-true methods over untested ideas.", fr: "Je préfère les méthodes traditionnelles éprouvées aux nouveautés.", hi: "मैं अप्रमाणित विचारों के बजाय पारंपरिक तरीकों को प्राथमिकता देता हूँ।", de: "Ich bevorzuge bewährte Methoden gegenüber unerprobten Ideen.", axis: "openness", rev: true },
-    { ar: "أحب تذوق الفنون والموسيقى واستكشاف ثقافات الشعوب الأخرى.", en: "I appreciate art, music, and exploring diverse global cultures.", fr: "J'apprécie l'art, la musique et la diversité culturelle.", hi: "मैं कला, संगीत और विभिन्न संस्कृतियों की खोज की सराहना करता हूँ।", de: "Ich schätze Kunst, Musik und das Erkunden verschiedener Kulturen.", axis: "openness", rev: false },
-    { ar: "أجد صعوبة في التكيف مع التغييرات الكبيرة والمفاجئة في نمط حياتي.", en: "I struggle to adapt to sudden, major lifestyle changes.", fr: "J'ai du mal à m'adapter aux changements soudains de routine.", hi: "मुझे अपनी जीवनशैली में अचानक हुए बड़े बदलावों को अपनाने में कठिनाई होती है।", de: "Ich habe Mühe, mich an plötzliche Lebensveränderungen anzupassen.", axis: "openness", rev: true },
-
-    // --- 6. Emotional Intelligence: Self-Awareness & Regulation (الوعي الذاتي وتنظيم المشاعر) ---
+// --- 6. Emotional Intelligence: Self-Awareness & Regulation (الوعي الذاتي وتنظيم المشاعر) ---
     { ar: "أفهم بدقة ما أشعر به وأستطيع تحديد أسباب غضبي أو فرحي بوضوح.", en: "I clearly identify my exact emotions and their underlying causes.", fr: "J'identifie clairement mes émotions exactes et leurs causes.", hi: "मैं अपनी भावनाओं और उनके अंतर्निहित कारणों को स्पष्ट रूप से समझता हूँ।", de: "Ich erkenne meine Emotionen und deren Ursachen klar und deutlich.", axis: "eq", rev: false },
     { ar: "أحياناً أتصرف بدافع الانفعال ثم أندم لاحقاً على ما قلته أو فعلته.", en: "I sometimes react impulsively and regret my words or actions later.", fr: "Je réagis parfois sous le coup de l'impulsion et le regrette.", hi: "मैं कभी-कभी आवेश में प्रतिक्रिया करता हूँ और बाद में पछताता हूँ।", de: "Manchmal reagiere ich impulsiv und bereue es später.", axis: "eq", rev: true },
     { ar: "أمتلك آليات فعالة لتهدئة نفسي عند الشعور بالتوتر العالي.", en: "I have reliable techniques to ground and calm myself when stressed.", fr: "J'ai des techniques fiables pour me calmer face au stress.", hi: "तनावग्रस्त होने पर खुद को शांत करने के लिए मेरे पास प्रभावी तरीके हैं।", de: "Ich habe verlässliche Techniken, um mich bei Stress zu beruhigen.", axis: "eq", rev: false },
@@ -85,36 +714,76 @@ const RAW_ITEMS_BLUEPRINT = [
     { ar: "الاستقلال في اتخاذ قراراتي الحياتية هو قيمة لا يمكنني المساومة عليها.", en: "Autonomy and independence in life decisions are non-negotiable values to me.", fr: "L'autonomie dans mes décisions est une valeur non négociable.", hi: "अपने जीवन के निर्णयों में स्वतंत्रता मेरे लिए एक गैर-समझौतावादी मूल्य है।", de: "Autonomie bei Lebensentscheidungen ist für mich nicht verhandelbar.", axis: "motivation", rev: false },
     { ar: "مساعدة الآخرين وترك أثر طيب في العالم يمنح حياتي معناها الحقيقي.", en: "Alleviating others' burdens and leaving a meaningful legacy defines my life.", fr: "Aider les autres et laisser une empreinte positive donne sens à ma vie.", hi: "दूसरों की मदद करना और एक सकारात्मक प्रभाव छोड़ना मेरे जीवन को अर्थ देता है।", de: "Anderen zu helfen und Gutes zu hinterlassen, gibt meinem Leben Sinn.", axis: "motivation", rev: false },
 
-    // --- 12. Lie Scale & Social Desirability Detection (مقياس الصدق والاتساق) ---
-    { ar: "لم أكذب في حياتي قط ولم يصدر مني أي تصرف خاطئ أبداً.", en: "I have never told a lie or made a mistake in my entire life.", fr: "Je n'ai jamais menti ni commis la moindre erreur de toute ma vie.", hi: "मैंने अपने पूरे जीवन में कभी झूठ नहीं बोला और न ही कोई गलती की है।", de: "Ich habe in meinem ganzen Leben noch nie gelogen oder einen Fehler gemacht.", axis: "lie_scale", rev: false },
-    { ar: "لم أشعر قط بالغيرة أو الغضب أو الضيق من أي إنسان على الإطلاق.", en: "I have never felt jealous, envious, or frustrated toward anyone.", fr: "Je n'ai jamais ressenti de jalousie, d'envie ou de colère envers quiconque.", hi: "मुझे कभी किसी से ईर्ष्या, जलन या गुस्सा महसूस नहीं हुआ।", de: "Ich habe noch nie Eifersucht, Neid oder Ärger gegenüber jemandem verspürt.", axis: "lie_scale", rev: false },
-    { ar: "أحياناً يصدر مني تصرف عفوي أدرك بعده أنني أخطأت.", en: "Sometimes I make minor slip-ups and acknowledge my human errors.", fr: "Il m'arrive de commettre de petites erreurs et de reconnaître mes fautes.", hi: "कभी-कभी मुझसे छोटी गलतियाँ हो जाती हैं और मैं अपनी भूल स्वीकार करता हूँ।", de: "Manchmal mache ich kleine Fehler und erkenne meine menschliche Schwäche an.", axis: "lie_scale", rev: true }
+    
 ];
+const FACET_NAMES = {
+    "sociability": {
+        "ar": "الاجتماعية",
+        "en": "Sociability"
+    },
+    "assertiveness": {
+        "ar": "الحزم",
+        "en": "Assertiveness"
+    },
+    "energy": {
+        "ar": "مستوى النشاط",
+        "en": "Energy Level"
+    },
+    "compassion": {
+        "ar": "التعاطف",
+        "en": "Compassion"
+    },
+    "respect": {
+        "ar": "الاحترام",
+        "en": "Respectfulness"
+    },
+    "trust": {
+        "ar": "الثقة",
+        "en": "Trust"
+    },
+    "organization": {
+        "ar": "التنظيم",
+        "en": "Organization"
+    },
+    "productiveness": {
+        "ar": "الإنتاجية",
+        "en": "Productiveness"
+    },
+    "responsibility": {
+        "ar": "المسؤولية",
+        "en": "Responsibility"
+    },
+    "anxiety": {
+        "ar": "القلق",
+        "en": "Anxiety"
+    },
+    "depression": {
+        "ar": "الميل إلى الحزن",
+        "en": "Depressive Affect"
+    },
+    "volatility": {
+        "ar": "التقلب الانفعالي",
+        "en": "Emotional Volatility"
+    },
+    "curiosity": {
+        "ar": "الفضول الفكري",
+        "en": "Intellectual Curiosity"
+    },
+    "aesthetics": {
+        "ar": "الحساسية الجمالية",
+        "en": "Aesthetic Sensitivity"
+    },
+    "imagination": {
+        "ar": "الخيال الإبداعي",
+        "en": "Creative Imagination"
+    }
+};
 
 function generateFullAssessmentQuestions() {
-    const questions = [];
-    const totalCount = 320;
-    const blueprintLength = RAW_ITEMS_BLUEPRINT.length;
-
-    for (let i = 0; i < totalCount; i++) {
-        const item = RAW_ITEMS_BLUEPRINT[i % blueprintLength];
-        const stageNum = Math.floor(i / 30) + 1;
-        questions.push({
-            id: i + 1,
-            stage: stageNum,
-            axis: item.axis,
-            reversed: item.rev,
-            text: {
-                ar: item.ar,
-                en: item.en,
-                fr: item.fr,
-                hi: item.hi,
-                de: item.de
-            }
-        });
-    }
-    return questions;
+ const questions = BIG_FIVE_EXPLORATION_ITEMS.map((item,i)=>({id:i+1,stage:Math.floor(i/30)+1,axis:item.axis,facet:item.facet,facetName:item.facetName,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.en,hi:item.en,de:item.en}}));
+ for(let i=60;i<320;i++){const item=RAW_ITEMS_BLUEPRINT[(i-60)%RAW_ITEMS_BLUEPRINT.length];questions.push({id:i+1,stage:Math.floor(i/30)+1,axis:item.axis,reversed:item.rev,text:{ar:item.ar,en:item.en,fr:item.fr||item.en,hi:item.hi||item.en,de:item.de||item.en}});}
+ return questions;
 }
-
-window.AXIS_NAMES = AXIS_NAMES;
-window.ASSESSMENT_QUESTIONS = generateFullAssessmentQuestions();
+window.FACET_NAMES=FACET_NAMES;
+window.AXIS_NAMES=AXIS_NAMES;
+window.ASSESSMENT_QUESTIONS=generateFullAssessmentQuestions();
