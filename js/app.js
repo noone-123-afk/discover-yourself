@@ -783,8 +783,8 @@ async function buildPersonalizedBookPdfBase64() {
         const options = {
             margin: 0,
             filename: "discover-yourself.pdf",
-            image: {type:"jpeg",quality:0.88},
-            html2canvas: {scale:1.1,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
+            image: {type:"jpeg",quality:0.76},
+            html2canvas: {scale:0.9,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
             jsPDF: {unit:"mm",format:"a4",orientation:"portrait",compress:true},
             pagebreak: {mode:["css","legacy"]}
         };
@@ -796,7 +796,7 @@ async function buildPersonalizedBookPdfBase64() {
             const renderedPdf = await worker.get("pdf");
             const canvas = await worker.get("canvas");
             if (!canvas || !renderedPdf) throw new Error("pdf_page_render_failed");
-            const imageData = canvas.toDataURL("image/jpeg", 0.88);
+            const imageData = canvas.toDataURL("image/jpeg", 0.76);
             let imageWidth = 210;
             let imageHeight = 210 * canvas.height / canvas.width;
             if (imageHeight > 285) {
@@ -817,7 +817,7 @@ async function buildPersonalizedBookPdfBase64() {
             pdf.setFont("helvetica", "normal");
             pdf.setFontSize(8);
             pdf.setTextColor(120, 116, 106);
-            pdf.text(`${index + 1} / 200`, 105, 292, {align:"center"});
+scale:0.9
         }
         if (!pdf || pdf.internal.getNumberOfPages() !== 200) throw new Error("pdf_page_count_invalid");
         const uri = pdf.output("datauristring");
