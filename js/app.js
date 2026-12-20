@@ -780,14 +780,47 @@ async function buildPersonalizedBookPdfBase64() {
     wrapper.style.cssText = "position:fixed;left:-10000px;top:0;width:210mm;background:#fff;z-index:-1;";
     document.body.appendChild(wrapper);
     try {
-        const uri = await window.html2pdf().set({
+        const options = {
             margin: 0,
             filename: "discover-yourself.pdf",
-            image: {type:"jpeg",quality:0.92},
-            html2canvas: {scale:1.25,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
+            image: {type:"jpeg",quality:0.88},
+            html2canvas: {scale:1.1,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
             jsPDF: {unit:"mm",format:"a4",orientation:"portrait",compress:true},
             pagebreak: {mode:["css","legacy"]}
-        }).from(wrapper.firstElementChild).outputPdf("datauristring");
+        };
+        const bookPages = [...wrapper.querySelectorAll(".book-page")];
+        if (bookPages.length !== 200) throw new Error("book_page_count_invalid");
+        let pdf = null;
+        for (let index = 0; index < bookPages.length; index += 1) {
+            const worker = window.html2pdf().set(options).from(bookPages[index]).toPdf();
+            const renderedPdf = await worker.get("pdf");
+            const canvas = await worker.get("canvas");
+            if (!canvas || !renderedPdf) throw new Error("pdf_page_render_failed");
+            const imageData = canvas.toDataURL("image/jpeg", 0.88);
+            let imageWidth = 210;
+            let imageHeight = 210 * canvas.height / canvas.width;
+            if (imageHeight > 285) {
+                imageWidth = 285 * canvas.width / canvas.height;
+                imageHeight = 285;
+            }
+            const imageLeft = (210 - imageWidth) / 2;
+            if (!pdf) {
+                pdf = renderedPdf;
+                while (pdf.internal.getNumberOfPages() > 1) pdf.deletePage(pdf.internal.getNumberOfPages());
+                pdf.setFillColor(255, 255, 255);
+                pdf.rect(0, 0, 210, 297, "F");
+                pdf.addImage(imageData, "JPEG", imageLeft, 0, imageWidth, imageHeight, undefined, "FAST");
+            } else {
+                pdf.addPage("a4", "portrait");
+                pdf.addImage(imageData, "JPEG", imageLeft, 0, imageWidth, imageHeight, undefined, "FAST");
+            }
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(8);
+            pdf.setTextColor(120, 116, 106);
+            pdf.text(`${index + 1} / 200`, 105, 292, {align:"center"});
+        }
+        if (!pdf || pdf.internal.getNumberOfPages() !== 200) throw new Error("pdf_page_count_invalid");
+        const uri = pdf.output("datauristring");
         const comma = uri.indexOf(",");
         if (comma < 0) throw new Error("pdf_encoding_failed");
         const base64 = uri.slice(comma+1);
