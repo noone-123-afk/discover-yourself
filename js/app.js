@@ -784,7 +784,7 @@ async function buildPersonalizedBookPdfBase64() {
             margin: 0,
             filename: "discover-yourself.pdf",
             image: {type:"jpeg",quality:0.76},
-            html2canvas: {scale:0.9,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
+            html2canvas: {scale:0.9,,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
             jsPDF: {unit:"mm",format:"a4",orientation:"portrait",compress:true},
             pagebreak: {mode:["css","legacy"]}
         };
@@ -817,13 +817,29 @@ async function buildPersonalizedBookPdfBase64() {
             pdf.setFont("helvetica", "normal");
             pdf.setFontSize(8);
             pdf.setTextColor(120, 116, 106);
-scale:0.9
+                        pdf.text(`${index + 1} / 200`, 105, 292, {align:"center"});
+            canvas.width = 0;
+            canvas.height = 0;
+            if ((index + 1) % 5 === 0 || index === bookPages.length - 1) {
+                const progress = currentLang === "en"
+                    ? `Preparing workbook PDF (${index + 1}/${bookPages.length})…`
+                    : `جارٍ إعداد صفحات الكتاب (${index + 1}/${bookPages.length})…`;
+                setBookEmailStatus(progress);
+                await new Promise(resolve => window.setTimeout(resolve, 0));
+            }
+
         }
         if (!pdf || pdf.internal.getNumberOfPages() !== 200) throw new Error("pdf_page_count_invalid");
-        const uri = pdf.output("datauristring");
-        const comma = uri.indexOf(",");
-        if (comma < 0) throw new Error("pdf_encoding_failed");
-        const base64 = uri.slice(comma+1);
+                const pdfBuffer = pdf.output("arraybuffer");
+        if (!pdfBuffer || pdfBuffer.byteLength === 0) throw new Error("pdf_encoding_failed");
+        if (pdfBuffer.byteLength > 13_500_000) throw new Error("pdf_too_large");
+        const bytes = new Uint8Array(pdfBuffer);
+        const binaryParts = [];
+        const chunkSize = 0x8000;
+        for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+            binaryParts.push(String.fromCharCode(...bytes.subarray(offset, offset + chunkSize)));
+        }
+        const base64 = btoa(binaryParts.join(""));
         if (base64.length > 18_000_000) throw new Error("pdf_too_large");
         return base64;
     } finally {
