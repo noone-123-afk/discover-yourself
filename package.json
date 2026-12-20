@@ -1,0 +1,16 @@
+{
+  "name": "discover-yourself",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-exploration and psychoeducation platform served with Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check js/app.js && node --check js/engine.js && node --check data/archetypes.js && node --check data/bookContent.js && node --check data/i18n.js && node --check data/questions.js && node --check data/references.js",
+    "lint": "node --check server.js && node --check js/app.js && node --check js/engine.js && node --check data/archetypes.js && node --check data/bookContent.js && node --check data/i18n.js && node --check data/questions.js && node --check data/references.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
