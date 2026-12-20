@@ -784,7 +784,7 @@ async function buildPersonalizedBookPdfBase64() {
             margin: 0,
             filename: "discover-yourself.pdf",
             image: {type:"jpeg",quality:0.76},
-            html2canvas: {scale:0.9,,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
+            html2canvas: {scale:0.9,useCORS:true,backgroundColor:"#ffffff",windowWidth:900,scrollX:0,scrollY:0},
             jsPDF: {unit:"mm",format:"a4",orientation:"portrait",compress:true},
             pagebreak: {mode:["css","legacy"]}
         };
