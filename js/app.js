@@ -749,7 +749,7 @@ function getTurnstileToken() {
             bookTurnstileTokenWaiter = {resolve, reject};
             bookTurnstileWidget = window.turnstile.render(node, {
                 sitekey: siteKey,
-                size: "invisible",
+                execution: "execute", appearance: "execute",
                 callback: token => {
                     const waiter = bookTurnstileTokenWaiter;
                     bookTurnstileTokenWaiter = null;
